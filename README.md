@@ -2,11 +2,49 @@
 
 RAGForge 是一个保险知识问答系统的本地可运行实现。它把文档版本、页/页码锚点、表格 HTML、混合检索、Cross-Encoder 重排、引用约束和可复现评测放在同一条证据链上。
 
+> 项目目标：让保险条款、理赔指南和业务资料变成“可检索、可追溯、可评测”的知识库。本项目不用预填的演示数字冒充生产指标，所有已宣称数据都可从 SQLite 或 JSON 报告复核。
+
+## 目录
+
+- [当前真实状态](#当前真实状态2026-08-01)
+- [系统架构与处理链路](#系统架构与处理链路)
+- [已实现的能力](#已实现的能力)
+- [快速启动](#快速启动)
+- [前端运行界面](#前端运行界面)
+- [API 与后台任务](#api-与后台任务)
+- [可用的演示问题](#可用的演示问题)
+- [真实语料、评测与延迟](#500-份真实公开语料采集与入库)
+- [已确认的未实现边界](#已确认的未实现边界)
+
 ## 当前真实状态（2026-08-01）
 
 本仓库已在当前 macOS arm64 机器上实际完成 500 份公开保险资料的采集与入库，不是生成的占位文档：3 份中国保险行业协会 PDF 加 497 份 NAIC 公开 HTML 文章，共产生 5,574 个 active chunks。NAIC 原始页面合计 70,253,287 bytes，SQLite 为 69,718,016 bytes；包括本地 BGE、Cross-Encoder、Whisper 权重在内的整个 `data/` 实际磁盘占用为 1,874,440,192 bytes（1.746 GiB），低于 2 GiB 硬上限。可核验摘要见 [`real_corpus_summary.json`](data/processed/real_corpus_summary.json)。
 
 采集器每份文件完成后原子写 checkpoint，已有文件按字节数与 SHA-256 校验后跳过；`.part` 文件使用 HTTP `Range` 续传；对 429/408/425/5xx 执行 `Retry-After` 优先的指数退避加 jitter；每个域名单独维护下一次允许请求时间。首次真实采集为 497/497 成功、0 失败、0 个 429；随后再次运行实测恢复了 497/497 份且没有重复下载正文。429、断点 Range 和同域节流路径另有自动化测试覆盖，不能把首次采集中“未遇到 429”写成“线上已承受 429”。
+
+GitHub 仓库不分发这 500 份第三方原文、SQLite 数据库或模型权重；克隆后需要按本文的语料构建命令在本地重建。仓库中保留了来源清单、人工标注小测试集与可核验的聚合报告。
+
+## 系统架构与处理链路
+
+```text
+文档/音视频
+    │
+    ├─ PDF / Office / HTML / 字幕 / Whisper / OCR / DeepDoc（可选）
+    │
+    ├─ 按页、幻灯片、表格、视频时间切分，写入 SQLite
+    │
+    ├─ BM25 关键词检索 ─┐
+    │                       ├─ RRF/分数融合 ─ Cross-Encoder 重排
+    └─ BGE 语义向量检索 ────┘
+                                  │
+                           Top3 可追溯证据
+                                  │
+                       glm-5-turbo / 抽取式回答
+                                  │
+              完整引用校验 → 答案 + 原文 + 页码/时间戳
+```
+
+一次问答不会只返回一段模型文字。服务端同时返回证据片段、文档标题、版本、页码或时间戳、`evidence_id`、融合分和重排分。如果 LLM 没有按规则生成完整引用，系统不会展示无来源答案，而是自动降级为带真实引用的原文证据。
 
 ## 已实现的能力
 
@@ -14,14 +52,18 @@ RAGForge 是一个保险知识问答系统的本地可运行实现。它把文�
 - 音视频解析：MP4、MOV、MKV、AVI、WebM、MP3、M4A、WAV、FLAC 通过本地 faster-whisper 转写，每个片段保留开始与结束时间，供答案引用。
 - 复杂 PDF：可选 RAGFlow DeepDoc（布局、OCR、TSR 与表格旋转校正）或原生解析；`--enable-ocr` 时，仅对嵌入文本不足的页调用本地 PaddleOCR PP-StructureV3。两者均在本机运行，不会将保单或发票发送到远程解析服务。
 - 检索：BM25 与 BGE `BAAI/bge-small-zh-v1.5` 向量并行召回，RRF/加权融合，候选池默认 100 条，随后以 `BAAI/bge-reranker-base` Cross-Encoder 重排。
-- 回答：支持 OpenAI Chat Completions 与 Anthropic Messages 协议；系统指令与不可信证据分离，配置 LLM 后每段答案必须引用实际发给模型的 Top3 证据之一的完整标记，裸 `evidence_id`、伪造或越界引用均会被拒绝。
+- 回答：支持 OpenAI Chat Completions 与 Anthropic Messages 协议；系统指令与不可信证据分离，配置 LLM 后每段答案必须引用实际发给模型的 Top3 证据之一的完整标记；裸 `evidence_id`、伪造或越界引用不会被采信，系统自动降级为带真实引用的原文证据。
 - 文件管理：上传原件持久保存在 `data/uploads/`，同名资料自动形成版本、相同内容按 SHA-256 去重；支持原件下载、页码/时间点预览、重新解析和完整删除。
 - 后台任务：上传任务持久化到 SQLite，服务重启后会恢复中断队列；同一文档解析期间禁止重复处理或删除。前端可并行提交批量文件，服务端默认最多并行 2 个解析任务、2 个问答请求，单文件上限 100 MB。
 - 评测：计算 Recall@K、Precision@K、MRR、nDCG@K、平均/P50/P95/P99 检索延迟与延迟样本数，并将配置和结果写入 SQLite。
 
 Hash embedding 和词法 reranker 只保留给离线单元测试或资源受限诊断，名称中明确标记为 fallback，不能作为语义检索效果对外报告。
 
-## 安装
+## 快速启动
+
+运行环境建议使用 Python 3.12、Node.js 22+ 和 8GB 以上内存。如果启用 Cross-Encoder、Whisper 或 OCR，首次模型下载需要网络，CPU 模式下的精确检索也会明显慢于快速模式。
+
+### 1. 安装后端
 
 ```bash
 python3.12 -m venv .venv
@@ -32,7 +74,18 @@ python3.12 -m venv .venv
 
 首次使用 BGE 和 Cross-Encoder 会下载模型至 `data/models/`。可设置 `RAGFORGE_MODEL_CACHE` 改变缓存位置。Cross-Encoder 权重较大，生产部署应在镜像构建阶段预热模型。
 
-## 导入与服务
+### 2. 配置 LLM
+
+复制模板后填入自己的密钥：
+
+```bash
+cp .env.example .env
+chmod 600 .env
+```
+
+本地已验收的配置是智谱 Anthropic Messages 兼容接口与 `glm-5-turbo`。不配置 LLM 时后端仍可运行，但会直接返回抽取式证据而不是生成式答案。
+
+### 3. 导入资料与启动后端
 
 ```bash
 .venv/bin/ragforge path/to/guide.pdf --database data/ragforge.db --enable-ocr
@@ -61,26 +114,146 @@ export RAGFORGE_ANTHROPIC_MODEL=glm-5-turbo
 
 也可以将上述三个 LLM 配置写入仓库根目录的 `.env`；服务会自动读取它。真实 `.env` 已被 `.gitignore` 排除，模板见 [`.env.example`](.env.example)，不要把密钥写进前端的 `NEXT_PUBLIC_*` 变量。
 
-`POST /documents/upload` 接收浏览器 multipart 文件并返回后台 `job_id`，`GET /jobs/{job_id}` 查询解析状态；`GET /documents/{id}/download`、`POST /documents/{id}/reprocess`、`DELETE /documents/{id}` 提供原件与版本管理。`POST /documents`、`POST /search`、`POST /ask`、`POST /benchmarks/evaluate` 分别用于文本导入、检索、受引用约束的问答和评测；`GET /documents`、`GET /stats` 与 `GET /evaluations` 为前端提供实时数据。接入 LLM 时，`/ask` 会校验每一个非空答案段落包含本轮检索中的 `evidence_id`，缺失或伪造引用会被拒绝。
-
-上传→后台入库→真实 LLM 引用问答→原件下载→重新解析→删除的 HTTP 冒烟报告见 [`e2e_smoke.json`](data/processed/e2e_smoke.json)；报告由脚本运行时直接写入，不是手工填造。
-
-## 配套前端
-
-`frontend/` 是与上述 API 直接配套的操作台，包含智能问答、证据链展开、文档/音视频拖拽上传、知识库版本列表和真实评测指标四个页面。它默认连接 `http://127.0.0.1:8090`，也可在右上角保存一个 HTTPS API 地址。
+### 4. 启动前端
 
 ```bash
-# 终端 1：启动真实 RAG 后端
-RAGFORGE_DB=data/ragforge_official_500.db .venv/bin/uvicorn ragforge.api:app --reload --port 8090
-
-# 终端 2：启动前端
 cd frontend
 cp .env.example .env.local
 npm install
 npm run dev
 ```
 
-打开 `http://localhost:3000`。公开托管的前端无法直接请求浏览器所在机器的 HTTP 本地端口，线上使用时请部署 FastAPI 后端并通过 `NEXT_PUBLIC_RAGFORGE_API` 或页面右上角配置 HTTPS 地址。Docker Compose 与分离托管说明见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+浏览器打开 `http://localhost:3000`，后端 Swagger 文档位于 `http://127.0.0.1:8090/docs`。
+
+### 5. Docker 一体化启动
+
+```bash
+docker compose up --build
+```
+
+一体化方式同样使用 `http://localhost:3000` 和 `http://127.0.0.1:8090`，并把 `data/` 挂载到宿主机以持久化知识库。
+
+## 项目目录
+
+| 路径 | 作用 |
+|---|---|
+| `src/ragforge/api.py` | FastAPI 路由、异步任务、文件上传和并发保护 |
+| `src/ragforge/parsers.py` | PDF、Office、HTML、字幕、音视频和 OCR 解析 |
+| `src/ragforge/retrieval.py` | BM25、向量相似度、RRF 与评分融合 |
+| `src/ragforge/engines.py` | BGE embedding、Cross-Encoder 和 LLM 协议适配 |
+| `src/ragforge/service.py` | 入库、检索、回答、引用校验与评测主流程 |
+| `src/ragforge/repository.py` | SQLite 文档版本、chunks、任务和评测记录 |
+| `frontend/` | Next.js/vinext 操作台 |
+| `scripts/` | 真实语料构建、官方评测、HTTP 压测和端到端冒烟 |
+| `data/benchmarks/` | 可提交的人工标注小测试集 |
+| `data/processed/*.json` | 真实运行产生的聚合报告 |
+| `tests/` | 格式解析、引用安全、任务恢复、API 与真实模型测试 |
+
+## 前端运行界面
+
+`frontend/` 是与 FastAPI 直接对接的保险知识操作台。界面不使用预填的模拟统计；左下角文档数、活跃片段数、知识库列表和评测卡片均来自当前后端数据库。
+
+### 整体布局
+
+- 左侧固定导航栏：展示 RAGForge 标识、四个工作区、当前文档数和活跃知识片段数。
+- 顶部工作区：显示当前页面名称、API 连接状态与“导入资料”快捷入口。
+- API 连接设置：点击“API 已连接/API 未连接”可修改后端地址。本地默认为 `http://127.0.0.1:8090`，公网前端必须配置 HTTPS 后端。
+- 连接状态：页面通过 `/health` 区分正在检测、已连接和未连接；未连接时会给出后端启动提示。
+
+### 1. 智能问答
+
+这是默认首页，用于向当前知识库提问并检查证据。
+
+1. 在输入框中填写具体的保险问题。
+2. 选择“快速模式”或“精确模式 · 重排”。
+3. 点击“检索并回答”，界面在请求期间显示骨架屏。
+4. 左侧回答卡显示引用校验状态、模型名称、实际总延迟和回答正文。
+5. 右侧“证据链”按相关度列出证据，默认展开第一条。
+
+| 模式 | 处理方式 | 适合场景 | 当前实测特点 |
+|---|---|---|---|
+| 快速模式 | BM25 + BGE + RRF，不运行 Cross-Encoder | 日常查条款、快速演示 | HTTP 检索 P95 约 397.5 ms |
+| 精确模式 | 混合召回后对候选集运行 Cross-Encoder | 长问题、同义表达、需要更好排序时 | 当前 CPU 实测 P95 约 4.737 s |
+
+每条证据可展开查看：
+
+- 原文片段与文档标题。
+- PDF/PPT 页码，或视频/字幕的开始时间。
+- 表格 HTML 沙箱预览，避免不可信 HTML 执行脚本。
+- 可打开的原始文件链接。
+- `evidence_id`、融合分和重排分。
+
+“✓ 已通过引用校验”表示每个非空回答段落都包含实际 Top3 证据中的完整引用。如果 LLM 漏写、改写或伪造引用，后端会改为 `extractive-fallback`，页面展示带完整出处的原文，不会把无来源的模型文字交给用户。
+
+### 2. 知识库
+
+知识库页是文档管理界面，顶部三张卡片分别展示文档总数、版本数和当前活跃 chunks。下方表格包含：
+
+- 资料名称与来源 URI。
+- 文件格式、当前版本、知识片段数和入库时间。
+- “原件”：在新窗口下载或预览上传文件。
+- “重解析”：使用保留的原件生成新版本。
+- “删除”：删除文档、版本、chunks 和受管理的上传原件。
+- “刷新数据”：重新读取文档、统计和评测记录。
+
+同名文档再次上传会形成新版本；原始字节 SHA-256 相同时会去重。文档正在后台解析时，删除和重处理会返回冲突而不是破坏中间状态。
+
+### 3. 文档导入
+
+导入页支持点击选择或拖放多个文件，前端并行提交上传，后端使用受限工作线程处理。界面会逐个显示“待处理、上传中、后台解析中、已入库、失败”状态。
+
+可配置项包括：
+
+- PDF 解析器：Native 始终可选；只有后端安装 DeepDoc 时才会开放 DeepDoc。
+- 扫描件 OCR：后端能力检测通过时可开启 PaddleOCR。
+- 切分策略：当前前端默认 500 字符、80 字符重叠。
+- 格式：PDF、Word、PPT、Excel、HTML/TXT/Markdown、音视频和 SRT/VTT 字幕。
+- 上限：默认单文件 100MB，可通过 `RAGFORGE_MAX_UPLOAD_MB` 调整。
+
+上传成功只表示服务端已接收原件；前端会继续轮询持久化 `job_id`，只有状态为 `done` 才显示“已入库”。服务重启后未完成任务会重新进入队列。
+
+### 4. 评测指标
+
+评测页专门区分“目标值”和“已运行数据”。它展示：
+
+- 当前数据库文档数、活跃 chunks 和已落库评测次数。
+- 最近一次评测的数据集名称、策略、Top K、候选数与重排开关。
+- Recall@K、Precision@K、MRR、nDCG@K 与平均/P50/P95/P99 延迟。
+- 最近评测历史，方便比较检索策略和是否重排。
+
+没有运行评测时，页面显示空状态，不会把 94%、`<2s` 等项目目标填成实测结果。
+
+### 前端操作建议
+
+1. 首先确认右上角显示“API 已连接”。
+2. 进入“知识库”确认文档数和 chunks 不为零。
+3. 先用快速模式测试具体条款问题，再用精确模式比较排序。
+4. 展开证据链，核对答案与原文、页码和引用 ID。
+5. 上传新资料后等待“已入库”，再返回问答页提问。
+
+公开托管的前端无法直接请求访问者电脑上的 HTTP 本地端口。线上使用时必须单独部署 FastAPI 后端，并通过 `NEXT_PUBLIC_RAGFORGE_API` 或界面右上角配置 HTTPS 地址。Docker Compose 与分离托管说明见 [DEPLOYMENT.md](DEPLOYMENT.md)。
+
+## API 与后台任务
+
+| 方法 | 路径 | 用途 |
+|---|---|---|
+| `GET` | `/health` | 连接健康检查 |
+| `GET` | `/capabilities` | 查询 OCR、DeepDoc、音视频、LLM 和支持格式 |
+| `POST` | `/documents/upload` | multipart 上传原件，返回持久化 `job_id` |
+| `GET` | `/jobs/{job_id}` | 轮询解析任务状态 |
+| `GET` | `/documents` | 列出当前活跃文档与版本 |
+| `GET` | `/documents/{id}/download` | 下载或预览原件 |
+| `POST` | `/documents/{id}/reprocess` | 从保留原件生成新版本 |
+| `DELETE` | `/documents/{id}` | 删除文档、版本、chunks 和受管理原件 |
+| `POST` | `/search` | 执行 BM25/向量/混合检索 |
+| `POST` | `/ask` | 检索、生成回答并校验引用 |
+| `GET` | `/stats` | 返回实时文档、版本、chunk 和评测计数 |
+| `POST` | `/benchmarks/evaluate` | 运行人工标注检索评测 |
+| `GET` | `/evaluations` | 读取最近评测历史 |
+
+上传、重解析等慢操作不会阻塞 HTTP 请求。任务先以 `queued` 写入 SQLite，工作线程原子领取后变为 `processing`，最终写入 `done` 或 `error`。服务重启会将中断的 `processing` 任务恢复为队列状态。
+
+上传→后台入库→真实 LLM 引用问答→原件下载→重新解析→删除的 HTTP 冒烟报告见 [`e2e_smoke.json`](data/processed/e2e_smoke.json)；报告由脚本运行时直接写入，不是手工填造。
 
 ## 可用的演示问题
 

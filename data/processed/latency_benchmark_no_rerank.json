@@ -1,0 +1,74 @@
+{
+  "measurement_kind": "real_http_wall_clock",
+  "config": {
+    "url": "http://127.0.0.1:8092",
+    "query": "发生保险事故后如何申请理赔？",
+    "requests": 20,
+    "concurrency": 4,
+    "warmup": 2,
+    "strategy": "rrf",
+    "rerank": false,
+    "output": "data/processed/latency_benchmark_no_rerank.json"
+  },
+  "success_count": 20,
+  "error_count": 0,
+  "avg_ms": 302.15766245,
+  "p50_ms": 299.3281875,
+  "p95_ms": 397.54702355,
+  "p99_ms": 404.03270471,
+  "throughput_requests_per_second": 13.136032317140264,
+  "first_five_samples": [
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 286.428625
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 265.645708
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 307.8145
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 298.835417
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 213.038833
+    }
+  ],
+  "slowest_five_samples": [
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 405.654125
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 397.120334
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 366.665208
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 329.347625
+    },
+    {
+      "ok": true,
+      "status": 200,
+      "latency_ms": 320.157791
+    }
+  ]
+}

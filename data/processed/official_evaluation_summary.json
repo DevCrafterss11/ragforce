@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-30T04:25:49.154479+00:00",
+  "measurement_kind": "real_local_execution",
+  "dataset_name": "official_motor_claims_v1",
+  "dataset_provenance": "问题及 gold 证据锚点由项目维护者根据中国保险行业协会公开发布的《机动车商业保险示范条款（2020版）》逐条标注；这是公开材料的人工检索基准，不是线上用户日志或准确率声明。",
+  "benchmark_sha256": "fbce7deba1724a7d30539f17efaa1ccc725166cd693d670a0b934321247e327e",
+  "query_count": 8,
+  "axes": {
+    "retrieval": [
+      "bm25_only",
+      "vector_only",
+      "hybrid_rrf"
+    ],
+    "rerank": [
+      false,
+      true
+    ]
+  },
+  "top_k": 3,
+  "candidate_k": 100,
+  "warmup_queries": 2,
+  "embedding_backend": "BAAI/bge-small-zh-v1.5",
+  "reranker_backend": "BAAI/bge-reranker-base",
+  "corpus": {
+    "document_count": 500,
+    "version_count": 500,
+    "active_chunk_count": 5574,
+    "evaluation_count": 6,
+    "latest_evaluation": {
+      "dataset_name": "official_motor_claims_v1",
+      "config": {
+        "top_k": 3,
+        "candidate_k": 100,
+        "strategy": "rrf",
+        "rerank": true
+      },
+      "metrics": {
+        "recall_at_k": 0.5833333333333334,
+        "precision_at_k": 0.25,
+        "mrr": 0.4583333333333333,
+        "ndcg_at_k": 0.42453629882000987,
+        "avg_latency_ms": 2646.12425,
+        "latency_count": 8,
+        "latency_p50_ms": 2624.59,
+        "latency_p95_ms": 2771.4583000000002,
+        "latency_p99_ms": 2804.79006
+      },
+      "latency_ms": 2646.12425,
+      "created_at": "2026-07-30 04:25:49"
+    }
+  },
+  "database_bytes": 69705728,
+  "environment": {
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "python": "3.12.13"
+  },
+  "groups": [
+    {
+      "dataset_name": "official_motor_claims_v1",
+      "query_count": 8,
+      "strategy": "bm25",
+      "recall_at_k": 0.4583333333333333,
+      "precision_at_k": 0.20833333333333331,
+      "mrr": 0.25,
+      "ndcg_at_k": 0.2615204777414663,
+      "avg_latency_ms": 90.888625,
+      "latency_count": 8,
+      "latency_p50_ms": 86.3735,
+      "latency_p95_ms": 115.63624999999999,
+      "latency_p99_ms": 124.04324999999999,
+      "run_id": "eval_3a34e5d4e42c",
+      "retrieval_label": "bm25_only",
+      "rerank": false
+    },
+    {
+      "dataset_name": "official_motor_claims_v1",
+      "query_count": 8,
+      "strategy": "bm25",
+      "recall_at_k": 0.5833333333333334,
+      "precision_at_k": 0.25,
+      "mrr": 0.4583333333333333,
+      "ndcg_at_k": 0.42453629882000987,
+      "avg_latency_ms": 2544.351,
+      "latency_count": 8,
+      "latency_p50_ms": 2534.258,
+      "latency_p95_ms": 2658.79895,
+      "latency_p99_ms": 2694.89739,
+      "run_id": "eval_b5fa7a9150e9",
+      "retrieval_label": "bm25_only",
+      "rerank": true
+    },
+    {
+      "dataset_name": "official_motor_claims_v1",
+      "query_count": 8,
+      "strategy": "vector",
+      "recall_at_k": 0.041666666666666664,
+      "precision_at_k": 0.041666666666666664,
+      "mrr": 0.125,
+      "ndcg_at_k": 0.058659840752844555,
+      "avg_latency_ms": 79.520625,
+      "latency_count": 8,
+      "latency_p50_ms": 78.6865,
+      "latency_p95_ms": 83.9186,
+      "latency_p99_ms": 84.29491999999999,
+      "run_id": "eval_100b34c1bdf8",
+      "retrieval_label": "vector_only",
+      "rerank": false
+    },
+    {
+      "dataset_name": "official_motor_claims_v1",
+      "query_count": 8,
+      "strategy": "vector",
+      "recall_at_k": 0.5833333333333334,
+      "precision_at_k": 0.25,
+      "mrr": 0.4583333333333333,
+      "ndcg_at_k": 0.42453629882000987,
+      "avg_latency_ms": 2635.763625,
+      "latency_count": 8,
+      "latency_p50_ms": 2624.29,
+      "latency_p95_ms": 2791.7248,
+      "latency_p99_ms": 2840.42016,
+      "run_id": "eval_8a234d9008a9",
+      "retrieval_label": "vector_only",
+      "rerank": true
+    },
+    {
+      "dataset_name": "official_motor_claims_v1",
+      "query_count": 8,
+      "strategy": "rrf",
+      "recall_at_k": 0.2916666666666667,
+      "precision_at_k": 0.125,
+      "mrr": 0.22916666666666666,
+      "ndcg_at_k": 0.20002605994927675,
+      "avg_latency_ms": 84.933,
+      "latency_count": 8,
+      "latency_p50_ms": 84.2585,
+      "latency_p95_ms": 93.16905,
+      "latency_p99_ms": 94.37221,
+      "run_id": "eval_25e3332f4116",
+      "retrieval_label": "hybrid_rrf",
+      "rerank": false
+    },
+    {
+      "dataset_name": "official_motor_claims_v1",
+      "query_count": 8,
+      "strategy": "rrf",
+      "recall_at_k": 0.5833333333333334,
+      "precision_at_k": 0.25,
+      "mrr": 0.4583333333333333,
+      "ndcg_at_k": 0.42453629882000987,
+      "avg_latency_ms": 2646.12425,
+      "latency_count": 8,
+      "latency_p50_ms": 2624.59,
+      "latency_p95_ms": 2771.4583000000002,
+      "latency_p99_ms": 2804.79006,
+      "run_id": "eval_14c023b6819a",
+      "retrieval_label": "hybrid_rrf",
+      "rerank": true
+    }
+  ],
+  "rerank_effect_absolute": {
+    "bm25": {
+      "recall_at_k": 0.12500000000000006,
+      "mrr": 0.20833333333333331,
+      "ndcg_at_k": 0.16301582107854357,
+      "avg_latency_ms": 2453.462375
+    },
+    "vector": {
+      "recall_at_k": 0.5416666666666667,
+      "mrr": 0.3333333333333333,
+      "ndcg_at_k": 0.3658764580671653,
+      "avg_latency_ms": 2556.243
+    },
+    "rrf": {
+      "recall_at_k": 0.2916666666666667,
+      "mrr": 0.22916666666666666,
+      "ndcg_at_k": 0.22451023887073313,
+      "avg_latency_ms": 2561.19125
+    }
+  },
+  "limitations": [
+    "Eight human-reviewed queries are sufficient for a reproducible smoke benchmark, not a production accuracy claim.",
+    "Latency is local steady-state wall time after explicit warm-up and is not a 200-user or 300-QPS result."
+  ]
+}

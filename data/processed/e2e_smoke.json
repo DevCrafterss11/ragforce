@@ -1,0 +1,31 @@
+{
+  "measurement_kind": "real_http_end_to_end",
+  "measured_at": "2026-08-01T11:19:57.836383+00:00",
+  "base_url": "http://127.0.0.1:8093",
+  "health": {
+    "status": "ok"
+  },
+  "upload_status": 202,
+  "ingest": {
+    "document_id": "doc_upload_b29ae8c3a50275b6",
+    "version_id": "ver_00cbaefdd35d",
+    "version_no": 1,
+    "chunk_count": 1,
+    "deduplicated": false
+  },
+  "ask": {
+    "grounded": true,
+    "model": "glm-5-turbo",
+    "evidence_count": 1,
+    "latency_ms": 1748.42
+  },
+  "download_matches": true,
+  "reprocess": {
+    "document_id": "doc_upload_b29ae8c3a50275b6",
+    "version_id": "ver_8363c1635e43",
+    "version_no": 2,
+    "chunk_count": 1,
+    "deduplicated": false
+  },
+  "delete_status": 204
+}

@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - .env
+    environment:
+      RAGFORGE_DB: /app/data/ragforge_official_500.db
+      RAGFORGE_UPLOAD_DIR: /app/data/uploads
+      RAGFORGE_MODEL_CACHE: /app/data/models
+      RAGFORGE_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+    environment:
+      NEXT_PUBLIC_RAGFORGE_API: http://127.0.0.1:8090
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+    depends_on:
+      - backend

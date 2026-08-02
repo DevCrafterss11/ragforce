@@ -113,8 +113,8 @@ function sourceLabel(anchor: Anchor) {
 }
 
 function metricLabel(key: string, value: number) {
-  if (key.includes("latency")) return `${value.toFixed(1)} ms`;
   if (key === "latency_count") return String(Math.round(value));
+  if (key.includes("latency")) return `${value.toFixed(1)} ms`;
   return value.toFixed(4);
 }
 
@@ -515,7 +515,7 @@ export default function Home() {
               <article className="accent"><span>LAST LATENCY</span><b>{stats?.latest_evaluation ? `${stats.latest_evaluation.latency_ms.toFixed(1)}` : "—"}<i>{stats?.latest_evaluation ? "ms" : ""}</i></b><small>最近一次评测平均检索延迟</small></article>
             </div>
             <div className="evaluation-board">
-              <header><div><span>LATEST EVALUATION</span><h3>{stats?.latest_evaluation?.dataset_name || "尚未运行评测"}</h3>{stats?.latest_evaluation?.config && <p className="evaluation-config">{stats.latest_evaluation.config.strategy?.toUpperCase()} · Top {stats.latest_evaluation.config.top_k} · 候选 {stats.latest_evaluation.config.candidate_k} · {stats.latest_evaluation.config.rerank ? "已重排" : "无重排"}</p>}</div>{stats?.latest_evaluation && <time>{dateLabel(stats.latest_evaluation.created_at)}</time>}</header>
+              <header><div><span>LATEST EVALUATION</span><h3>{stats?.latest_evaluation?.dataset_name.replaceAll("_", "_\u200B") || "尚未运行评测"}</h3>{stats?.latest_evaluation?.config && <p className="evaluation-config">{stats.latest_evaluation.config.strategy?.toUpperCase()} · Top {stats.latest_evaluation.config.top_k} · 候选 {stats.latest_evaluation.config.candidate_k} · {stats.latest_evaluation.config.rerank ? "已重排" : "无重排"}</p>}</div>{stats?.latest_evaluation && <time>{dateLabel(stats.latest_evaluation.created_at)}</time>}</header>
               {metricEntries.length ? (
                 <div className="metric-list">{metricEntries.map(([key, value]) => <div key={key} className={key.includes("latency") ? "latency-metric" : "quality-metric"}><span>{key.replaceAll("_", " ")}</span><b>{metricLabel(key, value)}</b>{!key.includes("latency") && <i style={{ width: `${Math.min(100, Math.max(2, value * 100))}%` }} />}</div>)}</div>
               ) : (

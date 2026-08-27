@@ -8,6 +8,7 @@ import hashlib
 import shutil
 import zipfile
 import re
+import time
 from contextlib import asynccontextmanager
 from concurrent.futures import ThreadPoolExecutor
 from importlib.util import find_spec
@@ -15,16 +16,18 @@ from pathlib import Path
 from threading import BoundedSemaphore
 from uuid import uuid4
 
-from fastapi import FastAPI, File, Form, HTTPException, Response, UploadFile, status
+from fastapi import FastAPI, File, Form, HTTPException, Request, Response, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, RedirectResponse
 
+from ragforge.engines import LLMUpstreamError
 from ragforge.models import BenchmarkRequest, IngestDocumentRequest, SearchRequest
+from ragforge.observability import MetricsRegistry, configure_logging, request_id_context
 from ragforge.service import RagForgeService
 
 
 def _database_path() -> Path:
-    raw = os.environ.get("RAGFORGE_DB", "data/ragforge_official_500.db")
+    raw = os.environ.get("RAGFORGE_DB", "data/motor_insurance/ragforge_motor_insurance_main.db")
     return Path(raw).resolve()
 
 
@@ -43,11 +46,13 @@ app = FastAPI(
     description="Evidence-grounded RAG retrieval and evaluation MVP",
     lifespan=lifespan,
 )
+logger = configure_logging()
+metrics_registry = MetricsRegistry()
 cors_origins = [
     origin.strip()
     for origin in os.environ.get(
         "RAGFORGE_CORS_ORIGINS",
-        "http://localhost:3000,http://127.0.0.1:3000,https://ragforge-evidence-showcase.ljljljk123.chatgpt.site",
+        "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001,https://ragforge-evidence-showcase.ljljljk123.chatgpt.site",
     ).split(",")
     if origin.strip()
 ]
@@ -58,6 +63,41 @@ app.add_middleware(
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def observe_http_request(request: Request, call_next):
+    request_id = uuid4().hex
+    token = request_id_context.set(request_id)
+    started = time.perf_counter()
+    status_code = 500
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        response.headers["X-Request-ID"] = request_id
+        return response
+    except Exception as exc:
+        route = getattr(request.scope.get("route"), "path", "__unmatched__")
+        logger.exception(
+            "http_request_failed",
+            extra={"event": "http_request", "method": request.method, "route": route, "error_type": type(exc).__name__},
+        )
+        raise
+    finally:
+        latency_ms = (time.perf_counter() - started) * 1000
+        route = getattr(request.scope.get("route"), "path", "__unmatched__")
+        metrics_registry.observe_http(request.method, route, status_code, latency_ms)
+        logger.info(
+            "http_request_completed",
+            extra={
+                "event": "http_request",
+                "method": request.method,
+                "route": route,
+                "status_code": status_code,
+                "latency_ms": round(latency_ms, 3),
+            },
+        )
+        request_id_context.reset(token)
 service = RagForgeService(_database_path())
 ingest_executor = ThreadPoolExecutor(
     max_workers=max(1, min(4, int(os.environ.get("RAGFORGE_INGEST_WORKERS", "2")))),
@@ -164,6 +204,24 @@ def _ocr_available() -> bool:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/ready")
+def ready() -> dict[str, object]:
+    try:
+        service.repository.ping()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="数据库未就绪") from exc
+    return {
+        "status": "ready",
+        "database": "ok",
+        "llm_configured": service.generator.configured,
+    }
+
+
+@app.get("/metrics")
+def metrics() -> dict[str, object]:
+    return metrics_registry.snapshot()
 
 
 @app.get("/documents")
@@ -352,6 +410,8 @@ def ask(request: SearchRequest):
         raise HTTPException(status_code=429, detail="问答服务繁忙，请稍后重试")
     try:
         return service.ask(request)
+    except LLMUpstreamError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
     except Exception as exc:
         # Never expose upstream credentials or raw provider responses to the browser.
         if exc.__class__.__module__.startswith(("httpx", "httpcore")):

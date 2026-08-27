@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "description": "从中国保险行业协会官方页面发现的保险知识短视频入口；视频为补充解释性资料，不作为法规或条款的一手证据。",
+  "publisher": "中国保险行业协会",
+  "authority_level": "supplementary",
+  "source_page": "https://www.iachina.cn/",
+  "items": [
+    {"id": "iachina_video_knowledge_01", "title": "保险知识短视频 01", "url": "https://mp.weixin.qq.com/s/1jkrERFBkHVuvShioJR4nA"},
+    {"id": "iachina_video_knowledge_02", "title": "保险知识短视频 02", "url": "https://mp.weixin.qq.com/s/2Zz1F-jtBhiTdldt979Q3g"},
+    {"id": "iachina_video_knowledge_03", "title": "保险知识短视频 03", "url": "https://mp.weixin.qq.com/s/RFQrLrqxdB-8cwjfPw2RpA"},
+    {"id": "iachina_video_knowledge_04", "title": "保险知识短视频 04", "url": "https://mp.weixin.qq.com/s/X0oDdwB3FGI1Re3XdEykzA"},
+    {"id": "iachina_video_knowledge_05", "title": "保险知识短视频 05", "url": "https://mp.weixin.qq.com/s/DRrKQTJlcuRRzzrNiUamYA"},
+    {"id": "iachina_video_knowledge_06", "title": "保险知识短视频 06", "url": "https://mp.weixin.qq.com/s/Ci4ZZBgFGr1m5G249rXQyQ"},
+    {"id": "iachina_video_knowledge_07", "title": "保险知识短视频 07", "url": "https://mp.weixin.qq.com/s/5dxMyD-MiIroUdUq6QobHg"},
+    {"id": "iachina_video_knowledge_08", "title": "保险知识短视频 08", "url": "https://mp.weixin.qq.com/s/C-UgzSkE2MR28U8yau6f_Q"}
+  ]
+}

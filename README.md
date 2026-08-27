@@ -1,8 +1,8 @@
 # RAGForge
 
-RAGForge 是一个保险知识问答系统的本地可运行实现。它把文档版本、页/页码锚点、表格 HTML、混合检索、Cross-Encoder 重排、引用约束和可复现评测放在同一条证据链上。
+RAGForge 是一个面向企业知识场景的 Evidence Retrieval & Indexing Infrastructure，本地覆盖多格式知识摄取、结构化 chunk、Sparse/Dense Hybrid Retrieval、可选 ANN、Cross-Encoder 重排、增量 embedding 缓存、版本化 evidence 与可复现评测。中国机动车保险不是项目本体，而是首个公开、可审计、可复现的真实评测语料域。机动车保险语料规范见 [`docs/motor_insurance_dataset.md`](docs/motor_insurance_dataset.md)，正式数据集与泛金融压力库分开管理。
 
-> 项目目标：让保险条款、理赔指南和业务资料变成“可检索、可追溯、可评测”的知识库。本项目不用预填的演示数字冒充生产指标，所有已宣称数据都可从 SQLite 或 JSON 报告复核。
+> 项目目标：从真实 bad case 出发，系统优化企业 RAG retrieval pipeline，让保险条款、理赔指南和金融业务资料变成“可检索、可追溯、可评测、可调参”的证据索引。本项目不用预填的演示数字冒充生产指标，所有已宣称数据都可从 SQLite 或 JSON 报告复核。
 
 ## 目录
 
@@ -11,18 +11,19 @@ RAGForge 是一个保险知识问答系统的本地可运行实现。它把文�
 - [已实现的能力](#已实现的能力)
 - [快速启动](#快速启动)
 - [前端运行界面](#前端运行界面)
+- [前端截图与快速操作](#前端截图与快速操作)
 - [API 与后台任务](#api-与后台任务)
 - [可用的演示问题](#可用的演示问题)
-- [真实语料、评测与延迟](#500-份真实公开语料采集与入库)
+- [中文权威语料、评测与延迟](#中文权威金融保险语料采集与入库)
 - [已确认的未实现边界](#已确认的未实现边界)
 
-## 当前真实状态（2026-08-01）
+## 当前真实状态（2026-08-04）
 
-本仓库已在当前 macOS arm64 机器上实际完成 500 份公开保险资料的采集与入库，不是生成的占位文档：3 份中国保险行业协会 PDF 加 497 份 NAIC 公开 HTML 文章，共产生 5,574 个 active chunks。NAIC 原始页面合计 70,253,287 bytes，SQLite 为 69,718,016 bytes；包括本地 BGE、Cross-Encoder、Whisper 权重在内的整个 `data/` 实际磁盘占用为 1,874,440,192 bytes（1.746 GiB），低于 2 GiB 硬上限。可核验摘要见 [`real_corpus_summary.json`](data/processed/real_corpus_summary.json)。
+RAGForge 的正式定位是“企业知识检索与证据索引基础设施”，保险是首个中文落地评测域。正式语料只接受国家金融监督管理总局、中国保险行业协会、中国人民银行、公开示范条款和保险公司正式产品条款等发布方原始材料；每份材料必须保存来源 URL、官方落地页、发布日期、下载时间、SHA-256 和发布机构。模型生成内容、二次转载和缺少溯源字段的文件会被采集器拒绝。
 
-采集器每份文件完成后原子写 checkpoint，已有文件按字节数与 SHA-256 校验后跳过；`.part` 文件使用 HTTP `Range` 续传；对 429/408/425/5xx 执行 `Retry-After` 优先的指数退避加 jitter；每个域名单独维护下一次允许请求时间。首次真实采集为 497/497 成功、0 失败、0 个 429；随后再次运行实测恢复了 497/497 份且没有重复下载正文。429、断点 Range 和同域节流路径另有自动化测试覆盖，不能把首次采集中“未遇到 429”写成“线上已承受 429”。
+受版本控制的权威来源清单现有 500 份：国家金融监督管理总局 70 份、中国保险行业协会 30 份、中国人民银行 100 份、中国证券监督管理委员会 300 份。前两类组成保险首个场景的规则与示范条款基础；人民银行与证监会资料覆盖货币、支付、征信、反洗钱、金融稳定和资本市场监管等可验证知识。2026-08-04 的本地完整同步结果为 500 个文档、4,866 个有效分块和 500 条下载证明记录。清单规模不等于问答准确率，也不等于全金融行业完成评测；运行后的实际数值仍应以 `/stats`、SQLite 和下载报告为准。
 
-GitHub 仓库不分发这 500 份第三方原文、SQLite 数据库或模型权重；克隆后需要按本文的语料构建命令在本地重建。仓库中保留了来源清单、人工标注小测试集与可核验的聚合报告。
+仓库保留一个历史性能压力库：3 份中文 PDF 加 497 份英文 NAIC 公共网页，共 5,574 个 active chunks。它用于验证批量采集、断点恢复和多语言干扰下的性能，不作为中文保险问答质量结论。对应的旧摘要见 [`real_corpus_summary.json`](data/processed/real_corpus_summary.json)。原始第三方材料、SQLite 数据库和模型权重不会提交到 Git。
 
 ## 系统架构与处理链路
 
@@ -51,8 +52,10 @@ GitHub 仓库不分发这 500 份第三方原文、SQLite 数据库或模型权�
 - 文档解析：TXT、Markdown、HTML、PDF、DOCX、PPTX、XLSX/XLSM/XLS、SRT/VTT；PDF/PPT 保留页码，Word/Excel/PDF 表格存为 `table_html` 元数据，字幕证据保留 `00:02:10` 级时间锚点。
 - 音视频解析：MP4、MOV、MKV、AVI、WebM、MP3、M4A、WAV、FLAC 通过本地 faster-whisper 转写，每个片段保留开始与结束时间，供答案引用。
 - 复杂 PDF：可选 RAGFlow DeepDoc（布局、OCR、TSR 与表格旋转校正）或原生解析；`--enable-ocr` 时，仅对嵌入文本不足的页调用本地 PaddleOCR PP-StructureV3。两者均在本机运行，不会将保单或发票发送到远程解析服务。
-- 检索：BM25 与 BGE `BAAI/bge-small-zh-v1.5` 向量并行召回，RRF/加权融合，候选池默认 100 条，随后以 `BAAI/bge-reranker-base` Cross-Encoder 重排。
-- 回答：支持 OpenAI Chat Completions 与 Anthropic Messages 协议；系统指令与不可信证据分离，配置 LLM 后每段答案必须引用实际发给模型的 Top3 证据之一的完整标记；裸 `evidence_id`、伪造或越界引用不会被采信，系统自动降级为带真实引用的原文证据。
+- 检索：BM25 与 BGE 向量并行召回，RRF/加权融合，候选池默认 100 条，随后以 `BAAI/bge-reranker-base` Cross-Encoder 重排。BGE 默认使用 query-only instruction；可通过 `RAGFORGE_BGE_INSTRUCTION_MODE=query_only|both|none` 做 query/passage 编码消融实验。
+- 向量索引：默认本地 brute-force 精确扫描，便于小库可复现；安装 `.[ann]` 并设置 `RAGFORGE_VECTOR_INDEX=hnsw` 后可用 hnswlib 跑 HNSW `efSearch` 的 recall/latency 曲线。
+- 增量索引基础：chunk metadata 保存 `content_hash`，SQLite `embedding_cache` 按 `embedding_model + content_hash` 复用 passage vectors；文档小改时未变化 chunk 不再重复 embedding。
+- 回答：支持 OpenAI Chat Completions 与 Anthropic Messages 协议；系统指令与不可信证据分离。后端只让 LLM 使用 `[E1]`、`[E2]` 等内部短编号，校验后转换为正文中的 `[1]`、`[2]`，并由右侧证据链提供真实文档、页码和 `evidence_id`；首次漏引会自动修复一次，伪造或越界编号不会被采信，两次失败才降级为带真实引用的原文证据。
 - 文件管理：上传原件持久保存在 `data/uploads/`，同名资料自动形成版本、相同内容按 SHA-256 去重；支持原件下载、页码/时间点预览、重新解析和完整删除。
 - 后台任务：上传任务持久化到 SQLite，服务重启后会恢复中断队列；同一文档解析期间禁止重复处理或删除。前端可并行提交批量文件，服务端默认最多并行 2 个解析任务、2 个问答请求，单文件上限 100 MB。
 - 评测：计算 Recall@K、Precision@K、MRR、nDCG@K、平均/P50/P95/P99 检索延迟与延迟样本数，并将配置和结果写入 SQLite。
@@ -99,7 +102,7 @@ chmod 600 .env
 可选环境变量：
 
 ```bash
-export RAGFORGE_DB=data/ragforge_official_500.db
+export RAGFORGE_DB=data/ragforge_financial_insurance_zh.db
 export RAGFORGE_EMBEDDING_MODEL=BAAI/bge-small-zh-v1.5
 export RAGFORGE_RERANK_MODEL=BAAI/bge-reranker-base
 export RAGFORGE_LLM_BASE_URL=https://your-compatible-endpoint/v1
@@ -144,7 +147,7 @@ docker compose up --build
 | `src/ragforge/service.py` | 入库、检索、回答、引用校验与评测主流程 |
 | `src/ragforge/repository.py` | SQLite 文档版本、chunks、任务和评测记录 |
 | `frontend/` | Next.js/vinext 操作台 |
-| `scripts/` | 真实语料构建、官方评测、HTTP 压测和端到端冒烟 |
+| `scripts/` | 真实语料构建、人机协同 benchmark、官方评测、HTTP 压测和端到端冒烟 |
 | `data/benchmarks/` | 可提交的人工标注小测试集 |
 | `data/processed/*.json` | 真实运行产生的聚合报告 |
 | `tests/` | 格式解析、引用安全、任务恢复、API 与真实模型测试 |
@@ -152,6 +155,44 @@ docker compose up --build
 ## 前端运行界面
 
 `frontend/` 是与 FastAPI 直接对接的保险知识操作台。界面不使用预填的模拟统计；左下角文档数、活跃片段数、知识库列表和评测卡片均来自当前后端数据库。
+
+## 前端截图与快速操作
+
+截图使用的是历史性能压力库快照，不能代表当前中文车险语料规模。当前正式车险库位于 `data/motor_insurance/cn_motor_insurance`，包含 160 个源文件，其中 146 个文档成功解析、6048 个 active chunks 已使用真实 BGE 向量入库。画面中的计数、模型状态、检索结果和评测指标均由运行中的 API 返回，不是静态演示数据。
+
+### 首页与连接状态
+
+![RAGForge 智能问答首页：API 已连接、模型状态和实时知识库统计](docs/images/frontend-chat.png)
+
+右上角显示 API 连接状态，左下角显示当前数据库的文档与活跃片段计数；未配置 LLM 时，状态标签会明确显示“抽取式模式”。
+
+### 文档导入
+
+![RAGForge 文档导入：格式、解析器、OCR、切分参数和待处理队列](docs/images/frontend-upload.png)
+
+选择或拖放文件后，先检查 PDF 解析器、OCR 和切分参数，再点击“开始解析入库”。队列会依次显示“待处理、上传中、后台解析中、已入库、失败”；只有后台任务完成后，知识库计数才会更新。
+
+### 回答与证据链
+
+![RAGForge 引用式回答：引用校验、原文证据、页码和检索分数](docs/images/frontend-answer-evidence.png)
+
+模型只负责在自然语言答案中选择 `[E1]`、`[E2]` 等内部证据编号；后端校验后将其显示为简洁的 `[1]`、`[2]`，与右侧同序号证据对应，避免要求模型复制数据库标识。证据链保留文档、版本、页码、`evidence_id`、融合分和重排分；两次引用校验失败时才切换为 `extractive-fallback`。
+
+### 真实评测数据
+
+![RAGForge 评测页：文档、片段及 Recall、MRR、nDCG 和延迟](docs/images/frontend-metrics.png)
+
+评测页读取已经落库的运行结果，并展示数据集、策略、Top K、候选池、重排开关、质量指标和延迟分位数。当前正式车险评测集为 55 条人工审核样本；`official_motor_claims_v2_bge_top5_experiments.json` 保存了真实 BGE `Recall@5` 结果。
+
+首次使用可按下面的顺序操作：
+
+1. 按[快速启动](#快速启动)启动 FastAPI 和前端，在浏览器打开 `http://localhost:3000`。
+2. 确认右上角显示“API 已连接”。若显示未连接，点击该状态并填写后端地址；本地默认是 `http://127.0.0.1:8090`。
+3. 从左侧“文档导入”上传资料，等待每个任务变为“已入库”；随后可在“知识库”查看文档、版本和活跃片段数。
+4. 返回“智能问答”，输入具体问题；日常查询使用“快速模式”，需要更精细排序时取消“快速模式”以启用重排。
+5. 提交后在答案卡核对引用校验状态，并在右侧“证据链”展开原文、页码或视频时间锚点。需要比较检索效果时，进入“评测指标”查看已落库的真实评测结果。
+
+> 线上部署时，请在右上角填入可公开访问的 HTTPS 后端地址，或通过 `NEXT_PUBLIC_RAGFORGE_API` 在构建时配置；浏览器无法从公开网站直接访问访问者电脑上的 `127.0.0.1`。
 
 ### 整体布局
 
@@ -183,7 +224,7 @@ docker compose up --build
 - 可打开的原始文件链接。
 - `evidence_id`、融合分和重排分。
 
-“✓ 已通过引用校验”表示每个非空回答段落都包含实际 Top3 证据中的完整引用。如果 LLM 漏写、改写或伪造引用，后端会改为 `extractive-fallback`，页面展示带完整出处的原文，不会把无来源的模型文字交给用户。
+“✓ 已通过引用校验”表示答案中的事实段落引用了实际 Top3 证据编号，且正文序号能够映射到右侧真实证据。短标题和“具体如下：”之类的结构性引导语不强制引用；事实段落漏引时会自动请求一次格式修复，仍然漏引或使用越界编号才改为 `extractive-fallback`。模型永远不负责生成真实 `evidence_id`。
 
 ### 2. 知识库
 
@@ -238,6 +279,8 @@ docker compose up --build
 | 方法 | 路径 | 用途 |
 |---|---|---|
 | `GET` | `/health` | 连接健康检查 |
+| `GET` | `/ready` | 检查 SQLite 是否可连接，不消耗 LLM 调用 |
+| `GET` | `/metrics` | 返回单进程路由请求数和 P50/P95/P99 |
 | `GET` | `/capabilities` | 查询 OCR、DeepDoc、音视频、LLM 和支持格式 |
 | `POST` | `/documents/upload` | multipart 上传原件，返回持久化 `job_id` |
 | `GET` | `/jobs/{job_id}` | 轮询解析任务状态 |
@@ -253,11 +296,13 @@ docker compose up --build
 
 上传、重解析等慢操作不会阻塞 HTTP 请求。任务先以 `queued` 写入 SQLite，工作线程原子领取后变为 `processing`，最终写入 `done` 或 `error`。服务重启会将中断的 `processing` 任务恢复为队列状态。
 
+每个 HTTP 响应都带服务端生成的 `X-Request-ID`，请求日志使用 JSON 输出方法、路由模板、状态码和墙钟耗时，不记录请求体或密钥。`/search` 额外返回 corpus、BM25、query embedding、向量计分、融合、重排和结果构建耗时；`/ask` 返回检索、生成和引用修复耗时。`/metrics` 仅用于本地单进程诊断，服务重启后清零，不冒充多实例监控系统。
+
 上传→后台入库→真实 LLM 引用问答→原件下载→重新解析→删除的 HTTP 冒烟报告见 [`e2e_smoke.json`](data/processed/e2e_smoke.json)；报告由脚本运行时直接写入，不是手工填造。
 
 ## 可用的演示问题
 
-当前知识库主要包含机动车、特种车、摩托车和拖拉机商业保险条款，以及部分 NAIC 保险资料。可以使用以下问题检查实际问答效果：
+当前中文种子知识库包含机动车、特种车、摩托车和拖拉机商业保险示范条款。可以使用以下问题检查实际问答效果：
 
 - 发生交通事故后，应该在多长时间内通知保险公司？
 - 车险理赔需要提交哪些材料？
@@ -279,24 +324,60 @@ docker compose up --build
 
 当前不适合询问实时保费报价、个人保单状态、某次案件的精确赔付金额或保险公司内部处理进度，因为知识库没有接入个人保单和业务系统数据。
 
-## 500 份真实公开语料：采集与入库
+## 中文权威金融保险语料：采集与入库
 
-[`data/official_sources.json`](data/official_sources.json) 列出中国保险行业协会公开发布的 2020 版机动车、特种车、摩托车/拖拉机商业保险示范条款及原始 URL；NAIC 文档候选来自其公开 sitemap 的 `/article/` 页面。完整运行：
+[`data/official_sources.json`](data/official_sources.json) 是受版本控制的 500 份来源清单，而不是模型生成的语料。每条必须是发布方原始文件，并包含 `url`、`landing_page`、`published_at`、`publisher`、`source_class`、`language`、`jurisdiction` 和 `content_origin`。构建器只从官方目录读取 URL、标题和发布日期；下载阶段再记录最终 URL、下载时间、Content-Type 和 SHA-256。任何访问受限、空解析或不满足字段约束的资料都不会进入 SQLite，必要时须记录到排除台账后由后续来源替换。
+
+| 发布方 | 份数 | 主要内容 |
+| --- | ---: | --- |
+| 国家金融监督管理总局 | 70 | 银行保险监管规则、公告与统计 |
+| 中国保险行业协会 | 30 | 示范条款、行业自律与服务规范 |
+| 中国人民银行 | 100 | 货币、支付、征信、反洗钱与金融稳定 |
+| 中国证券监督管理委员会 | 300 | 资本市场规则、监管措施与投资者保护 |
 
 ```bash
+# 一次性同步全部来源；报告不会将第三方原文提交到 Git。
 .venv/bin/python scripts/build_real_corpus.py \
-  --target 500 \
-  --database data/ragforge_official_500.db \
-  --max-disk-gb 2 \
-  --reserve-mb 256 \
-  --per-domain-seconds 0.20
+  --database data/ragforge_financial_insurance_zh.db \
+  --enforce-source-target --minimum-source-count 500
+
+# 也可按 100 份一批断点续跑；已入库的稳定 document id 会自动跳过。
+.venv/bin/python scripts/build_real_corpus.py \
+  --database data/ragforge_financial_insurance_zh.db \
+  --enforce-source-target --minimum-source-count 500 \
+  --batch-start 0 --batch-size 100
 ```
 
-下载报告保存 URL、时间、字节数、正文字符数和 SHA-256；原始材料、完整 500 条报告与模型权重由 `.gitignore` 排除，避免再分发第三方内容。生产使用前仍须核对发布方条款。摘要不包含伪造文档或合成文本。
+每次下载会生成 `data/processed/official_zh_download_report.json`，逐条记录来源 URL、最终下载 URL、发布日期、下载时间、文件大小、SHA-256、Content-Type、ETag 和 Last-Modified。入库前会重新计算 SHA-256；任何文件被替换、下载为错误页面、缺少来源字段或标记为非发布方原始内容都会失败。原始材料和本地报告由 `.gitignore` 排除，避免再分发第三方内容。
 
-## 双轴消融：真实结果
+## 中国车险评测：真实 BGE 结果
 
-[`official_motor_claims.json`](data/benchmarks/official_motor_claims.json) 是依据中保协公开条款人工核对的 8 条检索锚点。在 500 文档/5,574 chunks 数据库上，使用 `BAAI/bge-small-zh-v1.5`、候选池 100、Top K=3，并在两次显式预热后实际运行检索策略 × 重排 3×2 消融。完整机器环境、run id 和精确小数位保存在 [`official_evaluation_summary.json`](data/processed/official_evaluation_summary.json)。
+当前正式车险数据库使用 `BAAI/bge-small-zh-v1.5` 生成真实向量，评测集为 55 条人工审核、重新绑定当前数据库锚点的车险问题。配置为 `Top K=5`、候选池 100、brute-force 向量检索，未启用 Cross-Encoder。结果文件为 [`official_motor_claims_v2_bge_top5_experiments.json`](data/benchmarks/official_motor_claims_v2_bge_top5_experiments.json)。
+
+| 检索策略 | Recall@5 | Precision@5 | MRR | nDCG@5 | 平均延迟 |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 0.5136 | 0.1236 | 0.3988 | 0.4266 | 144.34 ms |
+| BGE 向量 | 0.4727 | 0.1091 | 0.3485 | 0.3754 | 140.93 ms |
+| BM25 + BGE RRF | 0.4909 | 0.1164 | 0.3785 | 0.4064 | 140.82 ms |
+
+这组结果是检索指标，不是端到端答案准确率；当前 v2 样本全部为可回答问题，尚未覆盖 `unanswerable` 和 `temporal` 拒答/时效性分项。
+
+复现当前车险 `Recall@5` 评测：
+
+```bash
+PYTHONPATH=src TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 \
+.venv/bin/python scripts/retrieval_experiments.py \
+  --database data/motor_insurance/ragforge_motor_insurance_main.db \
+  --benchmark data/benchmarks/official_motor_claims_v2_bge.json \
+  --top-k 5 --candidate-k 100 \
+  --strategies bm25,vector,rrf --rerank-modes false \
+  --vector-indexes brute_force --embedding semantic --reranker lexical \
+  --output data/benchmarks/official_motor_claims_v2_bge_top5_experiments.json
+```
+
+## 历史评测：兼容结果
+
+[`official_motor_claims.json`](data/benchmarks/official_motor_claims.json) 是依据中保协公开条款人工核对的 8 条检索锚点。下表是在历史 500 文档混合语言压力库上运行的检索策略 × 重排消融，完整机器环境、run id 和精确小数位保存在 [`official_evaluation_summary.json`](data/processed/official_evaluation_summary.json)。它不能替代中文核心语料的正式质量报告。
 
 | 召回策略 | Cross-Encoder | Recall@3 | MRR | nDCG@3 | 平均延迟 | 延迟计数 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -314,6 +395,44 @@ docker compose up --build
   --database data/ragforge_official_500.db \
   --top-k 3 --candidate-k 100
 ```
+
+### 人机协同 benchmark 工作流
+
+LLM 只生成候选初稿，不能直接写入正式 benchmark。候选文件保存完整原文以便审核，默认写入已被 `.gitignore` 排除的 `data/benchmark_work/`；导出命令只处理带审核人和审核时间的 `approved` 样本。
+
+```bash
+# 1. 按机动车保险规范生成 120 条待审核候选，其中 10 条为无答案候选
+.venv/bin/python scripts/benchmark_workflow.py generate
+
+# 2. 逐条批准、修改或拒绝；每次操作都会原子 checkpoint
+.venv/bin/python scripts/benchmark_workflow.py review --reviewer your-name
+.venv/bin/python scripts/benchmark_workflow.py status
+
+# 3. 只导出已经人工批准的样本
+.venv/bin/python scripts/benchmark_workflow.py export
+
+# 4. 对正式 v2 benchmark 运行检索消融
+.venv/bin/python scripts/run_official_evaluation.py
+```
+
+对 BGE 指令、候选池大小和 ANN 参数做独立检索实验时，使用统一矩阵脚本。每条输出都会记录实际 `embedding_model`（含 instruction mode）、重排模型、`candidate_k`、索引类型及墙钟耗时，便于比较质量-延迟，而不是把不同配置的分数混在一起。
+
+```bash
+# BGE query/passages instruction 消融；query_only 是生产默认值
+.venv/bin/python scripts/retrieval_experiments.py \
+  --database data/motor_insurance/ragforge_motor_insurance_main.db \
+  --benchmark data/motor_insurance/benchmark_v1.json \
+  --bge-instruction-modes query_only,both,none \
+  --candidate-k 10,20,30,50,100 \
+  --output data/processed/bge_instruction_ablation.json
+
+# 安装 pip install -e '.[ann]' 后，再对 HNSW efSearch 跑 recall/latency 曲线
+.venv/bin/python scripts/retrieval_experiments.py \
+  --vector-indexes hnsw --hnsw-ef-search 16,32,64,128 \
+  --output data/processed/hnsw_ablation.json
+```
+
+v2 样本保留 `reference_answer`、`key_facts`、`category`、稳定原文锚点与人工审核记录。无答案样本不声明伪 gold chunk，因此不进入 Recall/MRR 等检索指标分母；其数量会单独记录，供后续拒答评测使用。旧版 8 条锚点格式仍可复现。
 
 这些数字反映一个重要事实：真实重排提高了该小基准的排序指标，但本机 CPU 延迟超过 2 秒；向量单路在加入大量英文干扰文档后也表现很差。8 条查询只够做可复现的 smoke benchmark，不能外推为“94%答案准确率”。
 
@@ -341,6 +460,6 @@ RAGFORGE_DB=data/ragforge_official_500.db .venv/bin/uvicorn ragforge.api:app --p
 - 没有达到或验证 300 QPS。当前最佳实测只是无重排并发 4 时 13.136 req/s；带重排为 0.424 req/s。
 - 带 Cross-Encoder 的实测 P95 为 4.737 秒，因此 `<2s` SLA 未实现；无重排虽低于 2 秒，也不能替代完整问答链路 SLA。
 - DeepDoc 适配代码存在，但当前环境未安装 DeepDoc，因而没有真实的 73%→91.2% 解析准确率或 8→2.8 秒/页数据；这些指标未实现。
-- 没有 5,000+ 内部文件、94% 答案准确率或真实业务日均查询日志。本仓库只声明上面能够由本地报告复核的 500 份公开文档和检索/延迟结果。
+- 没有 5,000+ 内部文件、94% 答案准确率或真实业务日均查询日志。500 份权威金融保险来源清单不等于中文保险准确率；仍需在人工审核的中文保险 benchmark 上报告检索、引用与拒答指标。
 
 设计细节见 [DESIGN.md](DESIGN.md)。

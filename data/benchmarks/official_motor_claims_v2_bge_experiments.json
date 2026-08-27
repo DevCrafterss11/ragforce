@@ -1,0 +1,165 @@
+{
+  "measurement_kind": "retrieval_experiment_matrix",
+  "database": "data/motor_insurance/ragforge_motor_insurance_main.db",
+  "benchmark": "data/benchmarks/official_motor_claims_v2_bge.json",
+  "embedding_backend": "semantic",
+  "reranker_backend": "lexical",
+  "bge_instruction_modes": [
+    "query_only"
+  ],
+  "groups": [
+    {
+      "strategy": "bm25",
+      "rerank": false,
+      "top_k": 3,
+      "candidate_k": 100,
+      "vector_index": "brute_force",
+      "hnsw_ef_search": null,
+      "bge_instruction_mode": "query_only",
+      "embedding_model": "BAAI/bge-small-zh-v1.5|instruction=query_only",
+      "reranker_model": "lexical-test-fallback",
+      "wall_ms": 8843.894,
+      "provenance": {
+        "original": "基于 cn_motor_insurance 本地文档知识库的车险领域审核版正式评测集。",
+        "anchor_binding": "rebound to active database document IDs",
+        "database": "data/motor_insurance/ragforge_motor_insurance_main.db"
+      },
+      "metrics": {
+        "dataset_name": "official_motor_claims_v2",
+        "query_count": 55,
+        "answerable_query_count": 55,
+        "unanswerable_query_count": 0,
+        "strategy": "bm25",
+        "recall_at_k": 0.42727272727272725,
+        "precision_at_k": 0.16969696969696968,
+        "mrr": 0.3787878787878788,
+        "ndcg_at_k": 0.3892831240276431,
+        "avg_latency_ms": 147.69576363636364,
+        "latency_count": 55,
+        "latency_p50_ms": 119.392,
+        "latency_p95_ms": 139.2764,
+        "latency_p99_ms": 860.3214000000014,
+        "category_metrics": {
+          "claim_process": {
+            "query_count": 23,
+            "recall_at_k": 0.4782608695652174,
+            "precision_at_k": 0.17391304347826086,
+            "mrr": 0.391304347826087,
+            "ndcg_at_k": 0.4140747397515579
+          },
+          "coverage": {
+            "query_count": 32,
+            "recall_at_k": 0.390625,
+            "precision_at_k": 0.16666666666666666,
+            "mrr": 0.3697916666666667,
+            "ndcg_at_k": 0.3714641502260794
+          }
+        },
+        "dimension_metrics": {},
+        "run_id": "eval_f9decb4a667b"
+      }
+    },
+    {
+      "strategy": "vector",
+      "rerank": false,
+      "top_k": 3,
+      "candidate_k": 100,
+      "vector_index": "brute_force",
+      "hnsw_ef_search": null,
+      "bge_instruction_mode": "query_only",
+      "embedding_model": "BAAI/bge-small-zh-v1.5|instruction=query_only",
+      "reranker_model": "lexical-test-fallback",
+      "wall_ms": 8524.432,
+      "provenance": {
+        "original": "基于 cn_motor_insurance 本地文档知识库的车险领域审核版正式评测集。",
+        "anchor_binding": "rebound to active database document IDs",
+        "database": "data/motor_insurance/ragforge_motor_insurance_main.db"
+      },
+      "metrics": {
+        "dataset_name": "official_motor_claims_v2",
+        "query_count": 55,
+        "answerable_query_count": 55,
+        "unanswerable_query_count": 0,
+        "strategy": "vector",
+        "recall_at_k": 0.39090909090909093,
+        "precision_at_k": 0.1515151515151515,
+        "mrr": 0.3303030303030303,
+        "ndcg_at_k": 0.33977303181401697,
+        "avg_latency_ms": 139.64383636363635,
+        "latency_count": 55,
+        "latency_p50_ms": 116.522,
+        "latency_p95_ms": 138.1743,
+        "latency_p99_ms": 731.802100000001,
+        "category_metrics": {
+          "claim_process": {
+            "query_count": 23,
+            "recall_at_k": 0.43478260869565216,
+            "precision_at_k": 0.15942028985507245,
+            "mrr": 0.3695652173913043,
+            "ndcg_at_k": 0.3866430113354075
+          },
+          "coverage": {
+            "query_count": 32,
+            "recall_at_k": 0.359375,
+            "precision_at_k": 0.14583333333333331,
+            "mrr": 0.3020833333333333,
+            "ndcg_at_k": 0.3060852340330175
+          }
+        },
+        "dimension_metrics": {},
+        "run_id": "eval_dc18d5b1fe78"
+      }
+    },
+    {
+      "strategy": "rrf",
+      "rerank": false,
+      "top_k": 3,
+      "candidate_k": 100,
+      "vector_index": "brute_force",
+      "hnsw_ef_search": null,
+      "bge_instruction_mode": "query_only",
+      "embedding_model": "BAAI/bge-small-zh-v1.5|instruction=query_only",
+      "reranker_model": "lexical-test-fallback",
+      "wall_ms": 8472.674,
+      "provenance": {
+        "original": "基于 cn_motor_insurance 本地文档知识库的车险领域审核版正式评测集。",
+        "anchor_binding": "rebound to active database document IDs",
+        "database": "data/motor_insurance/ragforge_motor_insurance_main.db"
+      },
+      "metrics": {
+        "dataset_name": "official_motor_claims_v2",
+        "query_count": 55,
+        "answerable_query_count": 55,
+        "unanswerable_query_count": 0,
+        "strategy": "rrf",
+        "recall_at_k": 0.43636363636363634,
+        "precision_at_k": 0.16969696969696968,
+        "mrr": 0.3666666666666667,
+        "ndcg_at_k": 0.38317035558191775,
+        "avg_latency_ms": 140.28345454545456,
+        "latency_count": 55,
+        "latency_p50_ms": 116.508,
+        "latency_p95_ms": 139.26350000000002,
+        "latency_p99_ms": 733.9409200000011,
+        "category_metrics": {
+          "claim_process": {
+            "query_count": 23,
+            "recall_at_k": 0.4782608695652174,
+            "precision_at_k": 0.17391304347826086,
+            "mrr": 0.3840579710144928,
+            "ndcg_at_k": 0.40838214177019017
+          },
+          "coverage": {
+            "query_count": 32,
+            "recall_at_k": 0.40625,
+            "precision_at_k": 0.16666666666666666,
+            "mrr": 0.3541666666666667,
+            "ndcg_at_k": 0.36504938425909694
+          }
+        },
+        "dimension_metrics": {},
+        "run_id": "eval_84b3f04f4de6"
+      }
+    }
+  ]
+}

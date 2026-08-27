@@ -25,6 +25,7 @@ type Evidence = {
   vector_score: number;
   fused_score: number;
   rerank_score: number;
+  verified: boolean;
 };
 
 type AskResponse = {
@@ -33,6 +34,9 @@ type AskResponse = {
   grounded: boolean;
   model: string;
   latency_ms: number;
+  verification_status: "verified" | "partial" | "not_assessed" | "failed";
+  covered_aspects: string[];
+  missing_aspects: string[];
 };
 
 type DocumentItem = {
@@ -113,8 +117,8 @@ function sourceLabel(anchor: Anchor) {
 }
 
 function metricLabel(key: string, value: number) {
-  if (key.includes("latency")) return `${value.toFixed(1)} ms`;
   if (key === "latency_count") return String(Math.round(value));
+  if (key.includes("latency")) return `${value.toFixed(1)} ms`;
   return value.toFixed(4);
 }
 
@@ -420,21 +424,22 @@ export default function Home() {
             {answer && (
               <div className="answer-grid">
                 <article className="answer-card">
-                  <header><span className={answer.grounded ? "grounded" : "ungrounded"}>{answer.grounded ? "✓ 已通过引用校验" : "! 引用校验未通过"}</span><small>{answer.model} · {answer.latency_ms.toFixed(1)} ms</small></header>
+                  <header><span className={answer.grounded ? "grounded" : "ungrounded"}>{answer.grounded ? "✓ 已通过引用校验" : "! 证据不足"}</span><small>{answer.model} · {answer.latency_ms.toFixed(1)} ms</small></header>
                   <h3>回答</h3>
                   <div className="answer-text">{answer.answer.split("\n").map((line, index) => <p key={`${line}-${index}`}>{line}</p>)}</div>
+                  {answer.verification_status !== "not_assessed" && (answer.covered_aspects.length > 0 || answer.missing_aspects.length > 0) && <div className="verification-summary">{answer.covered_aspects.length > 0 && <p><b>已覆盖：</b>{answer.covered_aspects.join("、")}</p>}{answer.missing_aspects.length > 0 && <p><b>证据不足：</b>{answer.missing_aspects.join("、")}</p>}</div>}
                 </article>
                 <aside className="evidence-panel">
                   <header><div><span>EVIDENCE</span><h3>证据链</h3></div><b>{answer.evidence.length}</b></header>
                   <div className="evidence-list">
                     {answer.evidence.map((item, index) => (
                       <details key={item.anchor.evidence_id} open={index === 0}>
-                        <summary><span>{String(index + 1).padStart(2, "0")}</span><div><b>{item.anchor.document_title}</b><small>{sourceLabel(item.anchor)}</small></div><i>＋</i></summary>
+                        <summary><span>{String(index + 1).padStart(2, "0")}</span><div><b>{item.anchor.document_title}</b><small>{sourceLabel(item.anchor)} · {item.verified ? "已复核" : "候选证据"}</small></div><i>＋</i></summary>
                         <div className="evidence-body">
                           <p>{item.text}</p>
                           {item.anchor.table_html?.map((table, tableIndex) => <iframe key={tableIndex} className="table-preview" sandbox="" title={`${item.anchor.document_title} 表格 ${tableIndex + 1}`} srcDoc={`<style>body{margin:0;font:12px sans-serif;color:#263b33}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd5cf;padding:6px;text-align:left}</style>${table}`} />)}
                           <a className="source-link" href={evidenceSourceHref(apiBase, item.anchor)} target="_blank" rel="noreferrer">打开原始文件{item.anchor.page ? ` · 第 ${item.anchor.page} 页` : ""}{item.anchor.start_time ? ` · ${item.anchor.start_time}` : ""}</a>
-                          <dl><div><dt>evidence_id</dt><dd>{item.anchor.evidence_id}</dd></div><div><dt>融合分</dt><dd>{item.fused_score.toFixed(4)}</dd></div><div><dt>重排分</dt><dd>{item.rerank_score.toFixed(4)}</dd></div></dl>
+                          <dl><div><dt>复核</dt><dd>{item.verified ? "通过" : "未采用"}</dd></div><div><dt>evidence_id</dt><dd>{item.anchor.evidence_id}</dd></div><div><dt>融合分</dt><dd>{item.fused_score.toFixed(4)}</dd></div><div><dt>重排分</dt><dd>{item.rerank_score.toFixed(4)}</dd></div></dl>
                         </div>
                       </details>
                     ))}
@@ -515,7 +520,7 @@ export default function Home() {
               <article className="accent"><span>LAST LATENCY</span><b>{stats?.latest_evaluation ? `${stats.latest_evaluation.latency_ms.toFixed(1)}` : "—"}<i>{stats?.latest_evaluation ? "ms" : ""}</i></b><small>最近一次评测平均检索延迟</small></article>
             </div>
             <div className="evaluation-board">
-              <header><div><span>LATEST EVALUATION</span><h3>{stats?.latest_evaluation?.dataset_name || "尚未运行评测"}</h3>{stats?.latest_evaluation?.config && <p className="evaluation-config">{stats.latest_evaluation.config.strategy?.toUpperCase()} · Top {stats.latest_evaluation.config.top_k} · 候选 {stats.latest_evaluation.config.candidate_k} · {stats.latest_evaluation.config.rerank ? "已重排" : "无重排"}</p>}</div>{stats?.latest_evaluation && <time>{dateLabel(stats.latest_evaluation.created_at)}</time>}</header>
+              <header><div><span>LATEST EVALUATION</span><h3>{stats?.latest_evaluation?.dataset_name.replaceAll("_", "_\u200B") || "尚未运行评测"}</h3>{stats?.latest_evaluation?.config && <p className="evaluation-config">{stats.latest_evaluation.config.strategy?.toUpperCase()} · Top {stats.latest_evaluation.config.top_k} · 候选 {stats.latest_evaluation.config.candidate_k} · {stats.latest_evaluation.config.rerank ? "已重排" : "无重排"}</p>}</div>{stats?.latest_evaluation && <time>{dateLabel(stats.latest_evaluation.created_at)}</time>}</header>
               {metricEntries.length ? (
                 <div className="metric-list">{metricEntries.map(([key, value]) => <div key={key} className={key.includes("latency") ? "latency-metric" : "quality-metric"}><span>{key.replaceAll("_", " ")}</span><b>{metricLabel(key, value)}</b>{!key.includes("latency") && <i style={{ width: `${Math.min(100, Math.max(2, value * 100))}%` }} />}</div>)}</div>
               ) : (

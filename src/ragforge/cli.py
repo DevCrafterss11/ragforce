@@ -7,14 +7,19 @@ import json
 import os
 from pathlib import Path
 
-from ragforge.corpus import download_official_sources, evaluate_anchor_benchmark, ingest_official_sources
+from ragforge.corpus import (
+    download_official_sources,
+    evaluate_anchor_benchmark,
+    ingest_official_sources,
+    write_download_report,
+)
 from ragforge.service import RagForgeService
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="RAGForge local ingestion CLI")
     parser.add_argument("path", nargs="?", help="path to a supported document, subtitle, audio, or video file")
-    parser.add_argument("--database", default=os.environ.get("RAGFORGE_DB", "data/ragforge.db"))
+    parser.add_argument("--database", default=os.environ.get("RAGFORGE_DB", "data/motor_insurance/ragforge_motor_insurance_main.db"))
     parser.add_argument("--document-id", default=None)
     parser.add_argument("--chunk-size", type=int, default=500)
     parser.add_argument("--chunk-overlap", type=int, default=80)
@@ -23,21 +28,26 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=4, help="目录导入时的并发解析线程数")
     parser.add_argument("--embedding", choices=["semantic", "hash"], default=os.environ.get("RAGFORGE_EMBEDDING", "semantic"))
     parser.add_argument("--reranker", choices=["cross-encoder", "lexical"], default=os.environ.get("RAGFORGE_RERANKER", "cross-encoder"))
-    parser.add_argument("--download-official-corpus", action="store_true", help="下载 sources manifest 中的公开保险材料并写入真实来源报告")
+    parser.add_argument(
+        "--download-authoritative-zh-corpus",
+        "--download-official-corpus",
+        dest="download_authoritative_zh_corpus",
+        action="store_true",
+        help="下载来源清单中的中文权威保险材料，并写入 URL、发布日期、下载时间和 SHA-256 报告",
+    )
     parser.add_argument("--evaluate-official-benchmark", action="store_true", help="对已导入公开保险材料运行人工锚点基准")
     args = parser.parse_args()
     service = RagForgeService(Path(args.database), embedding_backend=args.embedding, reranker_backend=args.reranker)
-    if args.download_official_corpus:
-        report = download_official_sources("data/official_sources.json", "data/raw/official_insurance")
-        Path("data/processed").mkdir(parents=True, exist_ok=True)
-        Path("data/processed/official_download_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(ingest_official_sources(service, report))
+    if args.download_authoritative_zh_corpus:
+        report = download_official_sources("data/official_sources.json", "data/raw/financial_insurance_zh")
+        write_download_report("data/processed/official_zh_download_report.json", report)
+        print(json.dumps(ingest_official_sources(service, report), ensure_ascii=False, indent=2))
         return
     if args.evaluate_official_benchmark:
         print(evaluate_anchor_benchmark(service, "data/benchmarks/official_motor_claims.json", rerank=args.reranker == "cross-encoder"))
         return
     if not args.path:
-        parser.error("需要提供文档路径，或使用 --download-official-corpus / --evaluate-official-benchmark")
+        parser.error("需要提供文档路径，或使用 --download-authoritative-zh-corpus / --evaluate-official-benchmark")
     input_path = Path(args.path)
     if input_path.is_dir():
         supported = {

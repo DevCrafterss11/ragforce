@@ -10,8 +10,10 @@ os.environ["RAGFORGE_EMBEDDING"] = "hash"
 os.environ["RAGFORGE_RERANKER"] = "lexical"
 
 from ragforge import api
+from ragforge.engines import LLMUpstreamError
 from ragforge.models import SearchRequest
 from ragforge.service import RagForgeService
+from ragforge.vector_index import BruteForceVectorIndex
 
 
 def build_service(tmp_path: Path) -> RagForgeService:
@@ -41,6 +43,53 @@ def test_ingest_deduplicate_version_search_and_delete(tmp_path: Path) -> None:
     assert service.stats()["document_count"] == 1
     service.delete_document("policy")
     assert service.stats()["document_count"] == 0
+
+
+def test_ingest_reuses_cached_passage_embeddings_by_content_hash(tmp_path: Path) -> None:
+    service = build_service(tmp_path)
+
+    class CountingEmbedding:
+        name = "counting-test"
+        passage_calls = 0
+
+        def encode(self, text: str) -> list[float]:
+            return self.encode_query(text)
+
+        def encode_query(self, text: str) -> list[float]:
+            return [1.0, 0.0] if "理赔" in text else [0.0, 1.0]
+
+        def encode_passages(self, texts: list[str]) -> list[list[float]]:
+            self.passage_calls += len(texts)
+            return [[1.0, 0.0] if "理赔" in text else [0.0, 1.0] for text in texts]
+
+        def encode_many(self, texts: list[str]) -> list[list[float]]:
+            return self.encode_passages(texts)
+
+        @staticmethod
+        def cosine(left: list[float], right: list[float]) -> float:
+            return sum(a * b for a, b in zip(left, right))
+
+    embedding = CountingEmbedding()
+    service.embedding = embedding  # type: ignore[assignment]
+    first = tmp_path / "first.txt"
+    second = tmp_path / "second.txt"
+    content = "理赔申请需要事故证明和费用单据。"
+    first.write_text(content, encoding="utf-8")
+    second.write_text(content, encoding="utf-8")
+
+    service.ingest_path(first, document_id="first")
+    service.ingest_path(second, document_id="second")
+
+    assert embedding.passage_calls == 1
+    chunks = service.repository.active_chunks()
+    assert all(chunk["metadata"]["content_hash"] for chunk in chunks)
+
+
+def test_brute_force_vector_index_returns_full_scores_and_top_ranking() -> None:
+    index = BruteForceVectorIndex([[1.0, 0.0], [0.0, 1.0], [0.7, 0.7]])
+    scores, ranking = index.search([1.0, 0.0], top_k=2)
+    assert ranking == [0, 2]
+    assert scores[0] > scores[1]
 
 
 def test_async_upload_download_reprocess_and_delete(tmp_path: Path, monkeypatch) -> None:
@@ -85,25 +134,56 @@ def test_health_and_evaluation_history(tmp_path: Path, monkeypatch) -> None:
     service = build_service(tmp_path)
     monkeypatch.setattr(api, "service", service)
     client = TestClient(api.app)
-    assert client.get("/health").json() == {"status": "ok"}
+    health = client.get("/health")
+    assert health.json() == {"status": "ok"}
+    assert len(health.headers["x-request-id"]) == 32
+    assert client.get("/ready").json() == {"status": "ready", "database": "ok", "llm_configured": False}
+    metrics = client.get("/metrics").json()
+    assert metrics["scope"] == "single_process"
+    assert metrics["request_count"] >= 2
+    assert any(row["route"] == "/health" for row in metrics["routes"])
     assert client.get("/evaluations").json() == []
     assert client.delete("/documents/..").status_code in {400, 404}
 
 
-def test_generated_answer_without_evidence_id_falls_back_to_cited_evidence(tmp_path: Path) -> None:
+def test_ask_returns_safe_actionable_llm_upstream_error(tmp_path: Path, monkeypatch) -> None:
+    service = build_service(tmp_path)
+
+    def fail_ask(request: SearchRequest):
+        del request
+        raise LLMUpstreamError("LLM 上游接口地址或模型不存在（HTTP 404）", status_code=404)
+
+    monkeypatch.setattr(service, "ask", fail_ask)
+    monkeypatch.setattr(api, "service", service)
+    response = TestClient(api.app).post("/ask", json={"query": "理赔材料", "rerank": False})
+    assert response.status_code == 502
+    assert response.json() == {"detail": "LLM 上游接口地址或模型不存在（HTTP 404）"}
+
+
+def test_generated_answer_without_citation_gets_one_repair_attempt(tmp_path: Path) -> None:
     service = build_service(tmp_path)
     source = tmp_path / "claims.txt"
     source.write_text("理赔需要事故证明。", encoding="utf-8")
     service.ingest_path(source, document_id="claims")
     service.generator.api_key = "test-only"
     service.generator.model = "test-model"
+    service.generator.verify_evidence = lambda question, context: (  # type: ignore[method-assign]
+        '{"verified_labels":["[E1]"],"coverage_status":"verified","covered_aspects":["理赔材料"],"missing_aspects":[]}'
+    )
     service.generator.answer = lambda question, context: "理赔需要提交材料。"  # type: ignore[method-assign]
+    service.generator.repair_citations = lambda question, context, draft: "理赔需要提交材料。[E1]"  # type: ignore[method-assign]
 
     result = service.ask(SearchRequest(query="理赔需要什么", rerank=False))
     assert result.grounded is True
-    assert result.model == "extractive-fallback"
-    assert "已自动切换为可核验的原文证据" in result.answer
-    assert "chk_" in result.answer
+    assert result.model == "test-model"
+    assert "[E1]" not in result.answer
+    assert "[1]" in result.answer
+    assert result.evidence[0].anchor.evidence_id.startswith("chk_")
+    assert result.stage_latency_ms["search"] >= 0
+    assert result.stage_latency_ms["verification"] >= 0
+    assert result.stage_latency_ms["generation"] >= 0
+    assert result.stage_latency_ms["citation_repair"] >= 0
+    assert result.stage_latency_ms["total"] == result.latency_ms
 
 
 def test_ingest_job_recovery_and_document_race_guard(tmp_path: Path, monkeypatch) -> None:

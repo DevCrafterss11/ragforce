@@ -21,6 +21,7 @@ documents = [
     "xlrd>=2.0.1",
 ]
 retrieval = ["sentence-transformers>=3.0.0"]
+ann = ["hnswlib>=0.8.0"]
 ocr = [
     "numpy>=1.24",
     "pymupdf>=1.24.0",

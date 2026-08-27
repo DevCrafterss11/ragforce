@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "dataset_name": "cn_motor_insurance_authoritative_v1",
+  "domain": "motor_insurance_cn",
+  "language": "zh-CN",
+  "jurisdiction": "CN",
+  "purpose": "中国机动车保险领域的可追溯检索与引用评测",
+  "active_status": "effective",
+  "target_documents": {"minimum": 120, "recommended": 150, "maximum": 180},
+  "source_classes": {
+    "public_model_clause": {"target": 15, "required": true},
+    "regulation": {"target": 30, "required": true},
+    "insurer_product_clause": {"target": 75, "required": true},
+    "service_guidance": {"target": 30, "required": true},
+    "hard_negative": {"target": 40, "required": false}
+  },
+  "required_metadata": [
+    "publisher", "source_url", "landing_page", "published_at", "downloaded_at",
+    "raw_sha256", "source_class", "domain", "insurance_type", "status"
+  ],
+  "benchmark": {
+    "schema_version": 2,
+    "target_queries": 120,
+    "categories": {
+      "coverage": 40,
+      "claim_process": 25,
+      "cross_source": 20,
+      "product_generalization": 15,
+      "temporal": 10,
+      "unanswerable": 10
+    },
+    "required_review": true,
+    "document_level_split": true,
+    "metrics": ["recall@5", "mrr", "ndcg@5", "unanswerable_rejection_rate", "p50_ms", "p95_ms"]
+  },
+  "exclusions": [
+    "非中国大陆机动车保险材料",
+    "非发布方转载或营销文章",
+    "无法确认版本或生效状态的产品页面",
+    "与机动车保险无关的泛金融文件",
+    "模型生成且未经人工审核的问答和证据"
+  ]
+}

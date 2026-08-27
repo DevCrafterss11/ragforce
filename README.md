@@ -158,7 +158,7 @@ docker compose up --build
 
 ## 前端截图与快速操作
 
-以下截图固定使用历史性能压力库的 500 文档快照：500 个文档、5,574 个 active chunks、6 次已落库评测。它们用于展示操作台和性能测量界面，不代表当前中文核心语料规模。画面中的计数、模型状态、检索结果和评测指标均由运行中的 API 返回，不是静态演示数据。
+截图使用的是历史性能压力库快照，不能代表当前中文车险语料规模。当前正式车险库位于 `data/motor_insurance/cn_motor_insurance`，包含 160 个源文件，其中 146 个文档成功解析、6048 个 active chunks 已使用真实 BGE 向量入库。画面中的计数、模型状态、检索结果和评测指标均由运行中的 API 返回，不是静态演示数据。
 
 ### 首页与连接状态
 
@@ -180,9 +180,9 @@ docker compose up --build
 
 ### 真实评测数据
 
-![RAGForge 评测页：500 文档、5574 个片段及 Recall、MRR、nDCG 和延迟](docs/images/frontend-metrics.png)
+![RAGForge 评测页：文档、片段及 Recall、MRR、nDCG 和延迟](docs/images/frontend-metrics.png)
 
-评测页读取已经落库的运行结果，并展示数据集、策略、Top K、候选池、重排开关、质量指标和延迟分位数。当前 8 条人工标注只作为可复现 smoke benchmark，不能外推为生产答案准确率。
+评测页读取已经落库的运行结果，并展示数据集、策略、Top K、候选池、重排开关、质量指标和延迟分位数。当前正式车险评测集为 55 条人工审核样本；`official_motor_claims_v2_bge_top5_experiments.json` 保存了真实 BGE `Recall@5` 结果。
 
 首次使用可按下面的顺序操作：
 
@@ -350,7 +350,32 @@ docker compose up --build
 
 每次下载会生成 `data/processed/official_zh_download_report.json`，逐条记录来源 URL、最终下载 URL、发布日期、下载时间、文件大小、SHA-256、Content-Type、ETag 和 Last-Modified。入库前会重新计算 SHA-256；任何文件被替换、下载为错误页面、缺少来源字段或标记为非发布方原始内容都会失败。原始材料和本地报告由 `.gitignore` 排除，避免再分发第三方内容。
 
-## 双轴消融：真实结果
+## 中国车险评测：真实 BGE 结果
+
+当前正式车险数据库使用 `BAAI/bge-small-zh-v1.5` 生成真实向量，评测集为 55 条人工审核、重新绑定当前数据库锚点的车险问题。配置为 `Top K=5`、候选池 100、brute-force 向量检索，未启用 Cross-Encoder。结果文件为 [`official_motor_claims_v2_bge_top5_experiments.json`](data/benchmarks/official_motor_claims_v2_bge_top5_experiments.json)。
+
+| 检索策略 | Recall@5 | Precision@5 | MRR | nDCG@5 | 平均延迟 |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 0.5136 | 0.1236 | 0.3988 | 0.4266 | 144.34 ms |
+| BGE 向量 | 0.4727 | 0.1091 | 0.3485 | 0.3754 | 140.93 ms |
+| BM25 + BGE RRF | 0.4909 | 0.1164 | 0.3785 | 0.4064 | 140.82 ms |
+
+这组结果是检索指标，不是端到端答案准确率；当前 v2 样本全部为可回答问题，尚未覆盖 `unanswerable` 和 `temporal` 拒答/时效性分项。
+
+复现当前车险 `Recall@5` 评测：
+
+```bash
+PYTHONPATH=src TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 \
+.venv/bin/python scripts/retrieval_experiments.py \
+  --database data/motor_insurance/ragforge_motor_insurance_main.db \
+  --benchmark data/benchmarks/official_motor_claims_v2_bge.json \
+  --top-k 5 --candidate-k 100 \
+  --strategies bm25,vector,rrf --rerank-modes false \
+  --vector-indexes brute_force --embedding semantic --reranker lexical \
+  --output data/benchmarks/official_motor_claims_v2_bge_top5_experiments.json
+```
+
+## 历史评测：兼容结果
 
 [`official_motor_claims.json`](data/benchmarks/official_motor_claims.json) 是依据中保协公开条款人工核对的 8 条检索锚点。下表是在历史 500 文档混合语言压力库上运行的检索策略 × 重排消融，完整机器环境、run id 和精确小数位保存在 [`official_evaluation_summary.json`](data/processed/official_evaluation_summary.json)。它不能替代中文核心语料的正式质量报告。
 

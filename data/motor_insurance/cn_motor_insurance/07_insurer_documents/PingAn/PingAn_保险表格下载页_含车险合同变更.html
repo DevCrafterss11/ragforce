@@ -1,0 +1,2423 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>表格下载-保险表格-平安保险</title>
+<meta name="copyright" content="本页版权归中国平安所有。All Rights Reserved" />
+<meta name="version" content="个人保险策划稿7.1(P38)" />
+<meta name="author" content="lw 2009-7-24" />
+<meta name="description" content="//description"/>
+<meta name="keywords" content="//keywords"/>
+<script type="text/javascript" src="//pscript1.4008000000.com/app_js/property/common/jquery-1.3.2.js"></script>
+<script type="text/javascript" src="//pscript1.4008000000.com/app_js/property/common/dyLoadingCss.js"></script>
+<script type="text/javascript">
+//动态加载 CSS 文件
+dyLoadingCss.css("/app_css/property/common/general.css");
+dyLoadingCss.css("/app_css/property/common/global.css");
+dyLoadingCss.css("/app_css/property/common/header.css");
+dyLoadingCss.css("/app_css/property/priceAnnouncement/insurance.css");
+dyLoadingCss.css("/app_css/property/priceAnnouncement/simple_b_header.css");
+dyLoadingCss.css("/app_css/property/priceAnnouncement/simple_c_header.css");
+dyLoadingCss.css("/app_css/property/priceAnnouncement/simple_header.css");
+dyLoadingCss.css("/app_css/property/priceAnnouncement/zujian.css");
+dyLoadingCss.css("/app_css/property/common/new_header.css");
+dyLoadingCss.css("/app_js/property/common/default/pa_ui_dialog.css");
+dyLoadingCss.css("/app_js/property/common/default/pa_ui.css");
+//动态加载 JS 文件
+dyLoadingCss.js("/app_js/property/common/jquery-ui-1.7.1.js");
+dyLoadingCss.js("/app_js/property/common/jquery.cookie.js");
+/* dyLoadingCss.js("/app_js/property/common/pa_ui_accordion.js"); */
+dyLoadingCss.js("/app_js/property/common/beans-page-for-list.js");
+dyLoadingCss.js("/app_js/property/common/cms_beans.js");
+/* dyLoadingCss.js("/app_js/property/common/pa_ui_dialog.js"); */
+</script>
+</head>
+<body>
+			<script>
+		var isScale = false
+		if(sessionStorage.getItem('PROPERTY_IS_SCALE')){
+			scalePage()
+		}
+		function scalePage(){
+			if(!isScale){
+				$('body').attr('style','transform: translateZ(0) scale(1.5);transform-origin: left top;')
+				$('.scale_msg').html('常规版')
+				isScale = true
+				window.scrollTo(document.body.offsetWidth/4,0)
+				sessionStorage.setItem('PROPERTY_IS_SCALE',true) 
+			}else{
+				$('body').attr('style','transform: translateZ(0) scale(1);transform-origin: left top;')
+				$('.scale_msg').html('大字版')
+				isScale = false
+				sessionStorage.setItem('PROPERTY_IS_SCALE','') 
+				function isWindowsOS() {
+					var agnet = navigator.userAgent.toLowerCase();
+					if (~agnet.indexOf('win') === 0) {
+						return false;
+					}
+					return true;
+				}
+				var devicePixelRatio = window.devicePixelRatio
+				var c = document.querySelector('#body')
+				if (devicePixelRatio > 1 && isWindowsOS()) {
+					c.style.zoom = 1 / devicePixelRatio
+				}
+				if (devicePixelRatio > 1 && !isWindowsOS()) {
+					c.style.zoom = 0.8
+				}
+			}
+		}
+	</script>
+	<style></style>
+	<link type="text/css" rel="stylesheet" href="https://pcss1.4008000000.com/app_css/property/index/property.css" />
+	<link type="text/css" rel="stylesheet" href="https://pcss1.4008000000.com/app_css/property/common/header_left_top_v30_pablic.css"/>
+	<link type="text/css" rel="stylesheet" href="https://pcss1.4008000000.com/app_css/property/common/new-header.css"/>
+	<!-- <link rel="stylesheet" href="//pcss1.4008000000.com/app_css/property/common/header.css"/> -->
+	<!-- <link type="text/css" rel="stylesheet" href="./images/new-header.css"/> -->
+	<script type="text/javascript" src="../js/goCommonPage.js"></script>
+	<script src="https://pscript1.4008000000.com/app_js/4008000000/v20/faxian/dyLoadingOrigin.js"></script>
+	<!-- <script type="text/javascript" src="https://pscript1.4008000000.com/app_js/property/common/jquery-1.3.2.js"></script> -->
+	<!-- <script type="text/javascript">
+		dyLoadingOrigin.css('https://pcss1.4008000000.com/app_css/property/common/header.css')
+	</script> -->
+	<!--<script type="text/javascript">
+						window.onload = function() {
+							var divall = document.getElementsByTagName("div");
+							for(var i = 0; i < divall.length; i++) {
+								var this_class1 = divall[i].className;
+								var this_class = String(this_class1);
+								if(this_class.indexOf("slidown") > -1) {
+									divall[i].onmouseover = function() {
+
+										var nodss = this.getElementsByTagName("div");
+
+										for(var j = 0; j < nodss.length; j++) {
+											var cl = nodss[j].className;
+											var clname = String(cl);
+											//alert(clname)
+											if(clname.indexOf("hide") > -1) {
+												clname = clname.replace("hide", "show")
+													//alert(clname)
+												nodss[j].className = clname;
+											}
+										}
+									};
+									divall[i].onmouseout = function() {
+										var nodss = this.getElementsByTagName("div");
+
+										for(var j = 0; j < nodss.length; j++) {
+											var cl = nodss[j].className;
+											var clname = String(cl);
+											//alert(clname)
+											if(clname.indexOf("show") > -1) {
+												clname = clname.replace("show", "hide")
+													//alert(clname)
+												nodss[j].className = clname;
+											}
+										}
+									};
+								}
+							}
+						}
+	</script>-->
+	<!-- <script>
+		var pingan_sdk_appid = "BB5893E6B132FE7FF276F832CA7EA7B4";
+		var pingan_sdk_vn = "1.0.0";
+		var pingan_sdk_vc = "1.0.0";
+	</script>
+<script type="text/javascript" src="//iobs02.pingan.com.cn/download/eits-access-dmz-prd/h5sdk_s_3.0.0.js"></script>
+	<script type="text/javascript" src="https://one.pingan.com.cn/paone/static/lib/prd/paoneCommonHeader.js"></script>
+	<script>
+	window.onload = function(){
+	document.getElementById('top_barid').innerHTML= HeadMenu.getPaoneCommonHeader('11045','平安产险','http://property.pingan.com/','MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCRJrGJW7aOv06sC/oEKk9DzbqRAi/rz5DCg/flwHhsZc9HxN0aENd/TG9pVA00w4DMPblHcIUEyu7Jf+sf0HzLnR3yTJBbs6zzO+zuoCHKLyvMOzasUcvdHBlDMLOpZrlhyNUFRcxw2QGhUKFIKRwmzKJDDGB1BMzli5Dp8VaB4wIDAQAB','http://property.pingan.com/',false,true);
+	HeadMenu.initPaoneCommonHeaderEvent();}
+	</script> -->
+	<div style="height: 94px;width: 100%;"></div>
+	<div id="header" style="width:100%; height: 94px; position:fixed; z-index:5;top:0; left:0; background-color: #fff;">
+		<div id="life_header" style="display:flex;justify-content:center;align-content:center">
+			<!-- <div class="pa_logo"></div> -->
+			<div class="pa-logo-container">
+				<img style="height: 94px;width: 16rem" src="https://pcss1.4008000000.com/app_css/property/common/pingan-logo@3x.png" alt="">
+			</div>
+			<div class="pa-chanxian-logo-container">
+				<img src="https://pcss1.4008000000.com/app_css/property/common/cx-logo@3x.png" style="height: 94px;width: 14.5rem" alt="">
+			</div>
+			<!-- <a onclick="dtTracker('customerTrack','PACX_H00045291',''); goCommonPage('http://www.pingan.com/','pingan')" href="javascript:void(0);" class="new_logo_link" otype="button" target="_blank" otitle="首页-中国平安" title="中国平安">
+			</a> -->
+			<div class="new_logo_seach c">
+				<!--logo-->
+				<!-- <div class="new_logo_show">
+					<div class="logo_img_link">
+						<a onclick="dtTracker('customerTrack','PACX_H00045291',''); goCommonPage('http://www.pingan.com/','pingan')" href="javascript:void(0);" class="logo_link" otype="button" target="_blank" otitle="首页-中国平安" title="中国平安"></a>
+					</div>
+				</div> -->
+				<div class="new_nav">
+					<ul class="c new_nav_list" id="navList2">
+						<li class="menu-1 new_nav_list_li">
+							<a href="/index.shtml" onclick="dtTracker('customerTrack','PACX_H00045292','')">首页</a>
+						</li>
+						<li class="menu-2 new_nav_list_li">
+							<a href="javascript:void(0);" onclick="dtTracker('customerTrack','PACX_H00045293','');goCommonPage('https://baoxian.pingan.com?WT.mc_id=property-home','baoxian')">保险产品</a>
+							<p class="menu-nav" style="display: none">
+								<a onclick="dtTracker('customerTrack','PACX_H00045294',''); goCommonPage('https://baoxian.pingan.com/product/lvyoubaoxian.shtml?WT.mc_id=property-home','baoxian')" href="javascript:void(0);">旅游险</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045295',''); goCommonPage('https://baoxian.pingan.com/product/yiwaibaoxian.shtml?WT.mc_id=property-home','baoxian')" href="javascript:void(0);">意外险</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045296',''); goCommonPage('https://baoxian.pingan.com/product/caichanbaoxian.shtml?WT.mc_id=property-home','baoxian')" href="javascript:void(0);">财产险</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045297',''); goCommonPage('https://baoxian.pingan.com/product/jiankangbaoxian.shtml?WT.mc_id=property-home','baoxian')" href="javascript:void(0);">健康险</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045298',''); goCommonPage('https://baoxian.pingan.com/product/ertongzongheyiliaobaoxian.shtml?WT.mc_id=property-home','baoxian')" href="javascript:void(0);">少儿险</a>
+								<a onclick="goCommonPage('https://www.4008000000.com/','chexian')" href="javascript:void(0);">车险</a>
+							</p>
+						</li>
+						<li class="menu-3 new_nav_list_li">
+							<a onclick="dtTracker('customerTrack','PACX_H00045299','')" href="/qiyekehu/qiyecaichan.shtml">企业客户</a>
+							<p class="menu-nav" style="display: none">
+								<a href="/qiyekehu/qiyecaichan.shtml" onclick="dtTracker('customerTrack','PACX_H00045299','')">企业财产</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045300','');goCommonPage('https://www.4008000000.com/zaixiangoumai/baoxian/tuanyixian.shtml','chexian')" href="javascript:void(0);">员工财产</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045301','')" href="/qiyekehu/xinyongbaozhang.shtml">信用保障</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045302','')" href="/qiyekehu/jingyingbaozhang.shtml">经营保障</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045303','')" href="/qiyekehu/fengxianfangkong.shtml">风险防控</a>
+							</p>
+						</li>
+						<li class="menu-4 new_nav_list_li">
+							<a onclick="dtTracker('customerTrack','PACX_H00045304','')" href="/kehufuwu.shtml">服务与活动</a>
+							<p class="menu-nav" style="display: nonepadding: 0 0 0 14px;">
+								<a onclick="dtTracker('customerTrack','PACX_H00045305','')" class="prohibitTC" href="/kehufuwu/baodanchaxun.shtml">保单及理赔查询</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045306','')" href="/kehufuwu/lipeifuwu.shtml">理赔服务</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045307','')" href="/kehufuwu/tiaokuan.shtml">产险条款</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045308','')" href="/kehufuwu/faq.shtml">常见问题</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045309','')" href="/kehufuwu/biaogexiazai.shtml">表格及文件下载</a>
+								<a href="/kehufuwu/tousuliuchenggongshi.shtml">投诉渠道及流程</a>
+								<a href="/kehufuwu/zhengxinyiyishouliqudao.shtml">征信异议受理渠道及流程</a>
+								<!-- 新增 -->
+								<a target="_blank" onclick="goCommonPage('https://www.4008000000.com/fx/disseminate/article-index08.shtml','chexian')" href="javascript:void(0);">消费者保护宣传</a>
+								<!-- 新增 -->
+								<a target="_blank"  href="/kehufuwu/jinrongpuhui.shtml">普惠金融推进月</a>
+							</p>
+						</li>
+						<li class="menu-5 new_nav_list_li">
+							<a onclick="dtTracker('customerTrack','PACX_H00045310','')" href="/jiagegonggao/licaibaotouzijingzhigonggao.shtml">价格公告</a>
+							<p class="menu-nav" style="display: none">
+								<a onclick="dtTracker('customerTrack','PACX_H00045311','')" href="/jiagegonggao/licaibaotouzijingzhigonggao.shtml">理财宝投资净值公告</a>
+								<a onclick="dtTracker('customerTrack','PACX_H00045312','')" href="/jiagegonggao/licaibaotouzibaogao.shtml">理财宝投资报告</a>
+							</p>
+						</li>
+						<li class="menu-6 new_nav_list_li"><a onclick="dtTracker('customerTrack','PACX_H00045313','')" href="/gongkaixinxipilu/gongsigaikuang.shtml" otype="button" otitle="公开信息披露">公开信息披露</a>
+										<div class="menu-nav" style=" display: none">
+												<div class="menu-sed">
+														 <!-- <div class="title">基本信息<i class="sidebar-icon"></i></div> -->
+														 <div class="title"><span style="float:left; margin:0; display:block;" onclick="dtTracker('customerTrack','PACX_H00045314','')">基本信息</span><i class="sidebar-icon"></i></div>
+														 <div class="menu-sed-con" style="display: none">
+																 <a href="/gongkaixinxipilu/gongsigaikuang.shtml" otype="button" otitle="公司概况" onclick="dtTracker('customerTrack','PACX_H00045315','')">公司概况</a>
+															 <a href="/gongkaixinxipilu/gongsizhiligaiyao.shtml" otype="button" otitle="公司治理概要" onclick="dtTracker('customerTrack','PACX_H00045316','')">公司治理概要</a>
+															 <a href="/gongkaixinxipilu/fenzhijigou.shtml" otype="button" otitle="分支机构信息" onclick="dtTracker('customerTrack','PACX_H00045317','')">分支机构信息</a>
+															<a href="/gongkaixinxipilu/baoxianchanpinmulujitiaokuan.shtml" otype="button" otitle="产品基本信息" onclick="dtTracker('customerTrack','PACX_H00045318','')">产品基本信息</a>
+														 </div>
+												</div>
+													 <div class="menu-sed" style="text-align: left;">
+															<a style="text-align: left;" onclick="dtTracker('customerTrack','PACX_H00045319','')" href="/gongkaixinxipilu/nianduxinxipilubaogao.shtml" otype="button" otitle="年度信息">年度信息</a>
+													 </div>
+													 <div class="menu-sed" style="text-align: left;">
+															<a style="text-align: left;" onclick="dtTracker('customerTrack','PACX_H00045320','')" href="/gongkaixinxipilu/zhongdashixiang.shtml" otype="button" otitle="重大事项">重大事项</a>
+													 </div>
+													 <div class="menu-sed">
+														 <div class="title"><span style="float:left; margin:0; display:block;" onclick="dtTracker('customerTrack','PACX_H00045321','')" >专项信息</span><i class="sidebar-icon"></i></div>
+														 <div class="menu-sed-con" style="display: none">
+																 <a onclick="dtTracker('customerTrack','PACX_H00045322','')" href="/gongkaixinxipilu/zhongdaguanlianjiaoyi.shtml" otype="button" otitle="关联交易">关联交易</a>
+																 <a onclick="dtTracker('customerTrack','PACX_H00045323','')" href="/gongkaixinxipilu/gudongguquan.shtml" otype="button" otitle="股东股权">股东股权</a>
+																 <a onclick="dtTracker('customerTrack','PACX_H00045324','')" href="/gongkaixinxipilu/changfunenglixinxipilubaogao.shtml" otype="button" otitle="偿付能力">偿付能力</a>
+															 <a onclick="dtTracker('customerTrack','PACX_H00045325','')" href="/gongkaixinxipilu/hezuowangzhan.shtml" otype="button" otitle="互联网保险">互联网保险</a>
+										<a onclick="dtTracker('customerTrack','PACX_H00045326','')" href="/gongkaixinxipilu/pilushixiang.shtml" otype="button" otitle="资金运用">资金运用</a>
+															<a onclick="dtTracker('customerTrack','PACX_H00045327','')" href="/gongkaixinxipilu/xinxingchanpin.shtml" otype="button" otitle="新型产品">新型产品</a>
+															<a onclick="dtTracker('customerTrack','PACX_H00045328','')" href="/gongkaixinxipilu/jiaoqiangxianxinxipilubaogao.shtml" otype="button" otitle="交强险">交强险</a>
+															<a onclick="dtTracker('customerTrack','todo','')" href="/gongkaixinxipilu/jiankangxianpilou.shtml" otype="button" otitle="健康险披露业务">短期健康险</a>
+															<a href="/gongkaixinxipilu/baoxianxukezheng.shtml" otype="button" otitle="保险许可证">保险许可证</a>
+															<a onclick="dtTracker('customerTrack','PACX_H00045329','')" href="/gongkaixinxipilu/qitaxinxi.shtml" otype="button" otitle="其他信息">其他信息</a>
+															<a onclick="dtTracker('customerTrack','PACX_H00045329','')" href="/gongkaixinxipilu/yiwaixianpilu.shtml" otype="button" otitle="意外险">意外险</a>
+														 </div>
+													 </div>
+										</div>
+								 </li>
+						<li class="menu-7 new_nav_list_li">
+							<a onclick="dtTracker('customerTrack','PACX_H00045330','');goCommonPage('https://www.4008000000.com/','chexian')" href="javascript:void(0);">网销专区</a>
+						</li>
+						<li class="menu-8 new_nav_list_li">
+							<!-- 20180613<a href="http://about.pingan.com/chanxian/index.shtml"></a> -->
+							<a onclick="dtTracker('customerTrack','PACX_H00045331','')" href="/about/index.shtml">关于平安产险</a>
+						</li>
+					</ul>			
+					<div class="new_search_scale">
+						<div class="new_search c">
+							<form target="_blank" action="https://search.pingan.com/list_search.jsp" id="formA" name="formA" method="get">
+								<input type="hidden" id="hideType" name="type" value="">
+								<input class="new_search_input" onclick="dtTracker('customerTrack','PACX_H00045333','')" type="text" onblur="if(this.value==''|| this.value=='搜索'){this.value='搜索';this.style.color='#ABA9A9';}" onfocus=" if(this.value=='搜索'){this.value=''; this.style.color='#ABA9A9';} this.style.color='#666666'; " value="搜索" id="searchValue" name="keyword" class="Pingan-SText se_input" style="color: rgb(171, 169, 169);">
+							</form>
+						</div>
+						<div class="new_scale_container">
+							<div class="new_scale_box" onclick="scalePage()">
+								<div class="switch-logo"></div>
+								<p class="scale_msg">大字版</p>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!--seach-->
+				<div class="new_seach_show" style="width: 0;">
+					<!-- <div class="scale_box" onclick="scalePage()">
+						<img class="scale_icon" width="14" height="14" alt="图标" />
+						<p class="scale_msg">大字版</p>
+					</div>
+					<div id="header_seach_v30_pablic">
+						<div class="search2">
+							<form target="_blank" action="https://search.pingan.com/list_search.jsp" id="formA" name="formA" method="get">
+								<input type="hidden" id="hideType" name="type" value="">
+								<input onclick="dtTracker('customerTrack','PACX_H00045333','')" type="text" onblur="if(this.value==''|| this.value=='请输入关键字'){this.value='请输入关键字';this.style.color='#ABA9A9';}" onfocus=" if(this.value=='请输入关键字'){this.value=''; this.style.color='#ABA9A9';} this.style.color='#666666'; " value="请输入关键字" id="searchValue" name="keyword" class="Pingan-SText se_input" style="color: rgb(171, 169, 169);">
+							</form>
+							<div class="se_d">
+								<div otype="button" otitle="右上-站内搜索" id="Pingan_all" searall="true" class="se_all" style="text-align:left;">全部</div>
+								<ul id="pallThing" class="list" style="display: none">
+									<li onclick="dtTracker('customerTrack','PACX_H00045339','')" id="qb" otype="button" otitle="搜索范围-全部" class="">全部</li>
+									<li onclick="dtTracker('customerTrack','PACX_H00045340','')" id="bx" otype="button" otitle="搜索范围-保险" class="">保险</li>
+									<li onclick="dtTracker('customerTrack','PACX_H00045341','')" id="yh" otype="button" otitle="搜索范围-银行" class="">银行</li>
+									<li onclick="dtTracker('customerTrack','PACX_H00045342','')" id="tz" otype="button" otitle="搜索范围-投资" class="">投资</li>
+								</ul>
+							</div>
+							<div onclick="dtTracker('customerTrack','PACX_H00045343',''),common_search()" otype="button" otitle="右上—站内搜索" class="se_button">搜索</div>
+						</div>
+						<div class="link_bot" style="text-align:left;"> <span>热门搜索</span>:
+							<a onclick="dtTracker('customerTrack','PACX_H00045334',''); goCommonPage('https://search.pingan.com/list_search.jsp?keyword=%E8%BD%A6%E9%99%A9','pingan')" href="javascript:void(0);" id="sou1" otype="button" otitle="首页-热门搜索-车险" target="_blank">车险</a> |
+							<a onclick="dtTracker('customerTrack','PACX_H00045335',''); goCommonPage('https://search.pingan.com/list_search.jsp?keyword=%E4%BA%BA%E5%AF%BF%E4%BF%9D%E9%99%A9','pingan')" href="javascript:void(0);" id="sou2" otype="button" otitle="首页-热门搜索-人寿保险" target="_blank">人寿保险</a> |
+							<a onclick="dtTracker('customerTrack','PACX_H00045336',''); goCommonPage('https://search.pingan.com/list_search.jsp?keyword=%E4%BF%9D%E5%8D%95%E6%9F%A5%E8%AF%A2','pingan')" href="javascript:void(0);" id="sou3" otype="button" otitle="首页-热门搜索-保单查询" target="_blank">保单查询</a> |
+							<a onclick="dtTracker('customerTrack','PACX_H00045337',''); goCommonPage('https://search.pingan.com/list_search.jsp?keyword=%E4%BF%A1%E7%94%A8%E5%8D%A1','pingan')" href="javascript:void(0);" id="sou4" otype="button" otitle="首页-热门搜索-信用卡" target="_blank" >信用卡</a>
+							|
+							<a onclick="dtTracker('customerTrack','PACX_H00045338',''); goCommonPage('https://search.pingan.com/list_search.jsp?keyword=%E7%94%B5%E5%AD%90%E8%B4%A6%E6%88%B7','pingan')" href="javascript:void(0);" id="sou5" otype="button" otitle="首页-热门搜索-电子账户" target="_blank">电子账户</a>
+						</div>
+					</div> -->
+					<script>
+						try {
+							$(function() {
+									$('.search2 .se_all').mouseover(function() {
+										$(this).parents('.search2').find('.list').show();
+									})
+									$('.se_d .list li').click(function() {
+										var w = $('.se_d .list li').index(this);
+										//var w_word= $('.se_d .list li').eq(w).find('a').html();
+										var w_word = $('.se_d .list li').eq(w).html();
+										$(this).parents('.se_d').find('.se_all').html(w_word);
+										$(this).parent('.list').hide();
+									})
+									$('.search2').hover(function() {}, function() {
+										$(this).find('.list').slideUp();
+									})
+									$('.nav li').each(function() {
+										$(this).find('div dl:last').css('border', 'none');
+									})
+								}
+							)
+						} catch(e) {}
+					</script>
+					<script>
+						function objDome(obj) {
+							return document.getElementById(obj)
+						}
+						var hideType = document.getElementById('hideType');
+
+						function addEventHandler(oTarget, sEventType, fnHandler) {
+							if(oTarget.attachEvent) {
+								oTarget.attachEvent("on" + sEventType, fnHandler)
+							} else if(oTarget.addEventListener) {
+								oTarget.addEventListener(sEventType, fnHandler, false)
+							} else {
+								oTarget["on" + sEventType] = fnHandler;
+							}
+						}
+
+						function a() {
+							hideType.value = '';
+						}
+
+						function b() {
+							hideType.value = 'insurance';
+						}
+
+						function c() {
+							hideType.value = 'bank';
+						}
+
+						function d() {
+							hideType.value = 'invest';
+						}
+						//addEventHandler(document.getElementById('qb'), 'click', a);
+						//addEventHandler(document.getElementById('bx'), 'click', b);
+						//addEventHandler(document.getElementById('yh'), 'click', c);
+						//addEventHandler(document.getElementById('tz'), 'click', d);
+						document.getElementById('Pingan_all').onclick = function(e) {
+							var e = e || window.event;
+							if(document.getElementById('pallThing').style.display == 'none') {
+								document.getElementById('pallThing').style.display = 'block';
+							} else {
+								document.getElementById('pallThing').style.display = 'none';
+							}
+							e.stopPropagation ? e.stopPropagation() : (e.cancelBubble = true)
+						}
+						var Pahand = document.getElementById('pallThing').getElementsByTagName('li');
+						for(var i = 0; i < Pahand.length; i++) {
+							Pahand[i].onmouseover = function(e) {
+								//this.setAttribute('class','bg');
+								this.className = 'bg';
+							}
+							Pahand[i].onmouseout = function(e) {
+								this.className = '';
+							}
+							Pahand[i].onclick = function(e) {
+								var Ptext = this.innerHTML;
+								document.getElementById('Pingan_all').innerHTML = Ptext;
+								document.getElementById('pallThing').style.display = 'none';
+							}
+						}
+						document.documentElement.onclick = function(e) {
+							var e = e || window.event,
+								elem = e.target ? e.target : e.srcElement;
+							if(document.getElementById('pallThing').style.display == 'block') {
+								if(elem.tagName === 'UL' || elem.getAttribute('searAll') || (elem.tagName === 'LI' && elem.getAttribute('class').indexOf('fouus') > -1)) {
+									return false;
+								}
+								document.getElementById('pallThing').style.display = 'none';
+							}
+						}
+						function setCookiePa18adms_location() {
+							var date = new Date();
+							date.setTime(date.getTime() - 10000);
+							document.cookie = "pa18adms_location" + "=1; expire=" + date.toGMTString() + "; path=/";
+							var search_cookieHTML111 = document.createElement("iframe");
+							search_cookieHTML111.src = "https://search.pingan.com/test/reWriteAdmsCookie.html";
+							search_cookieHTML111.style.display = "none";
+							var bodyElem111 = document.getElementsByTagName("body")[0];
+							bodyElem111.appendChild(search_cookieHTML111);
+						}
+						function common_search() {
+							var searchValue = document.getElementById('searchValue');
+							var reg = /^\s+|\s+$/g;
+							var PinALL = "\u5168\u90E8";
+							var insuranceId = "\u4FDD\u9669";
+							var investmentId = "\u6295\u8D44";
+							var bankId = "\u94F6\u884C";
+							var emallContext = "https://search.pingan.com/list_search.jsp";
+							//var proTypeVal = $.trim($('.Pingan-All').text());
+							var proTypeVal = document.getElementById('Pingan_all').innerHTML.replace(reg, '');
+							var url = "";
+							switch(proTypeVal) {
+								case insuranceId:
+									url = "insurance";
+									break;
+								case bankId:
+									url = "bank";
+									break;
+								case investmentId:
+									url = "invest";
+									break;
+								default:
+									url = "";
+							}
+							var httpUrl = emallContext + '?keyword=' + encodeURIComponent(searchValue.value) + '&type=' + url;
+							if(searchValue.value.replace(reg, '') == "" || searchValue.value == "\u8BF7\u8F93\u5165\u5173\u952E\u5B57") {
+								searchValue.onfocus();
+								var newTypelink = "https://search.pingan.com/list_search.jsp?keyword=&type=" + url;
+								goCommonPage(newTypelink,'pingan')
+								// window.open(newTypelink, "_blank");
+								return false;
+							} else {
+								goCommonPage(httpUrl,'pingan')
+								// window.open(httpUrl, "_blank");
+							}
+						}
+					</script>
+				</div>
+			</div>
+		</div>
+	</div>
+
+<script type="text/javascript">
+	function isWindowsOS() {
+		var agnet = navigator.userAgent.toLowerCase();
+		if (~agnet.indexOf('win') === 0) {
+			return false;
+		}
+		return true;
+	}
+	function changeZoom() {
+		var devicePixelRatio = window.devicePixelRatio
+		var c = document.querySelector('#header')
+		if (devicePixelRatio > 1 && isWindowsOS()) {
+			c.style.zoom = 1 / devicePixelRatio
+		}
+		if (devicePixelRatio > 1 && !isWindowsOS()) {
+			c.style.zoom = 0.8
+		}
+		console.log('--devicePixelRatio--', devicePixelRatio)
+	}
+	$(document).ready(function(){
+        $("#navList2 li").hover(
+	        function(){
+	            $(this).find('.menu-nav').show();
+	        },
+	        function(){
+	            $(this).find('.menu-nav').hide();
+	            $(this).find(".menu-sed-con").hide();
+	            $(this).find(".sidebar-icon").removeClass("sidebar-icon-active");
+	        }
+	        );
+	    $(".menu-sed .title").click(function(){
+	    		$(this).find(".sidebar-icon").addClass("sidebar-icon-active");
+	    		$(this).siblings(".menu-sed-con").show();
+	    		$(this).parent(".menu-sed").siblings().find(".menu-sed-con").hide();
+	    		$(this).parent(".menu-sed").siblings().find(".sidebar-icon").removeClass("sidebar-icon-active");
+				});
+				if(sessionStorage.getItem('PROPERTY_IS_SCALE')){
+					$('.scale_msg').html('常规版')
+					window.scrollTo(document.body.offsetWidth/4,0)
+				}else{
+					$('.scale_msg').html('大字版')
+				}
+				// $('.scale_icon').attr('src',dyLoadingOrigin.img('/app_images/property/index/change-icon.png'))
+				changeZoom()
+	});
+
+</script>
+
+		<div class="c" id="main" style="text-align:left; width:998px; padding-bottom:40px; margin:0 auto;">
+			<div id="primary">
+	<div class="side_menu pa_ui_clicked">
+		<ul class="root" qrr="meuo">
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045365','')" href="//chexian.pingan.com/" title="汽车保险" target="_blank">汽车保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045366','')" href="//baoxian.pingan.com/product/lvyoubaoxian.shtml?WT.mc_id=property-home" title="旅游保险" target="_blank">旅游保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045367','')" href="//baoxian.pingan.com/product/caichanbaoxian.shtml?WT.mc_id=property-home" title="家庭财产保险" target="_blank">家庭财产保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045368','')" href="//baoxian.pingan.com/product/yiwaibaoxian.shtml?WT.mc_id=property-home" title="意外保险" target="_blank">意外保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045369','')" href="http://shop.pingan.com/baoxian/qianzhengbaoxian.shtml" title="签证保险" target="_blank">签证保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045370','')" href="/licaibaoxian.shtml" title="理财保险">理财保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045371','')" href="http://shop.pingan.com/baoxianka/baoxiankagoumai.shtml" title="自助保险卡" target="_blank">自助保险卡</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045372','')" href="/maoyixinyongbaoxian.shtml" title="贸易信用保险">贸易信用保险</a></div>
+				<ul class="dn">
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045373','')" href="/maoyixinyongbaoxian/guoneimaoyiduanqixinyongbaoxian.shtml" title="国内贸易短期信用保险">国内贸易短期信用保险</a></li>
+				</ul>
+			</li>
+			<!-- <li>
+				<div class="title"><a href="http://property.pingan.com/zhongxiaoqiyecaichanbaoxian.shtml" title="中小企业财产保险">中小企业财产保险</a></div>
+				<ul class="dn">
+					<li><a href="http://property.pingan.com/zhongxiaoqiyecaichanbaoxian/henglidaqiyezonghebaoxian.shtml" title="平安恒利达企业综合保险">平安恒利达企业综合保险</a></li>
+				</ul>
+			</li> -->
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045374','')" href="/daxingqiyecaichanbaoxian.shtml" title="企业财产保险">企业财产保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045375','')" href="/daxingqiyejingyingfengxianbaoxian.shtml" title="企业经营风险保险">企业经营风险保险</a></div>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045376','')" href="/jiagegonggao/licaibaotouzijingzhigonggao.shtml" title="产险价格公告">产险价格公告</a></div>
+				<ul class="dn">
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045377','')" href="/jiagegonggao/licaibaotouzijingzhigonggao.shtml" title="理财宝投资净值公告">理财宝投资净值公告</a></li>
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045378','')" href="/jiagegonggao/licaibaotouzibaogao.shtml" title="理财宝投资报告">理财宝投资报告</a></li>
+				</ul>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045379','')" href="/kehufuwu.shtml" title="产险客户服务">产险客户服务</a></div>
+				<ul class="dn">
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045380','')" href="/kehufuwu/baodanchaxun.shtml" title="保单及理赔查询">保单及理赔查询</a></li>
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045381','')" href="/kehufuwu/lipeifuwu.shtml" title="理赔服务">理赔服务</a></li>
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045382','')" href="/kehufuwu/tiaokuan.shtml" title="产险条款">产险条款</a></li>
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045383','')" href="/kehufuwu/faq.shtml" title="常见问题">常见问题</a></li>
+					<li><a onclick="dtTracker('customerTrack','PACX_H00045384','')" href="/kehufuwu/biaogexiazai.shtml" title="下载表格及文件">下载表格及文件</a></li>
+				</ul>
+			</li>
+			<li>
+				<div class="title"><a onclick="dtTracker('customerTrack','PACX_H00045385','')" href="/gongkaixinxipilu/gongsigaikuang.shtml" title="公开信息披露">公开信息披露</a></div>
+			</li>
+		</ul>
+	</div>
+</div>
+
+<script language="javascript" type="text/javascript">
+$(function(){
+     $("ul[qrr='meuo']").children("li").each(function(){
+     $(this).removeClass("collapse").addClass("expand");
+     $(this).click(
+		    function(){
+		        $("ul[qrr='meuo']").children("li").addClass("expand").removeClass("focus").removeClass("collapse");
+		        $(this).removeClass("expand");
+		        $(this).addClass("collapse").addClass("focus");
+		        }
+		    );
+	});
+	var arr = new Array();
+	var i = 0;
+	$("ul[qrr='meuo']>li").each(function() {
+		var arr2 = new Array();
+		var arr3 = new Array();
+		arr2.push($(this));
+		$(this).find("li").each(function() {
+			arr3.push($(this));
+		});
+		arr[i++] = new Array(arr2, arr3);
+	});
+	for ( var j = 0; j < arr.length; j++) {
+		if(arr[j][0][0].find("a:first").attr("href")&&EqualWithUrl(arr[j][0][0])){
+			var li_obj=arr[j][0][0];
+			li_obj.siblings().addClass("expand").removeClass("focus").removeClass("collapse");
+			li_obj.removeClass("expand").addClass("collapse").addClass("focus");
+		}
+		for(var k = 0; k < arr[j][1].length; k++){
+			arr[j][1][k].removeClass("focus");
+			if (EqualWithUrl(arr[j][1][k])) {
+				$("ul[qrr='meuo']").children("li").addClass("expand");
+				arr[j][0][0].removeClass("expand");
+				arr[j][0][0].addClass("collapse").removeClass("focus").addClass("focus");
+				arr[j][1][k].addClass("focus");
+			}
+		}
+	}
+	$("ul[qrr='meuo']").find("ul").removeClass("dn");
+});
+function EqualWithUrl(temp) {
+	var url = window.location.toString();
+	var str=temp.find("a:first").attr("href");
+	if( url.lastIndexOf("/jiagegonggao/jingxuanquanyitouzi")!=-1 )
+	{url="/jiagegonggao/toulianxiandanweijiage.shtml";}
+	var len=str.lastIndexOf(".");
+	if(len==-1){
+		len=str.length;
+	}
+	str=str.substring(0,len);
+	if (url.lastIndexOf(str)!= -1) {
+		return true;
+	} else {
+		return false;
+	}
+}
+
+</script>
+			<div id="work">
+				<div class="inside">
+					<div class="p_a">
+						<ul class="c">
+							<li class="p_a_l"><h1>平安产险保险表格下载</h1></li>
+						</ul>
+					</div>
+					<div class="navigation">
+						<a href="http://www.pingan.com" title="首页">首页</a>
+						<span> &gt; </span>
+						<a href="/index.shtml" title="平安财产保险">平安财产保险</a>
+						<span> &gt; </span>
+						<a href="/kehufuwu.shtml" title="客户服务">客户服务</a>
+						<span> &gt; </span>
+						<strong>平安产险保险表格下载</strong>
+					</div>
+
+<div class="p_z">
+	<div class="p_z_y">
+		<div class="o_b">
+			<div class="o_b_a">
+				<ul class="c">
+					</ul>
+				<script>
+					function changePage(url){
+						window.location.href=url;
+					}
+				</script>
+			</div>
+			<div class="p_e_n">
+				<div>
+				 <div style="width:558px;min-height:70px;height:auto !important;height:70px;display:inline;float:left;" class="iw_component">
+				  <div class="p_z dashed m_w">
+				   <p>欢迎进入平安财产保险表格下载中心，选择您所需要的保险申请表格或相关文件，点击下载：</p>
+				  </div>
+                 </div>
+                </div>
+
+				<div class="l_o">
+				 <dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/kjywbiangeng2017.pdf" title="短期健康保险和意外伤害保险保单契约变更申请书">
+								短期健康保险和意外伤害保险保单契约变更申请书</a>
+						</dt>
+						<dd>
+							2017-05-03</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/caixianbiangeng2017.pdf" title="财产险保险合同变更申请书">
+								财产险保险合同变更申请书</a>
+						</dt>
+						<dd>
+							2017-05-03</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/chexianbiangeng2017.pdf" title="车险保险合同变更申请书">
+								车险保险合同变更申请书</a>
+						</dt>
+						<dd>
+							2017-05-03</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/20110120143823979.pdf" title="理财宝产品说明书概要">
+								理财宝产品说明书概要</a>
+						</dt>
+						<dd>
+							2010-11-24</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/7134.doc" title="受损清单">
+								受损清单</a>
+						</dt>
+						<dd>
+							2008-07-01</dd>
+					</dl>
+					<dl><dd></dd></dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/7130.doc" title="赔款收据及权益转让书--（货运险）">
+								赔款收据及权益转让书--（货运险）</a>
+						</dt>
+						<dd>
+							2008-07-01</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/7128.pdf" title="客户手册（货运险）">
+								客户手册（货运险）</a>
+						</dt>
+						<dd>
+							2008-07-01</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/7129.pdf" title="客户手册（财产保险）">
+								客户手册（财产保险）</a>
+						</dt>
+						<dd>
+							2008-07-01</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/7135.doc" title="出险通知书">
+								出险通知书</a>
+						</dt>
+						<dd>
+							2008-07-01</dd>
+					</dl>
+					<dl>
+						<dt>
+						<a target="_blank" href="//www.4008000000.com/app_upload/file/property/7132.doc" title="赔款收据及权益转让书--（财产保险）">
+								赔款收据及权益转让书--（财产保险）</a>
+						</dt>
+						<dd>
+							2008-07-01</dd>
+					</dl>
+					<dl><dd></dd></dl>
+					</div>
+               <div class="pagination o_b_y">
+     <ul class="m_p">
+	<li class="next">
+		下一页</li>
+
+	<li class="focus">1</li>
+	<li class="prev">
+		上一页</li>
+
+      </ul>
+</div>
+
+
+</div>
+		</div>
+	</div>
+	<!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+	<div
+		style="width: 212px; min-height: 112px; height: auto !important; height: 112px; display: inline; /* float: left; */"
+		class="iw_component">
+		<div class="p_b_r c_p_w"
+			style="background: transparent url(//pimg1.4008000000.com/app_images/property/kehufuwu/callbg1231.gif) no-repeat scroll 50% 50%;margin-bottom: 8px;">
+			<h3>平安产险全国统一服务电话</h3>
+			<div class="c_p_w_w">
+				<strong><span class="a_y"><font size="3">95511</font></span></strong>
+			</div>
+			<div class="c_p_w_x">
+				电话车险投保热线：<span class="a_y">4008-000-000</span>
+			</div>
+			<div class="c_p_w_x">
+				电话车险呼出号码：<span class="a_y">021-95512</span>
+			</div>
+		</div>
+	</div>
+	<div class="p_z_x">
+					    
+<!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<div><div style="width:212px;min-height:176px;height:auto !important;height:176px;display:inline;float:left;" class="iw_component">
+<div style="min-height:50px">
+  <div id="adkfcontainer" ><div class="m_w">
+<div class="toabxfu">
+	<h2>平安一账通产险服务</h2>
+	<dl class="tlist">
+		<dt>您可以通过一账通： </dt>
+<dd>查询车险保单 </dd>
+<dd>查询理赔进度 </dd>
+<dd>变更保单信息 </dd>
+<dd>查询缴费信息</dd><dd class="btn">
+        <a class="btn_red_w83h34" otype="nentry"  target="_blank" otitle="一账通登录-产险"  href="https://www.pingan.com.cn/pinganone/pa/index.screen" title="登录"></a></dd> 
+       <dd class="btn">
+		<a class="btn_green_w83h34" otype="nentry"  target="_blank" otitle="一账通注册-产险"  href="https://www.pingan.com.cn/pinganone/pa/registerCustomerIndex.do" title="注册"></a></dd>
+	</dl>
+	<dl class="toaServe">
+    	<dt>热门服务</dt>
+    	<dd><a class="ano_666" otype="helpadtext" adtextArea="[保险产品] 买保险，上平安保险商城" target="_blank"   href="http://baoxian.pingan.com/index.shtml?WT.mc_id=property-home" title="[保险产品] 买保险，上平安保险商城">[保险产品] 买保险，上平安保险商城</a></dd>
+          <!-- 20180613<dd><a class="ano_666" otype="helpadtext" adtextArea="[金融管家] 主题记账，图形报表" target="_blank"   href="http://jiayuan.pingan.com/jinrongguanjia/index.shtml" title="[金融管家] 主题记账，图形报表">[金融管家] 主题记账，图形报表</a></dd> -->
+          </dl>
+	<p class="knowText">不清楚怎么用？<a class="aul_ef4a08" otype="helpadtext" adtextArea="了解平安一账通" target="_blank"   href="http://one.pingan.com/yizhangtongjieshao/index.shtml" title="了解平安一账通">了解平安一账通</a></p>
+	<div class="toabtm"></div>
+</div>
+</div>
+</div></div>
+</div><div style="width:212px;min-height:160px;height:auto !important;height:160px;margin:8px 0 0 0;display:none;float:left;" class="iw_component"><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta name="WT.page_name" content="简易报价首页阿拉丁">
+<meta content="text/html; charset=utf-8" http-equiv="content-type" />
+<link type="text/css" href="//pcss1.4008000000.com/app_css/property/common/general.css" rel="stylesheet" />
+<link type="text/css" href="//pcss1.4008000000.com/app_css/property/common/global.css" rel="stylesheet" />
+<link type="text/css" href="//pcss1.4008000000.com/app_css/property/common/header.css" rel="stylesheet" />
+<!--<link type="text/css" href="/app_js/ui30/themes/pingan/pa_ui.css" rel="stylesheet" />-->
+<style type="text/css"> 
+.c_t_z td{line-height:26px; padding:0 5px;}
+a.a_e{
+	background:url(//pcss1.4008000000.com/app_images/pingan/v10/general/btn01.gif) no-repeat; 
+	width:138px; 
+	height:45px; 
+	line-height:40px; 
+	color:#fff; 
+	font-weight:bold; 
+	font-size:18px;
+	 text-align:center; 
+	 display:block;
+	 cursor:hand;
+	 cursor:pointer;
+	 }
+	 .scroll .pa_ui_dropselect_box {height:120px;overflow:auto;}
+
+/*ui30 dropselect style beg*/
+.pa_ui_dropselect_input{height:18px; line-height:18px; border:1px solid #d7d7d7; border-right:none;font-size:12px}
+.pa_ui_dropselect_button{width:20px; height:20px; vertical-align: bottom; *vertical-align:0px; border:none; background:url(http://www.pingan.com/app_js/ui30/themes/pingan/images/dropselect.gif) no-repeat;}
+.pa_ui_dropselect_disabled_input{height:18px; line-height:18px; border:1px solid #CCCCCC; border-right:none;font-size:12px;background-color:#EEE;color:#BBB !important;}
+.pa_ui_dropselect_disabled_button{width:20px; height:20px; vertical-align: bottom; *vertical-align:0px; border:none; background:url(images/dropselect.gif) no-repeat;}
+.pa_ui_dropselect_popup{background-color:#fff;width:100px;}
+.pa_ui_dropselect_box ul{border:1px solid #d7d7d7;}
+.pa_ui_dropselect_box ul li{margin:2px;overflow:hidden;height:20px;}
+li.pa_ui_dropselect_item{overflow:hidden;}
+li.pa_ui_dropselect_item_select{overflow:hidden;}
+a.pa_ui_dropselect_item_link {display:block; background:#fff; line-height:20px; height:20px; padding:0 4px; text-decoration:none;}
+a.pa_ui_dropselect_item_link:hover{background:#f8f8f8; text-decoration:none;}
+li.pa_ui_dropselect_item_select a.pa_ui_dropselect_item_link{background-color:#eee;}
+/*ui30 dropselect style end*/
+ 
+.pa_ui_dropselect_box {
+	overflow:auto;
+}
+a.pa_ui_dropselect_item_link {
+	background:#FFFFFF none repeat scroll 0 0;
+	display:inline;
+	height:auto;
+	line-height:20px;
+	padding:0;
+	text-decoration:none;
+}
+ 
+.pa_ui_dropselect_box ul li {
+	text-align:left !important;
+	height:auto;
+	margin:0;
+}
+.pa_ui_validator_onerror {
+background:#FFF2E9 url(http://www.pingan.com/app_js/ui30/themes/pingan/images/validator.gif) no-repeat scroll 0 -600px;
+border:1px solid #FF6600;
+color:#666666;
+line-height:20px;
+padding-left:25px;
+text-align:left;
+}
+.pa_ui_validator_onfocus{
+	background:#e2f3ff url(http://www.pingan.com/app_js/ui30/themes/pingan/images/validator.gif) no-repeat 0 0; 
+	color:#666666;
+	border:1px solid #3196c4;
+	padding-left:25px;
+	line-height:20px;
+	text-align:left;
+}
+.pa_ui_dropselect_box ul a:hover
+{
+	background-color:#EEEEEE;
+}
+.pa_ui_dropselect_popup{border:#D7D7D7 1px solid;}
+.pa_ui_dropselect_box ul {border:0px;}
+.pa_ui_dropselect_input{color:#666;}
+/*for ui20 dropselect style end*/
+li.pa_ui_dropselect_item_select, li.pa_ui_dropselect_item{clear:both;}
+/*for ui20 dropselect style end*/
+
+</style>
+<link href="//pcss1.4008000000.com/app_css/pingan/v20/shop/city_select.css" rel="stylesheet" type="text/css" />
+<style type="text/css">
+.scroll .pa_ui_dropselect_box {height:120px;overflow:auto;}
+.pa_ui_dropselect_box {overflow:auto;}
+a.pa_ui_dropselect_item_link {background:#FFFFFF none repeat scroll 0 0;display:inline;height:20px;line-height:20px;padding:0;text-decoration:none;}
+.pa_ui_dropselect_box ul li {text-align:left !important;height:auto;margin:0;overflow:hidden;}
+a.pa_ui_dropselect_item_link {background:#FFFFFF none repeat scroll 0 0;display:inline;height:20px;line-height:20px;padding:0;text-decoration:none;}
+.search .title{text-align:left;line-height:18px;}
+.search .close{margin-top:-17px;margin-right:5px;}
+input.search-input{border:1px solid #d7d7d7; float:left; padding:0 2px; width:86px; height:20px; line-height:20px;}
+.search li{height:19px;line-height:19px;margin:0;padding:0;}
+.pa_ui_validator_onerror{padding-left:20px;text-align:left;}
+.search-list{width:144px !important; height:160px !important;}
+.search-text{color:#666666;}
+</style>
+<script type="text/javascript">
+/*当前年月*/
+var curYear;
+var curMonth;
+var vehicle;
+var arrAllowedPriceChar = '1234567890.';
+var provinceCache="";
+var cityCache="";
+var changechepai="";//提交时修改车牌;
+var submitFlag=true;//提交按钮状态；
+var validatorFlag=false;//控件校验默认值状态；
+ /*EventUtil*/
+	 var EventUtil = {
+	_cache:null,
+	getEvent:function(){
+		if(window.event) return window.event;
+		else return arguments.callee.caller.arguments[0];
+	},
+	getSource:function(oEvent){
+		return oEvent.target || oEvent.srcElement;
+	},
+	getX:function(oEvent){
+		return oEvent.pageX || (oEvent.clientX + (document.documentElement.scrollLeft || document.body.scrollLeft));
+	},
+	getY:function(oEvent){
+		return oEvent.pageY || (oEvent.clientY + (document.documentElement.scrollTop || document.body.scrollTop));
+	},
+	stop:function(oEvent){
+		if(oEvent.preventDefault){
+			oEvent.preventDefault(); 
+			oEvent.stopPropagation(); 
+		}else{
+			oEvent.returnValue = false;
+			oEvent.cancelBubble = true;
+		}
+	},
+	addHandler:function(oTarget,sName,fnHandler){
+		if(!EventUtil._cache) EventUtil._cache = [];
+		EventUtil._cache.push([oTarget,sName,fnHandler]);
+		if(oTarget.addEventListener)oTarget.addEventListener(sName, fnHandler, false);
+		else if(oTarget.attachEvent)oTarget.attachEvent("on" + sName, fnHandler);
+		else oTarget.setAttribute('on' + sName,fnHandler);
+	},
+	removeHandler:function(oTarget,sName,fnHandler){
+		if(oTarget.removeEventListener) oTarget.removeEventListener(sName, fnHandler, false);
+		else if(oTarget.detachEvent) oTarget.detachEvent("on" + sName, fnHandler);
+		else oTarget["on" + sName] = null;
+	},
+	unloadCache:function(){
+		if(!EventUtil._cache) return;
+		for(var i = 0;i < EventUtil._cache.length;i++){
+			EventUtil.removeHandler(EventUtil._cache[i]);
+			EventUtil._cache[i][0] = null;
+		}
+		EventUtil._cache = null;
+	},
+	dispatchEvent:function(oTarget,sName){
+		if(document.createEvent){//DOM
+			if(['abort', 'blur', 'change', 'error', 'focus', 'load', 'reset', 'resize', 'scroll', 'select', 
+				'submit', 'unload'].contains(sName)) {
+				var e = document.createEvent('HTMLEvents');
+			}else {
+				var e = document.createEvent('UIEvents');
+			}
+			e.initEvent(sName, true, false);
+			oTarget.dispatchEvent(e); 
+		}else if(document.createEventObject){//IE
+			var e = document.createEventObject();
+			oTarget.fireEvent('on'+ sName, e); 
+		}
+	},
+	fireEvent:function(oTarget,sName){
+		EventUtil.dispatchEvent(oTarget,sName);
+	}
+}
+/*<%--省份--%>*/
+	function Province(sC,sN){
+		/*<%--代码--%>*/
+		this['c'] = sC;
+		/*<%--名称--%>*/
+		this['n'] = sN;
+		/*<%--城市列表--%>*/
+		this['cs'] = [];
+	}
+	/*<%--城市--%>*/
+	function City(sC,sN,sPc,sLp,sDc){
+		/*<%--代码--%>*/
+		this['c'] = sC;
+		/*<%--名称--%>*/
+		this['n'] = sN;
+		/*<%--邮政编码--%>*/
+		this['pc'] = sPc;
+		/*<%--车牌前缀--%>*/
+		this['lp'] = sLp;
+		/*<%--机构编码--%>*/
+		this['dc'] = sDc;
+		/*<%--省份--%>*/
+		this['p'] = null;
+	}
+/*<%--以map形式存放省份对象--%>*/
+	var ProvinceHolder = {};
+	/*<%--用来维持服务器端的排序结果--%>*/
+	ProvinceHolder.provinces = [];
+	/*<%--以map形式存放城市对象--%>*/
+	var CityHolder = {};
+   /*getsystemTime*/
+     function getSystemTime(){
+		var XmlHttp;//创建XMLHTTP对象
+		if(window.XMLHttpRequest) {//表示当前浏览器不是ie,如chrome,firefox
+		  XmlHttp = new XMLHttpRequest();
+		} else if (window.ActiveXObject) {//表示当前浏览器是IE
+		  XmlHttp = new ActiveXObject("Microsoft.XMLHTTP");
+		}
+		/* var url2="/property_insurance/pa18Auto/CarBooking/carBookingAccept.jsp";
+		if (XmlHttp)
+		{XmlHttp.open("GET",url2,false);//从哪个服务器上获取时间
+		XmlHttp.setRequestHeader("Range", "bytes=-1");
+		XmlHttp.send(null); //连接服务器
+		var offset = Date.parse(XmlHttp.getResponseHeader("Date"));//获取标头中的时间距1970年1月1日午夜毫秒数
+		if(offset==undefined){
+			var benji=new Date;
+			curYear=benji.getFullYear();	 
+	    curMonth=benji.getMonth()+1;
+	    return;
+			}
+			else{
+		var Sysdate=new Date;
+		Sysdate.setTime(offset);
+		curYear=Sysdate.getFullYear();	 
+	    curMonth=Sysdate.getMonth()+1;
+	  }
+      }
+      else{var benji=new Date;
+		  curYear=benji.getFullYear();	 
+	    curMonth=benji.getMonth()+1;
+	    alert("server connect failed");}
+      
+	 } */
+	 
+	  var benji=new Date;
+	  curYear=benji.getFullYear();	 
+      curMonth=benji.getMonth()+1;
+      }
+      
+	 getSystemTime();
+</script>
+</head>
+<div style="width:212px;">
+<div class="r_a r_a_e">
+	<div class="r_a_a"><div class="ll"></div><div class="rr"></div>
+		<div class="r_a_a_a">车险计算器</div>
+	</div>
+	<form name="carBookingForm" id="carBookingForm" action="http://www.pingan.com/property_insurance/pa18Auto/carBookingCmsAccept.do" method="post">
+	<input name="cityName" id="cityName" type="hidden" value=""></input>
+<input name="provinceName" id="provinceName" type="hidden" value=""></input>
+<input type="hidden"  name="provinceCode" id="provinceCode" value = '' />
+<input type="hidden"  name="cityCode" id="cityCode" value = ''  />
+<input name="mediaSourse" id="mediaSourse" type="hidden" value=""></input>
+<input name="departmentCode" id="departmentCode" type="hidden" value=""></input>
+	<div class="r_a_b">
+		<div class="r_a_b_a">
+			<table border="0" cellspacing="1" cellpadding="0" class="t_d">
+				<tbody>
+					<tr>
+						<!-- <td>
+							<select otitle="车辆所在城市1" title="车辆所在城市1" name="provinceCode" id="provinceCode" class="i_g_c" style="visibility:hidden;" onchange="onProvinceCodeChange();" >
+								<option value="0">车辆所在省</option>
+							</select>
+						</td>
+						<td class="m_h_a">
+							<select  otitle="车辆所在城市2" title="车辆所在城市2" name="cityCode" id="cityCode" class="i_g_c"  style="visibility:hidden;" onchange="onCityChange();"  > 
+								<option value="">车辆所在市</option>
+							</select>
+						</td> -->
+						<td colspan="2">
+							<!-- <div class="box_three_content2 c">
+								<div class="l tar txt">车辆行驶城市</div>
+								<div class="r"><input type='text' class="search search-input" id='select_city' onchange="onCityChange();"  /></div>
+								<input style="display: none;" type="text"/>
+							</div> -->
+							<input type='text' class="search search-input" id='select_city' onchange="onCityChange();" value="车辆行驶城市" onclick="if($(this).val()=='车辆行驶城市'){$(this).val('');} zhuHide();" onblur="if($(this).val()==''){$(this).val('车辆行驶城市');}" />
+							<div id="errorMsg" style="display:none; text-align:left; margin-top:4px;" ></div>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<input otitle="车牌号码" title="车牌号码" type="text" name="licenseNo" id="licenseNo" maxlength="9" class="i_g i_g_c" value="车牌号"  onclick="if($(this).val()=='车牌号'){$(this).val('');} zhuHide();" onblur="if($(this).val()==''){$(this).val('车牌号');}"/>
+						</td>
+						<td class="m_h_a">
+							<input otitle="新车未上牌" title="新车未上牌" type="checkbox" name="newVehicle" id="newVehicle"/><label for="newVehicle"> 新车未上牌</label>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<select otitle="购车时间" title="购车时间" name="purchaseDate" id="purchaseDate"  class="i_g_c"  >
+								<option value="0">购车时间</option>
+								<script type="text/javascript">
+                   var y=curYear;
+                   for(i=1;i<16;i++) {
+					 document.write("<option value=\'"+y+"\'>"+y+"</option>");
+					 y--;
+				   }
+              </script>
+							</select>
+						</td>
+						<td class="m_h_a" id="contractExpiredMonthTR">
+							<select otitle="保单到期月份" title="保单到期月份" name="contractExpiredMonth" id="contractExpiredMonth"   class="i_g_c"   >
+								<option value="0">保险到期月份</option>
+								<script type="text/javascript">
+                   for(i=1;i<=12;i++) {
+                   		i = i < 10 ? '0' + i: '' + i;
+					 	document.write("<option value=\'"+i+"\'>"+i+"</option>");
+				   }
+              </script>
+							</select>
+						</td>
+					</tr>
+					<tr>
+						<td><input otitle="车价" title="车价" type="text" name="vehiclePrice" id="vehiclePrice" maxlength="5" class="i_g  i_g_c" value="车价"  onclick="if($(this).val()=='车价'){$(this).val('');} zhuHide();" onblur="if($(this).val()==''){$(this).val('车价');}"/></td>
+						<td class="m_h_a">万元</td>
+					</tr>
+					<tr>
+						<td><input otitle="联系人姓名" title="联系人姓名" type="text" name="linkmanName" id="linkmanName" autocomplete="on"  class="i_g  i_g_c" value="姓名" onclick="if($(this).val()=='姓名'){$(this).val('');} zhuHide();" onblur="if($(this).val()==''){$(this).val('姓名');}"/></td>
+						<td class="m_h_a"><input otitle="手机" title="手机" type="text" name="mobilePhone" id="mobilePhone" maxlength="12" autocomplete="on"  class="i_g  i_g_c" value="手机" onclick="if($(this).val()=='手机'){$(this).val('');} zhuHide();" onblur="if($(this).val()==''){$(this).val('手机');}"/></td>
+					</tr>
+					<tr>
+						<td  colspan="2"><input otitle="Email" title="Email" type="text" name="email" id="email" autocomplete="on" class="i_g i_g_d" value="Email"      onclick="if($(this).val()=='Email'){$(this).val('');} zhuHide();" onblur="if($(this).val()==''){$(this).val('Email');}"/></td>
+					</tr>
+				</tbody>
+			</table>
+			<p><div id="m_city1"></div></p>
+			<p><div id="m"></div></p>
+			<p><div id="m6"></div></p><!-- 城市 -->
+			<p><div id="m5"></div></p><!-- 车牌号 -->
+			<p><div id="m1"></div></p><!-- 车价 -->
+			<p><div id="m2"></div></p><!-- 姓名 -->
+			<p><div id="m3"></div></p><!-- 手机号码 -->
+			<p><div id="m4"></div></p><!-- 电子邮箱 -->
+			<p><div id="m7"></div></p><!-- 购车时间 -->
+			<p><div id="m8"></div></p><!-- 保单到期月份 -->
+			<p id="zhu">注：所有选项都为必填*</p>
+			<div class="p_k"><a style="cursor:hand;cursor:pointer;"  onmousedown="return doSubmit()" class="a_r">快速报价</a></div>
+		</div>
+	</div>
+	</form>
+	</div>
+</div>
+<script language="javascript" type="text/javascript" src="http://www.pingan.com/app_js/ui30/js/jquery-1.3.2.js"></script>
+<script language="javascript" type="text/javascript" src="http://www.pingan.com/app_js/ui30/js/jquery-ui-1.7.1.js"></script>
+<script language="javascript" type="text/javascript" src="http://www.pingan.com/app_js/ui20/js/pa_ui.js"></script>
+<script language="javascript" type="text/javascript" src="http://www.pingan.com/app_js/ui30/js/pa_ui_validator.source.js"></script>
+<script language="javascript" type="text/javascript" src="http://www.pingan.com/app_js/ui30/js/pa_ui_dropselect.js"></script>
+<script language="javascript" type="text/javascript">
+/**
+*@function search-ui.js 
+*@author   kevin peng
+*@date     2010-9-1
+*/
+(function(){
+	function sortNumber(a, b){return a - b;}
+	function SearchText(){};
+	SearchText.prototype = {
+	    //generate the list content
+		_getListCt: function(){
+			var self = this , fl = 'list-f', ls = "<div class='search'>", data = this._serverCity || this.localCity;
+			self.popCt.addClass('search-list'); 
+			if(self._serverCity && self._serverCity.length > 0){
+			   fl = 'list-l';
+			}else{
+				if($.trim(self.input.val()) && self.isSearch){
+					ls += ['<div class="n-f">对不起，找不到: ',self.input.val(),'</div>'].join('');
+				}else{
+					ls += ["<div class='search title'><div class='search'>",self.title,"</div><a class='close'></a></div>"].join('');
+				}
+			}
+			if(data && data.length > 0){
+				ls += "<ul>";
+				$.each(data,function(){
+					ls += ["<li class=",fl," t=",this.text," p='",this.provinceCode,"'c='",this.cityCode,"'dpt='",this.dpt,"'pName='",this.pName,
+					"'cName='",this.cName,"'carNo='",this.carNo,"'><span><a href='javascript:void(0);'>",this.text,"</a></span>","<span><a class='list-a' style='display:",
+					fl == 'list-l' ? 'inline':'none',"' href='javascript:void(0);'>",this['alias'],'</a></span>',"</li>"].join('')
+				})	
+				ls += '</ul>';
+			}				
+			return ls + '</div>';
+		},
+		//bind the click event
+		_listClick: function(){
+			var self = this;
+			$('.search-list li',this.popCt).live('click',function(e){
+				var t = e.target;
+				while(t!= this && t.parentNode) t = t.parentNode;
+				self.setValue($(t).attr('t'),[$(t).attr('p'),$(t).attr('c'),$(t).attr('pName'),$(t).attr('cName'),$(t).attr('dpt'),$(t).attr('carNo')].join('|'));				
+				self._triggerEvent('select',self.hiddenField.val(),e);
+//here i add the following code, to trigger the event onchange of the input with id 'select_city'	
+				$("#select_city").trigger("change");
+				self.close();
+				return false;
+			})
+			$(document).bind('click',function(e){
+				if(!$(e.target).hasClass('search') && self.isShow){
+				  self.close();
+				  //self.input.focus();
+				}
+			}).bind('keydown',function(e){
+				var keyCode = e.keyCode , items = self.popCt.find('li');
+				if(keyCode == 229) self.isEnterKey = true;
+				if(items.hasClass('list-l')){ --keyCode;}
+				if(self.isShow && items.size() > 0){ 
+					var it = items.filter('.li-hover'), li = ''; it.removeClass('li-hover'), inx = items.index(it);
+					if(keyCode == 38){
+					   li = (inx - 4) >= 0 ? items.eq(inx - 4) : it;
+					   if(inx == 0) li = it.siblings(':last');
+					}else if (keyCode == 40){
+					   li = (inx + 4) <= 19 ? items.eq(inx + 4) : it;
+					   if(inx == 19) li = it.siblings(':first')
+					}else if(keyCode == 13){
+					   if(it.size() > 0) it.click();
+					}else if(keyCode == 37){
+					   li = it.prev().size() > 0 ? it.prev() : it.siblings(':last');
+					}else if(keyCode == 39){
+					   li = it.next().size() > 0 ? it.next() : items.eq(0);
+					}else if((keyCode == 12 || keyCode == 27) && self.isShow){
+						if(keyCode == 12) it.click();
+						self.close();
+					}
+					if(li && li.length > 0) li.addClass('li-hover');
+				}else{
+				   if(self.hiddenField.val() && (keyCode == 12 || keyCode == 13)){
+				      self._triggerEvent('focus',e);
+				   }
+				}
+			})
+		},    
+		//reset ths list content
+		_rebulidPopCt: function(){
+		    this.popCt.empty().width(this.listWidth).append(this._getListCt()).hide();
+			$('li',this.popCt).hover(function(){
+			     $(this).siblings().removeClass('li-hover')
+				 $(this).addClass('li-hover')
+			  },function(){
+			      //$(this).removeClass('li-hover')
+			  });
+		},	
+		//display the list content
+		_show: function(){
+			var ps = this.input;
+			this.popCt.css({position: 'absolute',left: (ps.position().left - 1) + 'px',top: ps.position().top + ps.outerHeight() + 'px'})
+			.css('z-index', 9999999).show();
+			$('li:first',this.popCt).addClass('li-hover');
+			if(!this.isShow) this._triggerEvent('drop');
+			var h = $('li:first',this.popCt).innerHeight();
+			if(!this._serverCity){
+			  $('ul',this.popCt).height(h*6);
+			}else{
+			  var isIE = $.browser.msie;
+              var isIE6 = isIE && !window.XMLHttpRequest;
+			  var isIE8 = isIE && !!document.documentMode;
+              var isIE7 = isIE && !isIE6 && !isIE8;
+			  $('ul',this.popCt).height(h*((this._serverCity.length)+1));			 
+			  //if(isIE6 || isIE7) $('li',this.popCt).height(h - 5);			  
+			}
+			this.isShow = true;
+		},
+		//close pop content
+		close: function(){
+			this.popCt.hide();
+			this.isShow = false;
+			this._triggerEvent('undrop');
+		},
+		//bind search event
+		_searchText: function(){
+			var self = this;
+			this.input.bind('keyup',function(e){
+			  var keyCode = e.keyCode; 
+			  self.isSearch = true;
+			  if((keyCode >= 65 && keyCode <= 90)||(keyCode >= 48 && keyCode <= 57)||(keyCode >= 96 && keyCode <= 105)
+			  || keyCode == 8 || keyCode == 32 || self.isEnterKey){
+				 self.timeout = setTimeout(function(){
+				    self.hiddenField.val('');
+					self._triggerEvent('editor',self.input.val(),self.hiddenField,e);
+					self._filterText(); 
+					self._show();
+					self.isEnterKey = false;
+				 },300);
+			  }else if($.inArray(keyCode,[37,38,39,40]) == -1){
+				self.close()
+			  }
+			});
+		},
+        //input search text
+		_filterText: function(txt){
+		   var self = this , str = $.trim(txt || self.input.val()), ls = [] , ex = [];
+		   if(str = str.toLowerCase().replace(/\\/g,'_')){
+			  $(this.serverCity).each(function(i,n){
+				  if(ls.length < 8){
+				      var s = n.split(',') , isCn = /^[\u4e00-\u9fa5]/.test(str);
+					  if(s[isCn ? 3 : 5].search(new RegExp("^" + str,'i')) > -1){
+						 /0{2}$/.test(s[2]) ? ls.unshift(n) : ex.push(n);
+					  }else if(s[isCn ? 4 : 6].search(new RegExp("^" + str,'i')) > -1){
+						/0{2}$/.test(s[2]) ? ls.unshift(n) : ex.push(n);
+					  }
+				  }
+		      });
+			  if(ls.length < 8) ls = ls.concat(ex.slice(0,8 - ls.length));
+		   }
+		   self._serverCity = (ls.length > 0 || str) ? self._filterData(ls) : '';		   
+		   self._rebulidPopCt();
+		},
+		//search result
+        _filterData: function(ls){
+			var ls_data = [] , ix = 1000;
+			$(ls).each(function(n,i){
+			  var d = this.split(',');
+			  if(d[4].indexOf('null') == -1){ 
+			    var inx = Number(d[9] || ix++);
+				ls_data.push({provinceCode:d[0],cityCode:d[2],text:d[4],pName:d[1],cName:d[3],alias:d[5],s:d[6],dpt:d[7],carNo:d[8],inx:inx})
+			  }
+			})
+		    return ls_data.sort(function(a,b){return a.inx > b.inx ? 1 : -1;});
+		 },
+		 //trigger eventhandler
+        _triggerEvent: function(type,opt,e){
+			var fn = this.opt[type];
+			if(fn && $.isFunction(fn)) fn.apply(this,[opt,e]);
+		},			
+		//rebuild service data format
+		_splitData: function(data){
+			var self = this; this.citys = []; 
+			$(data.replace(/(^\|*)|(\|*$)/g,'').split('||'))
+			.each(function(i,n){
+				n.indexOf('|') > -1 ? self._splitCity(n) : self.citys.push(n);
+			})
+			return self.citys;
+		},		
+		//bulid data string
+		_splitCity: function(c){
+			var self = this , ct = c.split('|'), p = ct[0].split(',');
+		    $(ct).each(function(i,n){
+				self.citys.push(i > 0 ? ((p.slice(0,2).concat([n])).join(',')) : n)
+			})
+		},	
+		// bind input click event
+		_inputClick: function(){
+		   var obj = this;
+		   obj.input.bind('click',function(){
+				if($(this).hasClass('search-text')) $(this).removeClass('search-text').val('');
+				obj._serverCity = ''; obj.isSearch = false; obj._rebulidPopCt();
+				//$(this).val() ? obj._filterText() : obj._rebulidPopCt();
+				if(this.createTextRange){
+				   var r = this.createTextRange() , sel = r.duplicate();     
+				   sel.moveStart("character", $(this).val().length);     
+				   sel.setEndPoint("EndToStart", r);     
+				   sel.select();
+				}else{
+				   this.setSelectionRange(0,$(this).val().length);  
+				   this.focus();  
+				}
+				obj.isShow ? obj.close(): obj._show();	
+			}).blur(function(e){
+			   var li = $('.li-hover',obj.popCt);
+			   if(li && li.length > 0 && li.hasClass('list-l')){
+				  obj.setValue(li.attr('t'),[li.attr('p'),li.attr('c'),li.attr('pName'),li.attr('cName'),li.attr('dpt'),li.attr('carNo')].join('|'));
+				  obj._triggerEvent('select',obj.hiddenField.val(),e);
+			   }else{
+				  obj.hiddenField.val();
+			   }	
+			}).val('');
+		},
+		//set hidden field value
+		setValue: function(text,value){
+			if(text && value){
+			  this.hiddenField.val(value);
+			  this.input.val(text);
+			  var inp = (this.input)[0], length = this.input.val().length; 
+			  if((inp.createTextRange)){				
+				var txt = inp.createTextRange(); 
+				txt.moveStart('character',length); 
+				txt.collapse(true); 
+				//txt.select();
+			  }else{
+				inp.setSelectionRange(length,length);  
+				inp.focus();
+				}
+			}
+		},
+		//ip location address
+		locateAddress: function(text){
+		  if(text && text.indexOf('.') > -1){ 	
+			  var ad = text.split('.'); this._filterText(ad[2]);
+			  var code = this._serverCity;
+			  if(code && code.length > 0){
+				this.setValue(ad[2],[code[0].provinceCode,code[0].cityCode,code[0].pName,code[0].cName,code[0].dpt,code[0].carNo].join('|'));
+				this._triggerEvent('select',this.hiddenField.val());
+			  }else{
+				this._serverCity = '';
+				this.input.addClass('search-text').val(ad[ad.length-1])
+			  }
+		  }	
+		}
+	};
+	//setting init config
+	Search = {
+		init: function(elem,options){
+		    var opt = options || {} , self = elem , addr = opt.address, obj = new SearchText(); 
+			obj.isShow = false; obj.listWidth = self.outerWidth() + (opt.expandWidth || 105);
+			obj.localCity = opt.localCity; obj.serverCity = obj._splitData(opt.serverCity);	
+			obj.title = opt.title || '&nbsp; 热门城市（其他城市请直接输入搜索）';
+			obj.opt = opt; obj.popCt = $("<div>"); obj.input = self; 
+			obj.hiddenField = $("<input type='hidden'>").attr('id',opt.hideName);
+			obj._inputClick(); obj._listClick(); self.after(obj.hiddenField).after(obj.popCt); obj._searchText();  
+			obj.locateAddress(addr);
+		}
+	};
+})()
+
+</script>
+<script language="javascript" type="text/javascript" src="//pcss1.4008000000.com/app_js/pingan/v20/chexian_city/city-area.js"></script>
+<script language="javascript">
+//$('#provinceCode').dropselect({trigger:'2',appendClass:'scroll'});
+//$('#provinceCode').validator({showLastError:'true',rules:{exFunction:{name:'validate_select1',error:''}},tipBox:'m'});
+//$('#cityCode').dropselect({trigger:'2',appendClass:'scroll'});
+//$('#cityCode').validator({showLastError:'true',rules:{exFunction:{name:'validate_select2',error:'请选择城市'}},tipBox:'m'});
+$('#licenseNo').validator({showLastError:'true',rules:{required:{error:'请填写车牌号码'},exFunction:{name:'carNum'}},tipBox:'m',focus:'请按照格式“京AH580”填写车牌号码；如未取得车牌请勾选“新车未上牌”'});
+$('#purchaseDate').dropselect({trigger:'2',appendClass:'scroll'});
+$('#purchaseDate').validator({showLastError:'true',rules:{exFunction:{name:'validate_purchaseDate',error:''}},tipBox:'m'});
+$('#contractExpiredMonth').dropselect({trigger:'2',appendClass:'scroll'});
+$('#contractExpiredMonth').validator({showLastError:'true',rules:{exFunction:{name:'validate_contractExpiredMonth',error:''}},tipBox:'m'});
+$('#vehiclePrice').validator({showLastError:'true',rules:{required:{error:'请填写车价。'},exFunction:{name:'vehiclePriceCheck'}},tipBox:'m'});
+$('#linkmanName').validator({showLastError:'true',rules:{required:{error:'请您输入真实姓名。'},exFunction:{name:'linkNameCheck'}},tipBox:'m'});
+$('#mobilePhone').validator({showLastError:'true',rules:{required:{error:'请填写手机号码方便领奖'},exFunction:{name:'mobilePhoneCheck'}},focus:'请正确填写，以便通知您兑奖',tipBox:'m'});
+$('#email').validator({showLastError:'true',rules:{required:{error:'请填写邮箱以接收报价结果'},exFunction:{name:'MyEmailCheck'}},focus:'请填写常用邮箱以接收报价结果及优惠信息',tipBox:'m'});
+
+window.setInterval("reinitIframe()", 200);//for iframe
+function reinitIframe(){
+			if(window!=parent){
+				var a = parent.document.getElementsByTagName("IFRAME");
+				for(var i=0; i<a.length; i++){
+            	if(a[i].contentWindow==window) {
+					var h1=0, h2=0;
+					a[i].parentNode.style.height = a[i].offsetHeight +"px";
+					a[i].style.height = "10px";
+					if(document.documentElement&&document.documentElement.scrollHeight)
+					{
+						h1=document.documentElement.scrollHeight;
+					}
+					if(document.body) h2=document.body.scrollHeight;
+					var h=Math.max(h1, h2);
+					if(document.all) {h += 4;}
+					if(window.opera) {h += 1;}
+					a[i].style.height = a[i].parentNode.style.height = h +"px";
+				}
+            }
+         }
+	}
+</script>
+<script language="JavaScript">		
+$(document).ready(function(){
+//若浏览器返回上一步
+	if($("#newVehicle").attr('checked')) {
+		$('#m').empty();
+		document.getElementById('licenseNo').readOnly=true;
+		$('#licenseNo').css('background','#ccc');
+				$('#contractExpiredMonthTR').hide();
+	}
+//	if($('#provinceCode').next("input")!=undefined){
+//		if(($('#provinceCode').next("input").attr('value'))&& ($('#provinceCode').next("input").attr('value')!="车辆所在省")){
+//			   provinceCache=$('#provinceCode').next("input").attr('value');
+//			   $('#provinceCode').next("input").attr('value','车辆所在省');
+//			   $("#provinceCode").trigger("propertychange");
+//			if(($('#cityCode').next("input").attr('value')) && ($('#cityCode').next("input").attr('value')!="车辆所在市") ){
+//				 cityCache=$('#cityCode').next("input").attr('value');
+//				 $('#cityCode').next("input").attr('value','车辆所在市');
+//				 $("#cityCode").trigger("propertychange");
+//				}
+//			}
+//		}
+	if($('#select_city').next("input")!=undefined){
+		if(($('#select_city').next("input").attr('value'))&& ($('#select_city').next("input").attr('value')!="车辆所在省")){
+			   provinceCache=$('#select_city').next("input").attr('value');
+			   $('#select_city').next("input").attr('value','车辆所在省');
+			   $("#select_city").trigger("propertychange");
+			}
+		}
+//初始化省份/城市列表
+//	var url="/property_insurance/pa18Auto/vehicleProduct.do";
+//	$.post(url, {},
+//            function(result){
+//			  fullfileSelect(result);
+//            },"json");
+	vehicle = new Vehicle();
+	//新车未上牌监听
+		$('#newVehicle').click(function(){
+		    vehicle.setNewVehicle($("#newVehicle").attr('checked'));
+			if($(this).attr('checked')){
+				$('#m').empty();
+				document.getElementById('licenseNo').readOnly=true;
+				$('#licenseNo').css('background','#ccc');
+				$('#contractExpiredMonthTR').hide();
+			}else{
+				document.getElementById('licenseNo').readOnly=false;
+				$('#licenseNo').css('background','#fff');
+				$('#contractExpiredMonthTR').show();
+			}
+		});
+	if(window.attachEvent){
+			EventUtil.addHandler($("#licenseNo")[0],'propertychange',webChange);
+			EventUtil.addHandler($("#licenseNo")[0],'keyup',webChange);
+	}else if(window.addEventListener){
+		document.getElementById("licenseNo").addEventListener("input",webChange,false);
+	}
+   // $('#contractExpiredMonth').attr('value',curMonth < 10 ? '0' + curMonth : '' + curMonth);//why
+		$('.r_a_b').hover(
+			function(){$(this).css('border-color','#f30');},
+			function(){$(this).css('border-color','#eca883');}
+		);
+});
+//$("#select_city").click(function(){
+//	if($(".list-f").length>0){
+//		$(".list-f a:first-child").blur(function(){
+//			$("#select_city").trigger("change");
+//		});
+//	}
+//})
+	function webChange(){
+    	var licenseNo = $("#licenseNo");
+				if($("#newVehicle").attr('checked')==true){//排除选择新车时会过滤掉*
+					return;
+				}
+				if(changechepai!=""){//排除选择提交时时会过滤掉-
+					return;
+					}
+				//ie下onpropertychange事件在js改变文本框值时也会触发，会引起死循环，所以要进行判断
+			  	if(/[^\u4e00-\u9fa5a-z0-9A-Z]/.test(licenseNo.attr('value'))){
+			  		licenseNo.attr('value', (licenseNo.attr('value').replace(/[^\u4e00-\u9fa5a-z0-9A-Z]/g,"")));
+				}
+    }
+//	function fullfileSelect(result){
+//    	var datalist=result;
+//      $.each(datalist, function(index, content) {   
+//        var perProvince = new Province(content.provinceCode,content.provinceName);
+//		ProvinceHolder[perProvince['c']] = perProvince;
+//		ProvinceHolder.provinces.push(perProvince);
+//        $("#provinceCode")[0].options.add(new Option(content.provinceName,content.provinceCode));
+//
+//         $.each(content.cityOptions,function(cityindex,citycontent){
+//			 var vehicleLicencePrefixChange=citycontent.vehicleLicencePrefix;
+//			 if(vehicleLicencePrefixChange==null){vehicleLicencePrefixChange='';}
+//             var percity = new City(citycontent.cityCode,
+//				 citycontent.cityName,
+//				 citycontent.postcode,
+//				 vehicleLicencePrefixChange,
+//				 citycontent.departmentCode);
+//			 CityHolder[percity['c']] = percity;
+//			 perProvince['cs'].push(percity);
+//			 percity['p'] = perProvince;
+//		 })
+//      });  
+//       if(provinceCache!='' && cityCache!=''){
+//      	fillcacheProCity();
+//      	}
+//	}
+//	function fillcacheProCity(){
+//	    	if(provinceCache!=''){
+//    		if(ProvinceHolder.provinces.length!=0){
+//    		 for(var i=0;i<ProvinceHolder.provinces.length;i++){
+//    		 	if(ProvinceHolder.provinces[i]['n']==provinceCache){
+//    		 	  $("#provinceCode").attr("value",ProvinceHolder.provinces[i]['c']);
+//    		 		if(cityCache!=''){
+//    		 			 populateCityOption($('#provinceCode').attr('value'));
+//    		 			}
+//    		 		}
+//    		 	}
+//    	   }
+//    		}
+//	}
+//	function populateCityOption(sC){
+//    		var citySelected='';
+//      $("#cityCode").empty();
+//      $("#cityCode")[0].options.add(new Option("车辆所在市",0));
+//	    if(ProvinceHolder[sC] && ProvinceHolder[sC]['cs'].length > 0) {
+//			for(var arrCitys = ProvinceHolder[sC]['cs'], length = ProvinceHolder[sC].cs.length, i = 0; i < length; i++ ){
+//			 if(arrCitys[i]['c']!=null && arrCitys[i]['c']!='' && arrCitys[i]['c'].length>=6 && arrCitys[i]['c'].substr(4,2)=='00'){//只显示地级市
+//				  $("#cityCode")[0].options.add(new Option(arrCitys[i]['n'],arrCitys[i]['c']));
+//				}
+//			}
+//			if(cityCache!=''&&citySelected!=''){$("#cityCode").attr("value",citySelected);cityCache='';provinceCache='';return;}
+//			else{
+//			/*<%--选择第一项--%>*/
+//			//$("#cityCode").children("option:nth-child(2)").attr("selected" , "selected");
+//			$('#cityCode')[0].selectedIndex = 1;
+//			$("#cityCode").trigger("propertychange");
+//		  }
+//		}
+//		onCityChange();
+//	}
+//	function onProvinceCodeChange(){
+//      populateCityOption($('#provinceCode').attr('value'));
+//	}
+//	function onCityChange(){
+//     	if($('#licenseNo').attr('value').indexOf("*")==-1){
+//			if($('#provinceCode').attr('value')==0){
+//				$("#cityCode").children("option:nth-child(1)").attr("selected" , "selected");
+//			    $('#licenseNo').attr('value','');
+//			}
+//			else{
+//			$('#licenseNo').attr('value',($('#cityCode').attr('value') == '' ? '':(vehicle.isMunicipality($('#provinceCode').attr('value'))?CityHolder[$('#cityCode').attr('value')]['lp'].substring(0,1):CityHolder[$('#cityCode').attr('value')]['lp'])));
+//			//document.getElementById("licenseNo").deValue=document.getElementById("licenseNo").value;
+//			vehicle.setLicenseNo($('#licenseNo').attr('value'));
+//			}
+//		}else{
+//			$('#licenseNo').attr('value',($('#cityCode').attr('value') == '' ? '' :(vehicle.isMunicipality($('#provinceCode').attr('value'))?CityHolder[$('#cityCode').attr('value')]['lp'].substring(0,1)+"*":CityHolder[$('#cityCode').attr('value')]['lp']+"*")));
+//			//document.getElementById("licenseNo").deValue=document.getElementById("licenseNo").value;
+//			vehicle.setLicenseNo($('#licenseNo').attr('value'));
+//		}
+//      
+//	}
+function onCityChange(){
+		if($('#licenseNo').attr('value').indexOf("*")==-1){
+			if($('#cityCode_h').val().split('|')[0]==""){
+				//$("#cityCode").children("option:nth-child(1)").attr("selected" , "selected");
+			    $('#licenseNo').attr('value','');
+			}
+			else{
+			$('#licenseNo').attr('value',($('#cityCode_h').attr('value') == '' ? '':(vehicle.isMunicipality($('#provinceCode').attr('value'))?$('#cityCode_h').val().split('|')[5].substring(0,1):$('#cityCode_h').val().split('|')[5])));
+			//document.getElementById("licenseNo").deValue=document.getElementById("licenseNo").value;
+			vehicle.setLicenseNo($('#licenseNo').attr('value'));
+			}
+		}else{
+			$('#licenseNo').attr('value',($('#cityCode_h').attr('value') == '' ? '' :(vehicle.isMunicipality($('#provinceCode').attr('value'))?$('#cityCode_h').val().split('|')[5].substring(0,1)+"*":$('#cityCode_h').val().split('|')[5]+"*")));
+			//document.getElementById("licenseNo").deValue=document.getElementById("licenseNo").value;
+			vehicle.setLicenseNo($('#licenseNo').attr('value'));
+		}
+      
+	}
+	/*车牌部分*/
+	function Vehicle(){
+		this.licenseNo = '';
+		this.licenseNoElement = document.getElementById('licenseNo');
+		this.newVehicle = false;
+		this.newVehicleElement =document.getElementById('newVehicle') ;
+		this.price = '';
+		this.priceElement = document.getElementById('vehiclePrice');
+    };
+	Vehicle.prototype.isMunicipality = function(pCode){//判断是否直辖市
+		if(pCode=='110000' || pCode=='310000' || pCode=='120000' || pCode=='500000'){
+			return true;
+		}else{
+			return false;
+		}
+    }
+	Vehicle.prototype.setLicenseNo = function(licenseNo){
+	  if(licenseNo!=""&&licenseNo.indexOf("*") !=-1){
+		     this.setNewVehicle(true);
+	   }
+	   else if(licenseNo.indexOf("*") ==-1){this.setNewVehicle(false);}
+		return true;
+	};
+	Vehicle.prototype.setNewVehicle = function(bNewVehicle){
+		this.newVehicle = bNewVehicle;
+		var newLicenseNoPre = "";
+		var licenseNoPre = "";
+		//if(CityHolder[$('#cityCode').attr('value')]['lp']==null){ CityHolder[$('#cityCode').attr('value')]['lp']='';}
+		if(this.isMunicipality($('#cityCode_h').val().split('|')[0])){
+			newLicenseNoPre = $('#cityCode_h').val().split('|')[5].substring(0,1)+"*";
+			licenseNoPre = $('#cityCode_h').val().split('|')[5].substring(0,1)
+		}else if($('#cityCode_h').attr('value')=="" || $('#cityCode_h').attr('value')==undefined ||$('#cityCode_h').attr('value')==0){
+			newLicenseNoPre = "*";
+			licenseNoPre = "";
+		}else{
+			newLicenseNoPre = $('#cityCode_h').val().split('|')[5]+"*";
+			licenseNoPre = $('#cityCode_h').val().split('|')[5];
+		}
+		this.licenseNo = bNewVehicle ? newLicenseNoPre : licenseNoPre;
+		this.refresh();
+		//this.licenseNoElement.deValue=this.licenseNoElement.value;
+		return true;
+	};
+	Vehicle.prototype.refresh = function(){
+		this.licenseNoElement.value = this.licenseNo;
+	};
+	function carNum() {
+			var str=$(this).val();
+			//validatorFlag=false
+			if((str=="车牌号" && validatorFlag) ||str!="车牌号")
+			{
+			var reg2=/^[^警军海空北沈兰济南广成WJwj]([a-zA-Z])([a-z0-9A-Z]){1,7}$/;
+			//var reg2=/^[^警]{1,8}$/;
+			if($("#newVehicle").attr('checked')){
+				return true;
+				}         
+			var reg1=/^((w)|(W)|[\u4e00-\u9fa5]){1}([a-zA-Z])([a-z0-9A-Z]){1,7}$/ ;
+			if (str.length < 7 || str.length > 8 || !reg1.test(str)) {
+				error='请按照格式“京AH580”填写车牌号码；如未取得车牌请勾选“新车未上牌”';
+				return error;
+			}
+			if (!reg2.test(str)) {
+				error='抱歉，您的车辆暂时不能在网上购买，请拨打4008-000-000转2咨询';
+				return error;
+			}
+			else {
+				$('#licenseNo').attr('value',str.toUpperCase());
+				return true;
+			}}
+			else{return true;}
+	}
+	function vehiclePriceCheck(){
+	var str=$(this).val();
+	if((str=="车价" && validatorFlag)  ||str!="车价")
+			{
+				if(str=="车价"){error="请填写车价。";return error;}
+	var vehiclePriceReg=/^(\d{1,3})(\.\d{1,2})?$/;
+	if(!vehiclePriceReg.test(str)){
+		    error='车价不能小于1万或者大于100万，且只能录入两位小数，请重新录入。如需获得100万以上车的报价，请拨打4008-000-000转2进行电话报价';
+				return error;
+		}
+		else{
+	var matched = vehiclePriceReg.exec(str);
+	var integerPart = parseInt(matched[1],10);
+		if(integerPart >= 100 || integerPart == 0){
+			error='车价不能小于1万或者大于100万，且只能录入两位小数，请重新录入。如需获得100万以上车的报价，请拨打4008-000-000转2进行电话报价';
+		 return error;
+		}
+		var integerPart2 = matched[1];
+		var decimalPart = '0';
+		if(undefined != matched[2] && '' != matched[2]){
+			decimalPart = matched[2].substring(1);
+		}
+		$('#vehiclePrice').attr('value',integerPart2 + '.' + decimalPart);
+	  return true;
+	 }
+	}
+	else{return true;}
+	}
+	function linkNameCheck() {
+		var str=$(this).val();
+		if((str=="姓名" && validatorFlag)|| str!="姓名")
+			{
+				if(str=="姓名"){error="请填写联系人姓名";return error;}
+				var linkNameReg=/^([\u4e00-\u9fa5\s]|[a-zA-Z])*$/;
+				var __clientNameElement__ = this.clientNameElement;
+				if(!linkNameReg.test(str)){
+					   error="姓名只能输入字母和中文,请您重新检查.";
+					   //$('#linkmanName').focus();
+					return error;
+				}else {
+					var totalLength = str.length;
+					/*<%--中文--%>*/
+					var cnArray = str.match(/[\u4e00-\u9fa5]/g);
+					if(cnArray) totalLength += cnArray.length;
+					if(totalLength > 10) {
+						error="姓名不能输入五个以上的中文或十个以上的英文字符,请您重新检查.";
+					  // $('#linkmanName').focus();
+					return error;
+					}
+				}
+			}else{return true;}
+				return true;
+	};
+//	function validate_select1(value,element) {
+//	  if( $("#provinceCode").attr('value') != 0 ){
+//		if($("#cityCode").attr('value') != 0){
+//		  return true;
+//	   }
+//	   else{
+//		   $("#cityCode").children("option:nth-child(1)").attr("selected" , "selected");
+//		return "请选择城市。";
+//		}
+//	  }
+//	  else {
+//		$("#provinceCode").children("option:nth-child(1)").attr("selected" , "selected");
+//		return "请选择省份。";
+//	  }
+//	}
+//	function validate_select2(){
+//		if($("#cityCode").attr('value') != 0){
+//		  return true;
+//	   }
+//	   else{
+//		$("#cityCode").children("option:nth-child(1)").attr("selected" , "selected");
+//		return "请选择城市。";
+//		}
+//	}
+	function validate_purchaseDate(){
+				if($("#purchaseDate").attr('value') != 0){
+		  return true;
+	   }
+	   else{
+		
+		return "请选择购车时间。";
+		}
+	}
+	function validate_contractExpiredMonth(){
+		if($("#contractExpiredMonth").attr('value') != 0){
+		  return true;
+	   }
+	   else{
+		
+		return "请选择保险到期月份。";
+		}
+	}
+	function mobilePhoneCheck(){
+			var str=$(this).val();
+	if((str=="手机" && validatorFlag) || str!="手机")
+		{
+				if(str=="手机"){error="请填写手机号码方便领奖";return error;}
+				var mobilePhoneReg=/^((13|14|15|18)\d{9,10})?$/;///^(13|14|15|18)[0-9]{9}$/;
+				if(!mobilePhoneReg.test(str)){
+						error='请输入正确的手机号码';
+							return error;
+				    }
+				else{
+					return true;
+					}
+		}
+		else{
+			return true;
+			}
+	}
+	function MyEmailCheck(){
+		var str=$(this).val();
+	    if((str=="Email" && validatorFlag) || str!="Email")
+			{
+				if(str=="Email"){error="请填写邮箱以接收报价结果";return error;}
+				var mobilePhoneReg=/^\w+((-\w+)|(\.\w+))*\@[A-Za-z0-9]+((\.|-)[A-Za-z0-9]+)*\.[A-Za-z0-9]+$/;
+				if(!mobilePhoneReg.test(str)){
+				error='请输入正确的email地址';
+				return error;
+		}
+		else{
+			return true;
+			}
+		}
+		else{
+			return true;
+			}
+	}
+	function getSeparatedLicenseNo(){
+		changechepai="change";
+		var licenseNotest = $('#licenseNo').attr('value');//document.carBookingForm.licenseNo.value;
+		if(licenseNotest.indexOf("*")!=-1) {
+			licenseNotest=licenseNotest+'-*';
+			return licenseNotest;
+		}else{
+			licenseNotest=licenseNotest.substr(0,2) + '-' + licenseNotest.substring(2);
+			return licenseNotest;
+		}
+	};
+	
+	//$('#select_city').val('车辆行驶城市');//.attr('disabled', true);
+	var webDomain="http://www.pingan.com";
+	var childWnd = [];
+	var childWndFlag=false;//false表示没有子窗口
+	var ProvinceList =[];
+	var searchInputPs = $('#select_city')
+	
+	function doSubmit(){
+		validatorFlag =true;
+		var isValid =false;
+		
+		var add = $('#cityCode_h').val().split('|');
+		var provinceCode = add[0];//$('#provinceCode').val();
+		//alert(provinceCode);
+//		if(provinceCode=='110000' || provinceCode=='310000' || provinceCode=='120000' || provinceCode=='500000')
+//		{
+//			setMesDiv();
+//			//$('#cityCode').validator('desable');
+//		}
+//		else
+//		{
+//			//$('#cityCode').validator('enable');
+//		}
+		//var isValid = $('#f1').validator({triggerOnSubmit:true}).validator('check');
+//		john add
+//		var cityCode =add[1] , cityText = $('#select_city').val();
+//		if(cityCode &&　cityText)
+//		{
+//			$('#myform').submit();
+//		}else
+//		{
+//		    setShowMsg(false);
+//			$('#m_city1').empty().css({'left':(searchInputPs.position().left - 25) +'px','top':searchInputPs.position().top + searchInputPs.outerHeight()+'px'}).append('<div class="pa_ui_validator_onerror">请选择或输入车辆行驶城市</div>').show();
+//			return ;
+//		}
+
+		
+
+		if($('#cityCode_h').val()==""){ 
+			validatorFlag =false;
+			$('#m_city1').empty().css({'left':(searchInputPs.position().left - 25) +'px','top':searchInputPs.position().top + searchInputPs.outerHeight()+'px'}).append('<div class="pa_ui_validator_onerror">请选择或输入车辆行驶城市</div>').show();
+			return isValid;
+		} 
+		//else if ($('#cityCode').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ($('#licenseNo').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ($('#purchaseDate').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ((!$("#newVehicle").attr('checked')) && $('#contractExpiredMonth').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ($('#vehiclePrice').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ($('#linkmanName').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ($('#mobilePhone').validator('check')!=true){validatorFlag =false;return isValid;}
+		else if ($('#email').validator('check')!=true){validatorFlag =false;return isValid;}
+		else {isValid=true;}
+	//var isValid = $('#carBookingForm').validator({triggerOnSubmit:true}).validator('check');
+	 if(isValid) {
+		if(submitFlag){
+				submitFlag=false;
+				$('#submitButton').unbind( "mousedown" ) ;
+				validatorFlag =false;
+			var mediaSourse=getMediaSource();
+	    var departmentCodefor = $('#cityCode_h').value == '' ? '' : $('#cityCode_h').val().split('|')[4];//CityHolder[$("#cityCode").attr('value')]['dc'];
+	    var cityName =$('#cityCode_h').value == '' ? '' : $('#cityCode_h').val().split('|')[3];//CityHolder[$("#cityCode").attr('value')]['n'];
+	    var provinceName=$('#provinceCode').value == '' ? '' :add[2] ;
+		$("#cityCode").attr('value',add[1]);
+		$("#provinceCode").attr('value',provinceCode);
+			$("#cityName").attr('value',cityName);
+	    $("#provinceName").attr('value',provinceName);
+	    $("#licenseNo").attr('value',getSeparatedLicenseNo());
+	    $("#mediaSourse").attr('value',getMediaSource());
+	    $("#departmentCode").attr('value',departmentCodefor);
+		    var licenseNotest = $('#licenseNo').attr('value');
+			if(licenseNotest.indexOf("*")!=-1){
+				curMonth = curMonth < 10 ? '0' + curMonth: '' + curMonth;
+				document.getElementById("contractExpiredMonth").value=curMonth;
+			}
+		changechepai="";
+	    document.carBookingForm.submit();
+	  }
+	 }
+//	 else	{
+//		setShowMsg(false);
+//		$('#m_city1').empty().css({'left':(searchInputPs.position().left - 25) +'px','top':searchInputPs.position().top + searchInputPs.outerHeight()+'px'}).append('<div class="pa_ui_validator_onerror">请选择或输入车辆行驶城市</div>').show();
+//		return ;
+//	}
+	
+	}
+    function getMediaSource() {
+	     var str_mcId='';
+	  	 str_mcId=GetRequest();
+		 if(str_mcId=='')
+		 {str_mcId=getCookie("MEDIA_SOURCE_NAME");}
+		 if(str_mcId==''){str_mcId="direct";}
+	     return str_mcId;
+    }
+	function getCookie(cookie_name) {
+			var allcookies = document.cookie;
+			var cookie_pos = allcookies.indexOf(cookie_name);
+			if (cookie_pos != -1) {
+				   cookie_pos += cookie_name.length + 1;
+				   var cookie_end = allcookies.indexOf(";", cookie_pos);
+				   if (cookie_end == -1) {
+						   cookie_end = allcookies.length;
+				   }
+				   var value = unescape(allcookies.substring(cookie_pos, cookie_end));
+				   return value;
+			} else {
+				   return '';
+			}
+	}
+ 
+	function GetRequest()
+	{
+		var url = location.search; //获取url中"?"符后的字串
+		var theRequest='' ;
+		if(url=''){return '';}
+		if(url.indexOf("?") != -1)
+		{
+		   var str = url.substr(1);
+		   strs = str.split("&");
+		   for(var i = 0; i < strs.length; i ++)
+		   {
+			 if(strs[i].split("=")[0]=="WT.mc_id"){theRequest=strs[i].split("=")[1];}
+		   }
+		}
+		return theRequest;
+	}
+
+	function zhuHide(){
+		$('#zhu').hide();
+	}
+</script>
+<!-- <script language="javascript" type="text/javascript" src="http://www.pingan.com/property_insurance/pa18Auto/common_js/sdc_new.js"></script> -->
+</html>
+ <script>
+ function validate_select1(value,element)
+	{
+		if( value != '0' )
+		{
+			return true;
+		}
+		else
+		{
+			setShowMsg(false);
+			$('#m_city1').show();
+			return "请选择车辆行驶城市";
+		}
+	}
+	function setShowMsg(bool)
+	{
+		if(bool)
+		{
+			$('#xuanzhe').show();
+			$('#m_city1').hide();
+		}else
+		{
+			$('#xuanzhe').hide();
+			$('#m_city1').show();
+		}
+	}
+	function clearCity()
+	{
+		document.getElementById("cityCode_h").options.length=0;
+		document.getElementById("cityCode_h").options.add(new Option('城市','0'));
+    }
+
+	function cityDistor(boolVale)
+	{
+		var provinceCode = $('#provinceCode').val();
+		var cityCode_h = $('#cityCode_h').val();
+		if(boolVale)
+		{
+			if(provinceCode>0 && cityCode_h ==0 )
+			{
+			 	//$('#cityCode').validator('disable');
+			}
+		}else
+		{
+			//$('#cityCode').validator('enable');
+			setShowMsg(true);
+		}
+	}
+	function setMesDiv()
+	{
+		$('#m_city1').find('div').remove();
+
+	//setShowMsg(true);
+	}
+	function eachDataSetCity(code)
+	{
+		var filterarray =  $.grep(ProvinceList, function(n,i){
+					return n.provinceCode == code;
+		});
+
+		var city = filterarray[0].cityOptions;
+		$.each(city, function(i,item)
+		{
+			var oOption = document.createElement('option');
+			oOption.text = item.cityName;
+			oOption.value = item.cityCode_h;
+			document.getElementById('cityCode_h').options[i+1] = oOption;
+		});
+	}
+
+	
+
+
+	function quote(){//点击报价按钮时触发，或者按下回车键
+
+			if(null!=oApplicantInfo&&null!=oApplicantInfo.email&&""!=oApplicantInfo.email){//如果登陆成功
+				dojo.xhr("POST", {
+					 url : "/ebusiness/auto/queryUserAutoTempNo.do?userEmail="+oApplicantInfo.email,
+	         content : {},
+	         load : function(response, ioArgs) {
+										console.log(response);
+										response = dojo.fromJson(response);
+										if(!response||!response.applyTempNo||'null'==response.applyTempNo||''==response.applyTempNo){
+											window.open(webDomain+'/ebusiness/member/index.screen');
+										}else{
+											window.open(webDomain+"/property_insurance/pa18Auto/continueApply.do?seriesNo=03&productCode=C01&applyTempNo="+response.applyTempNo+"&leavePage="+response.LeavePage);
+	                  }
+	                },
+	          error : function(response, ioArgs) {
+	                            console.log("failed xhr", response, ioArgs);
+	                            //showMessage("找不到您的车险报价记录，请重新报价");
+	                            return response;
+	                            }
+	      });
+			}else{
+				 return;
+			}
+		}
+$(function(){
+	//var url = '/property_insurance/pa18Auto/vehicleCtiy.do?ipAd';
+	/*setTimeout(function(){
+	   $.get(url,function(res){
+		   $('#select_city').val('').attr('disabled',false);
+		   Search.init($('#select_city'),{
+				hideName: 'cityCode',
+				localCity: localCity,
+				serverCity: serverCity,
+				address: res,
+				expandWidth: 50,
+				//focus: function(e){$('.a_lq_btn03').click();},
+				focus: function(e){$('#quoteLink').click();},
+				select:function(data,e){}
+		   });
+		   $('#select_city').bind('focus',function(){
+				$('#m_city1').hide();
+				setShowMsg(true);
+		   });
+	 });
+
+	},1000)*/
+	var res='中国.广东.车辆行驶城市';
+	 Search.init($('#select_city'),{
+				hideName: 'cityCode_h',
+				localCity: localCity,
+				serverCity: serverCity,
+				address: res,
+				expandWidth: 50,
+				//focus: function(e){$('.a_lq_btn03').click();},
+				focus: function(e){$('#quoteLink').click();},
+				select:function(data,e){}
+		   });
+		   $('#select_city').bind('focus',function(){
+				$('#m_city1').hide();
+				setShowMsg(true);
+		   });
+//}
+
+});
+function setShowMsg(bool)
+{
+	if(bool)
+	{
+		$('#xuanzhe').show();
+		$('#m_city1').hide();
+	}else
+	{
+		$('#xuanzhe').hide();
+		$('#m_city1').show();
+	}
+}
+</script></div>
+
+<div style="width:212px;min-height:48px;height:auto !important;height:48px;display:inline;float:left;" class="iw_component">
+	<!-- <iframe marginheight="0" marginwidth="0" frameborder="0" width="212" height="50" class="" scrolling="no" src="http://www.pingan.com.cn/adms/area.ctrl?AREAID=QY10091409162609"> </iframe> -->
+	<div>
+		<a href="http://www.4008000000.com/cpchexian/member/lijian201410.shtml" title="买平安车险，省钱一步到位！" otitle="网站部分页面右侧小阿拉丁报价器下边button" otype="button" target = "_blank" >
+			<img src="//pimg1.4008000000.com/app_images/property/advertising/bufenyemian_chexianjisuanqi.jpg" width="212" height="50" title="买平安车险，省钱一步到位！" alt="买平安车险，省钱一步到位！"/>
+		</a>
+	</div>
+</div>
+
+<div style="width:212px;min-height:40px;height:auto !important;height:40px;margin:8px 0 0 0;display:inline;float:left;" class="iw_component"><!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<div><div style="width:212px;min-height:144px;height:auto !important;height:144px;display:inline;float:left;" class="iw_component"><div class="z_p_d"><h3 class="z_p_d_a">您知道手机平安网吗？</h3><div class="z_p_d_z"><p><p>让您随时随地查询您的保险信息！</p><p>还有手机购险，优惠活动，更多精彩等着您！</p><p>请手机访问：<br /><a href="http://wap.pingan.com/" target="_blank" class="a_b" xml="lang">wap.pingan.com</a></p></p><p class="z_m_b_d tar"><a class="z_a_a_a" href="http://www.pingan.com/pinganone/wap/mtoa.jsp" title="查看详情">查看详情</a><a class="z_m_b_c z_a_a_a" href="http://www.pingan.com/pinganone/mobile/pinganone.html" title="功能演示">功能演示</a></p></div></div></div></div></div></div>
+	</div>
+</div>
+	</div>
+    </div>
+</div>
+<link rel="stylesheet" type="text/css" href="//pcss1.4008000000.com/app_css/property/common/base_kj.css"/>
+<style type="text/css">
+.footer-sprite,.m_footer .icp .icon_wangan,.m_footer .icp .icon_anquan,.m_backtop .btn_rym i,.m_backtop .btn_gotop i {background: url('//pimg1.4008000000.com/app_images/property/index/footer.png?v=20160713152925') no-repeat;}
+.m_footer {width: 100%;min-width: 1000px;overflow: hidden;margin: 0 auto;padding: 0 0 5px;text-align: left;background-color: #f5f5f5;}
+.m_footer .foo {width: 100%;position: relative;height: 165px;}
+.m_footer .footer-left {position: absolute;left: 0;}
+.footer-left dl {float: left;margin: 40px 35px 0px 40px;display: inline;}
+.footer-left dt {display: block;color: #333;font-weight: bold;font-size: 14px;}
+.footer-left dd {display: block;}
+.footer-left dd a {padding-right: 10px;color: #646464;}
+.footer-left dd,.footer-left dt {padding-bottom: 10px;line-height: 1.2em;}
+.footer-left dd a:hover {text-decoration: underline;}
+.m_footer .footer-middle {position: absolute;top: 40px;left:50%;margin-left:-150px;width:300px;height: 80px;}
+.m_footer .footer-right {position: absolute;right: 20px;}
+.footer-right  .smart_code{display:block; width: 152px;height: 186px;background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg10.png) no-repeat 0 0;text-align: center;margin-top: 15px;}
+.footer-right	.code_title{display: inline-block; line-height: 14px;font-size: 14px;color: #fefaee;margin-top:140px; }
+.footer-right	.code_text{display: inline-block; line-height: 12px;font-size: 12px;color: #f7b6ab;}
+.m_footer .first {width: 120px;height: 141px;}
+.footer-left dl:nth-child(2) {width: 120px;}
+.m_footer .copyright {width: 100%;margin-top: 90px;color: #acacac;text-align: center;}
+.m_footer .cp_txt {line-height: 2em;}
+.m_footer .cp_txt a {color: #333;}
+.m_footer .icp {width: 100%; margin-top: 27px;margin-right: 80px;}
+.m_footer .icp a {float: left;color: #333;margin-left: 10px;}
+.m_footer .icp a:hover {color: #f60;text-decoration: underline;}
+.m_footer .icp .icon_wangan,
+.m_footer .icp .icon_anquan {display: block;text-indent: -9999px;overflow: hidden;vertical-align: middle;margin: -7px 0 0 0;}
+.m_footer .icp .icon_wangan {background-position: -25px -50px;height: 33px;width: 25px;}
+.m_footer .icp .icon_anquan {background-position: 0 -50px;height: 30px;width: 25px;margin: -5px 0 0 0;}
+.m_backtop {position: fixed;width: 50px;z-index: 101;bottom: 20px;right: 0;}
+.m_backtop a {display: block;width: 50px;height: 50px;position: relative;cursor: pointer;margin-top: 2px;}
+.m_backtop a i {display: block;}
+.m_backtop .btn_rym {position: fixed;left: 50%;bottom: 0;margin-left: -690px;height: 83px;width: 83px;}
+.m_backtop .btn_rym i {background-position: 0 -133px;height: 83px;width: 83px;}
+.m_backtop .btn_gotop i {background-position: 0 0;height: 50px;width: 50px;}
+.m_backtop .btn_gotop i:hover,
+.m_backtop .btn_gotop i.gotop_hover,
+.m_backtop .btn_gotop i.gotop-hover {background-position: 0 -83px;}
+#JslazyLoadImg8{display: inline-block;}
+.icon-logo_footer {display: inline-block;width: 220px;height: 30px;background: url(//pimg1.4008000000.com/app_images/property/index/logo.png) no-repeat 0 0;margin-left:40px;}
+.middle_code{position: relative;}
+.icon_xcxu{width: 62px;height: 62px;background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg8.png) no-repeat 0 0;margin-left: 25px;}
+.icon_weix{
+		display: inline-block;
+		width: 62px;
+		height: 62px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg6.png) no-repeat 0 0;
+		margin: 0 32px;
+	}
+.icon_wibo{
+		display: block;
+		width: 62px;
+		height: 62px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg4.png) no-repeat 0 0;
+	}
+.cx_xcxu_code{
+		display: inline-block;
+		width: 112px;
+		height: 112px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_weixin_publicimg.jpg) no-repeat center;
+		background-size: 100% 100%;
+		margin-top: 20px;
+    	margin-left: 20px;
+	}
+.cx_weix_code{
+		display: inline-block;
+		width: 112px;
+		height: 112px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_foot_publicimg.jpg) no-repeat center;
+		margin-top: 20px;
+    	margin-left: 20px;
+	}
+.tc_xcxu{
+		position: absolute;
+		display: none;
+		width: 152px;
+		height: 168px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg1.png) no-repeat 0 0;
+		top: 115px;
+	    left: -23px
+	}
+.tc_weix{
+		position: absolute;
+		display: none;
+		width: 152px;
+		height: 168px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg1.png) no-repeat 0 0;
+		top: 115px;
+		left: 70px;
+
+	}
+.tc_wibo{
+		position: absolute;
+		display: none;
+		width: 152px;
+		height: 168px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg1.png) no-repeat 0 0;
+		top: 115px;
+		left: 165px;
+	}
+.cx_wibo_code{
+		display: inline-block;
+		width: 112px;
+		height: 112px;
+		background: url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg11.png) no-repeat 0 0;
+		background-size: contain;
+		margin-top: 20px;
+    	margin-left: 20px;
+	}
+.cx_code_text{display: inline-block;width: 100%; font-size: 14px;color: #333; text-align: center;}
+.cx_foot_cont{width: 300px;margin: 0 auto;}
+.icon-qrcode_pinpai,
+.icon-qrcode_xcx,
+.icon-qrcode_ydgw,
+.icon-qrcode_youce {display: inline-block;background-image: url(//pimg1.4008000000.com/app_images/property/index/qrcode.png);}
+.icon-qrcode_ydgw {background-position: 0 -88px;width: 88px;height: 88px;}
+.icon-qrcode_pinpai {background-position: 0 0;width: 88px;height: 88px;}
+.icon-qrcode_xcx {background-position: -88px 0;width: 88px;height: 88px;}
+.m_footer .qrcode-footer {text-align: center;margin: 40px 20px;}
+</style>
+<div class="m_footer">
+	<div style="width:100%;height:40px;background:#fff;"></div>
+	<div class="foo c" style="margin: 0 auto;">
+		<div class="footer-left">
+			<dl>
+				<dt>关于平安</dt>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045355','');goCommonPage('http://pingan.cn/about/overview.shtml','pingan')" href="javascript:void(0);" rel="nofollow" target="_blank" otitle="footer-关于平安-集团简介">集团简介</a>
+				</dd>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045356','');goCommonPage('http://pingan.cn/csr/index.shtml','pingan')" href="javascript:void(0);" rel="nofollow" target="_blank" otitle="footer-关于平安-企业社会责任">企业社会责任</a>
+				</dd>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045357','');goCommonPage('http://pingan.cn/ir/index.shtml','pingan')" href="javascript:void(0);" rel="nofollow" target="_blank" otitle="footer-关于平安-投资者关系">投资者关系</a>
+				</dd>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045358','');goCommonPage('http://pingan.cn/join/index.shtml','pingan')" href="javascript:void(0);" rel="nofollow" target="_blank" otitle="footer-关于平安-加入平安">加入平安</a>
+				</dd>
+			</dl>
+			<dl>
+				<dt>帮助中心</dt>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045360','')" href="../privacy.html" target="_blank" otitle="footer-帮助中心-隐私保密声明">隐私保密声明</a>
+				</dd>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045361','');goCommonPage('http://www.pingan.com/homepage/articlewebline.html','pingan')" href="javascript:void(0);" target="_blank" otitle="footer-帮助中心-网站声明">网站声明</a>
+				</dd>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045362','');goCommonPage('http://www.pingan.com/homepage/sitemap.html','pingan')" href="javascript:void(0);"  target="_blank" otitle="footer-帮助中心-网站地图">网站地图</a>
+				</dd>
+				<dd>
+					<a onclick="dtTracker('customerTrack','PACX_H00045363','');goCommonPage('http://www.pingan.com/homepage/contact/contact.jsp','pingan')" href="javascript:void(0);" target="_blank" otitle="footer-帮助中心-联系我们">联系我们</a>
+				</dd>
+			</dl>
+		</div>
+		<div class="footer-middle">
+			<a otitle="首页-footer-底部logo" onclick="goCommonPage('http://www.pingan.com/homepage/contact/contact.jsp?ptag=1','pingan')" href="javascript:void(0);" target="_blank" class="paTel" id="JslazyLoadImg8">
+				<i class="icon-logo_footer"></i>
+			</a>
+			<div class=" c" style="margin-top:20px; ">
+				<dl class="middle_xcxu_code fl">
+					<dt class="icon_xcxu" onclick="dtTracker('customerTrack','PACX_H00045349','')"></dt>
+					<dd class="tc_xcxu">
+						<i class="cx_xcxu_code"></i>
+						<span class="cx_code_text">平安好车主小程序</span>
+					</dd>
+				</dl>
+				<dl class="middle_weix_code fl">
+					<dt><a onclick="dtTracker('customerTrack','PACX_H00045350','');goCommonPage('https://mp.weixin.qq.com/mp/homepage?__biz=MjM5NzM5NTQ4MA==&hid=10&sn=34a7668bcf445ac055495418b1cd4393','other')" href="javascript:void(0);" class="icon_weix" target="_blank"></a></dt>
+					<dd class="tc_weix">
+						<i class="cx_weix_code"></i>
+						<span class="cx_code_text">平安好车主官方微信</span>
+					</dd>
+				</dl>
+				<dl class="middle_wibo_code fl">
+					<dt>
+						<a onclick="dtTracker('customerTrack','PACX_H00045351','');goCommonPage('//weibo.com/u/1770607377','other')" href="javascript:void(0);" class="icon_wibo" target="_blank"></a>
+					</dt>
+					<dd class="tc_wibo">
+						<i class="cx_wibo_code"></i>
+						<span class="cx_code_text">平安好车主官方微博</span>
+					</dd>
+				</dl>
+
+
+			</div>
+		</div>
+		<div class="footer-right">
+			<a onclick="dtTracker('customerTrack','PACX_H00045364','')" href="https://hcz-static.pingan.com.cn/tohcz/index.html#/" class="smart_code" style="display: none;" target="_blank" id="smart_code_link">
+				<span class="code_title">扫码下载好车主</span>
+				<span class="code_text">用车助手&nbsp;&nbsp;&nbsp;安全管家</span>
+			</a>
+			<div onclick="dtTracker('customerTrack','PACX_H00045364','')" class="smart_code" id="smart_code">
+				<span class="code_title">扫码下载好车主</span>
+				<span class="code_text">用车助手&nbsp;&nbsp;&nbsp;安全管家</span>
+			</div>
+		</div>
+
+	</div>
+	<div class="copyright ">
+		<p class="cp_txt">版权所有 © 中国
+			<a onclick="goCommonPage('http://www.pingan.com/','pingan')" href="javascript:void(0);" >平安保险</a>（集团）股份有限公司未经许可不得复制、转载或摘编，违者必究!&nbsp;&nbsp;&nbsp;本网站支持IPv6访问<br>Copyright © PING AN INSURANCE (GROUP) COMPANY OF CHINA ，LTD. All Rights Reserved</p>
+		<div class="cx_foot_cont">
+			<p class="icp c">
+		        <a onclick="goCommonPage('http://beian.miit.gov.cn/','other')" href="javascript:void(0);" target="_blank" rel="nofollow" otype="button" otitle="首页-footer-深圳网警" class="icon_wangan">深圳网警</a>
+		        <a onclick="goCommonPage('http://beian.miit.gov.cn/','other')" href="javascript:void(0);" target="_blank" rel="nofollow" class="icon_anquan" otitle="首页-footer-安网备案">安网备案</a>
+		        <a onclick="goCommonPage('http://beian.miit.gov.cn/','other')" href="javascript:void(0);" target="_blank" rel="nofollow">ICP许可证号 粤ICP备06118290号-2</a>
+	    	</p>
+		</div>
+	</div>
+</div>
+<script>
+	function sp_isMobile() {
+		return Boolean(navigator.userAgent.match(/.*(iphone|ipod|android|symbian|nokia|blackberry| rim |opera mini|opera mobi|windows ce|windows phone|up\.browser|netfront|palm-|palm os|pre\/|palmsource|avantogo|webos|hiptop|iris|kddi|kindle|lg-|lge|mot-|motorola|nintendo ds|nitro|playstation portable|samsung|sanyo|sprint|sonyericsson|symbian).*/i) || navigator.userAgent.match(/alcatel|audiovox|bird|coral|cricket|docomo|edl|huawei|htc|gt-|lava|lct|lg|lynx|mobile|lenovo|maui|micromax|mot|myphone|nec|nexian|nook|pantech|pg|polaris|ppc|sch|sec|spice|tianyu|ustarcom|utstarcom|videocon|vodafone|winwap|zte/i));
+	}
+	$(function() {
+		$('.middle_xcxu_code').hover(function(){
+			$('.icon_xcxu').css({
+				'backgroundImage':'url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg9.png)'
+			});
+			$(".tc_xcxu").show()
+		},function(){
+			$('.icon_xcxu').css({
+				'backgroundImage':'url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg8.png)'
+			});
+			$(".tc_xcxu").hide()
+		});
+		$('.middle_weix_code').hover(function(){
+			$('.icon_weix').css({
+				'backgroundImage':'url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg7.png)'
+			});
+			$(".tc_weix").show()
+		},function(){
+			$('.icon_weix').css({
+				'backgroundImage':'url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg6.png)'
+			});
+			$(".tc_weix").hide()
+		});
+		$('.middle_wibo_code').hover(function(){
+			$('.icon_wibo').css({
+				'backgroundImage':'url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg5.png)'
+			});
+			$(".tc_wibo").show()
+		},function(){
+			$('.icon_wibo').css({
+				'backgroundImage':'url(//pimg1.4008000000.com/app_images/property/priceAnnouncement/cx_publicimg4.png)'
+			});
+			$(".tc_wibo").hide()
+		})
+		if(sp_isMobile()){
+			$('#smart_code_link').show()
+			$('#smart_code').hide()
+		}else{
+			$('#smart_code_link').hide()
+			$('#smart_code').show()
+		}
+	})
+</script>
+
+<div  class="alertMo">
+	<div class="alertMou">
+
+	</div>
+</div>
+
+<script type="text/javascript" src="//pscript1.4008000000.com/app_js/property/common/datatist.js"></script>
+<script>
+  var _hmt = _hmt || [];
+  (function() {
+    var hm = document.createElement("script");
+    hm.src = "//hm.baidu.com/hm.js?2f53c35010dbe120000b9a32bd028225";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+ </body>
+ </html>
+

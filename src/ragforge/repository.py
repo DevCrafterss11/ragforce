@@ -30,6 +30,13 @@ CREATE TABLE IF NOT EXISTS evaluation_runs (
     id TEXT PRIMARY KEY, dataset_name TEXT NOT NULL, config_json TEXT NOT NULL,
     metrics_json TEXT NOT NULL, latency_ms REAL NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS embedding_cache (
+    embedding_model TEXT NOT NULL,
+    content_hash TEXT NOT NULL,
+    vector_json TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (embedding_model, content_hash)
+);
 CREATE TABLE IF NOT EXISTS ingest_jobs (
     id TEXT PRIMARY KEY,
     status TEXT NOT NULL CHECK(status IN ('queued', 'processing', 'done', 'error')),
@@ -54,6 +61,10 @@ class Repository:
         connection = sqlite3.connect(self.path)
         connection.row_factory = sqlite3.Row
         return connection
+
+    def ping(self) -> None:
+        with self._connect() as connection:
+            connection.execute("SELECT 1").fetchone()
 
     def create_document(self, *, document_id: str, title: str, source_uri: str) -> None:
         with self._connect() as connection:
@@ -196,9 +207,35 @@ class Repository:
             connection.execute("UPDATE documents SET active_version_id = ? WHERE id = ?", (version_id, document_id))
             connection.commit()
 
+    def get_cached_embeddings(self, embedding_model: str, content_hashes: list[str]) -> dict[str, list[float]]:
+        if not content_hashes:
+            return {}
+        unique_hashes = list(dict.fromkeys(content_hashes))
+        placeholders = ",".join("?" for _ in unique_hashes)
+        with self._connect() as connection:
+            rows = connection.execute(
+                f"SELECT content_hash, vector_json FROM embedding_cache "
+                f"WHERE embedding_model = ? AND content_hash IN ({placeholders})",
+                (embedding_model, *unique_hashes),
+            ).fetchall()
+        return {str(row["content_hash"]): json.loads(row["vector_json"]) for row in rows}
+
+    def store_cached_embeddings(self, embedding_model: str, vectors: dict[str, list[float]]) -> None:
+        if not vectors:
+            return
+        with self._connect() as connection:
+            connection.executemany(
+                "INSERT OR IGNORE INTO embedding_cache(embedding_model, content_hash, vector_json) VALUES (?, ?, ?)",
+                [
+                    (embedding_model, content_hash, json.dumps(vector))
+                    for content_hash, vector in vectors.items()
+                ],
+            )
+
     def active_chunks(self) -> list[dict[str, Any]]:
         query = """
-            SELECT c.*, d.id AS document_id, d.title AS document_title, dv.version_no
+            SELECT c.*, d.id AS document_id, d.title AS document_title, dv.version_no,
+                   dv.metadata_json AS document_metadata_json
             FROM chunks c
             JOIN document_versions dv ON c.version_id = dv.id
             JOIN documents d ON dv.document_id = d.id
@@ -212,6 +249,7 @@ class Repository:
             item = dict(row)
             item["vector"] = json.loads(item.pop("vector_json"))
             item["metadata"] = json.loads(item.pop("metadata_json"))
+            item["document_metadata"] = json.loads(item.pop("document_metadata_json") or "{}")
             result.append(item)
         return result
 

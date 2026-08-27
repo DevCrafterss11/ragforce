@@ -1,0 +1,37 @@
+{
+  "provenance": "基于 cn_motor_insurance 本地文档知识库的车险领域审核版正式评测集。",
+  "metrics": {
+    "dataset_name": "official_motor_claims_v2",
+    "query_count": 55,
+    "answerable_query_count": 55,
+    "unanswerable_query_count": 0,
+    "strategy": "rrf",
+    "recall_at_k": 0.35454545454545455,
+    "precision_at_k": 0.14545454545454545,
+    "mrr": 0.3090909090909091,
+    "ndcg_at_k": 0.319426056427739,
+    "avg_latency_ms": 84.12350909090908,
+    "latency_count": 55,
+    "latency_p50_ms": 66.898,
+    "latency_p95_ms": 90.3223,
+    "latency_p99_ms": 516.7842200000008,
+    "category_metrics": {
+      "claim_process": {
+        "query_count": 23,
+        "recall_at_k": 0.30434782608695654,
+        "precision_at_k": 0.11594202898550723,
+        "mrr": 0.2753623188405797,
+        "ndcg_at_k": 0.2826086956521739
+      },
+      "coverage": {
+        "query_count": 32,
+        "recall_at_k": 0.390625,
+        "precision_at_k": 0.16666666666666666,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_k": 0.34588853448517637
+      }
+    },
+    "dimension_metrics": {},
+    "run_id": "eval_d9ff230e81b3"
+  }
+}

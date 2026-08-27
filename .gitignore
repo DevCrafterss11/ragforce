@@ -10,6 +10,7 @@ data/raw/
 data/uploads/
 data/processed/
 data/models/
+data/benchmark_work/
 ragforge/data/
 *.egg-info/
 !data/processed/

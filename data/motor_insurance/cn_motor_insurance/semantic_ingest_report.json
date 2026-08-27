@@ -1,0 +1,71 @@
+{
+  "embedding": "BAAI/bge-small-zh-v1.5",
+  "reranker": "lexical",
+  "files": 160,
+  "ingested": 146,
+  "errors": [
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_摩托车拖拉机商业保险示范条款_2020版.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_摩托车拖拉机商业保险示范条款_2020版.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_新能源汽车商业保险示范条款_试行.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_新能源汽车商业保险示范条款_试行.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_新能源汽车驾乘人员意外伤害保险示范条款_试行.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_新能源汽车驾乘人员意外伤害保险示范条款_试行.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_机动车交通事故责任强制保险条款.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_机动车交通事故责任强制保险条款.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_机动车单程提车保险示范条款_2020版.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_机动车单程提车保险示范条款_2020版.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_机动车商业保险示范条款_2020版.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_机动车商业保险示范条款_2020版.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_特种车商业保险示范条款_2020版.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_特种车商业保险示范条款_2020版.html"
+    },
+    {
+      "path": "07_insurer_documents/ChinaContinent/detail_pages/ChinaContinent_驾乘人员意外伤害保险示范条款_2020版.html",
+      "error": "HTML 未提取到可索引正文：ChinaContinent_驾乘人员意外伤害保险示范条款_2020版.html"
+    },
+    {
+      "path": "08_iachina_extended/active_policy/ncd/机动车商业保险无赔款优待优化方案_2020版_中保协.doc",
+      "error": "暂不支持的文档类型：.doc"
+    },
+    {
+      "path": "08_iachina_extended/claims_technical/2018_repair_parts_standards/TIAC_19_1_2018_汽车后市场用配件合车规范_塑料保险杠蒙皮及附件.pdf",
+      "error": "1 validation error for IngestDocumentRequest\ncontent\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+    },
+    {
+      "path": "08_iachina_extended/claims_technical/2018_repair_parts_standards/TIAC_19_2_2018_汽车后市场用配件合车规范_车辆外部照明和光信号装置.pdf",
+      "error": "1 validation error for IngestDocumentRequest\ncontent\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+    },
+    {
+      "path": "08_iachina_extended/claims_technical/2018_repair_parts_standards/TIAC_20_1_2018_事故汽车维修工时测定规范_涂装工时.pdf",
+      "error": "1 validation error for IngestDocumentRequest\ncontent\n  String should have at least 1 character [type=string_too_short, input_value='', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_too_short"
+    },
+    {
+      "path": "08_iachina_extended/historical_and_draft/intelligent_vehicle_draft_2025/智能网联汽车交通事故保险赔偿判定技术规范_征求意见稿.pdf",
+      "error": "1 validation error for IngestDocumentRequest\ncontent\n  Input should be a valid string, unable to parse raw data as a unicode string [type=string_unicode, input_value=\"[第1页]\\n智能网联..._______________________\", input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/string_unicode"
+    },
+    {
+      "path": "08_iachina_extended/historical_and_draft/intelligent_vehicle_draft_2025/智能网联汽车交通事故保险赔偿技术规范_征求意见反馈表.doc",
+      "error": "暂不支持的文档类型：.doc"
+    }
+  ],
+  "stats": {
+    "document_count": 179,
+    "version_count": 180,
+    "active_chunk_count": 6725,
+    "evaluation_count": 0,
+    "latest_evaluation": null
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-08-27T08:17:06.156673+00:00",
+  "target": 600,
+  "selected": 600,
+  "verified_baseline_source_count": 0,
+  "nfra_candidates": 178,
+  "iachina_candidates": 189,
+  "csrc_candidates": 328,
+  "pbc_candidates": 328,
+  "excluded_source_count": 0,
+  "publisher_counts": {
+    "国家金融监督管理总局": 204,
+    "中国保险行业协会": 193,
+    "中国人民银行": 0,
+    "中国证券监督管理委员会": 197
+  },
+  "source_policy": "仅从国家金融监督管理总局、中国保险行业协会、中国人民银行和中国证券监督管理委员会官方目录读取 URL、标题和发布日期；没有生成或改写正文。"
+}

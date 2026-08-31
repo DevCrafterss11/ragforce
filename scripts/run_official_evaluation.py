@@ -14,7 +14,7 @@ from ragforge.service import RagForgeService
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--database", default="data/motor_insurance/ragforge_motor_insurance_main.db")
-    parser.add_argument("--benchmark", default="data/motor_insurance/benchmark_v1.json")
+    parser.add_argument("--benchmark", default="data/benchmarks/official_motor_claims_v2_bge.json")
     parser.add_argument("--top-k", type=int, default=3)
     parser.add_argument("--candidate-k", type=int, default=100)
     parser.add_argument("--output")

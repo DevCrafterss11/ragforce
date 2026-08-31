@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    RAGFORGE_DB=/app/data/ragforge_official_500.db \
+    RAGFORGE_DB=/app/data/ragforge.db \
     RAGFORGE_UPLOAD_DIR=/app/data/uploads \
     RAGFORGE_MODEL_CACHE=/app/data/models
 

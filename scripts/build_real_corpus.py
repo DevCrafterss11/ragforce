@@ -62,7 +62,7 @@ def _load_report_by_source_id(path: Path) -> dict[str, dict[str, object]]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--manifest", default="data/official_sources.json")
+    parser.add_argument("--manifest", default="data/official_sources_expanded.json")
     parser.add_argument("--database", default="data/ragforge_financial_insurance_zh.db")
     parser.add_argument(
         "--raw-dir",
@@ -71,7 +71,7 @@ def main() -> None:
     )
     parser.add_argument("--download-report", default="data/processed/official_zh_download_report.json")
     parser.add_argument("--summary", default="data/processed/financial_insurance_zh_corpus_summary.json")
-    parser.add_argument("--minimum-source-count", type=int, default=500)
+    parser.add_argument("--minimum-source-count", type=int, default=600)
     parser.add_argument("--enforce-source-target", action="store_true", help="少于目标数量时拒绝构建，防止把种子集包装为完整语料")
     parser.add_argument("--embedding", choices=["semantic", "hash"], default=os.environ.get("RAGFORGE_EMBEDDING", "semantic"))
     parser.add_argument("--reranker", choices=["cross-encoder", "lexical"], default=os.environ.get("RAGFORGE_RERANKER", "cross-encoder"))

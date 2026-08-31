@@ -39,7 +39,7 @@ def main() -> None:
     args = parser.parse_args()
     service = RagForgeService(Path(args.database), embedding_backend=args.embedding, reranker_backend=args.reranker)
     if args.download_authoritative_zh_corpus:
-        report = download_official_sources("data/official_sources.json", "data/raw/financial_insurance_zh")
+        report = download_official_sources("data/official_sources_expanded.json", "data/raw/financial_insurance_zh")
         write_download_report("data/processed/official_zh_download_report.json", report)
         print(json.dumps(ingest_official_sources(service, report), ensure_ascii=False, indent=2))
         return

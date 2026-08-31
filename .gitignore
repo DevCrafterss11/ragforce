@@ -5,6 +5,8 @@ __pycache__/
 !.env.example
 data/*.db
 data/*.db-*
+data/**/*.db
+data/**/*.db-*
 .venv/
 data/raw/
 data/uploads/
@@ -13,10 +15,4 @@ data/models/
 data/benchmark_work/
 ragforge/data/
 *.egg-info/
-!data/processed/
-data/processed/*
-!data/processed/real_corpus_summary.json
-!data/processed/official_evaluation_summary.json
-!data/processed/latency_benchmark.json
-!data/processed/latency_benchmark_no_rerank.json
-!data/processed/e2e_smoke.json
+frontend/*.tsbuildinfo

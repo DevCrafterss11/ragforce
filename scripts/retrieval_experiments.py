@@ -85,7 +85,7 @@ def _run_group(
 def main() -> None:
     parser = argparse.ArgumentParser(description="RAGForge retrieval experiment matrix")
     parser.add_argument("--database", default="data/motor_insurance/ragforge_motor_insurance_main.db")
-    parser.add_argument("--benchmark", default="data/motor_insurance/benchmark_v1.json")
+    parser.add_argument("--benchmark", default="data/benchmarks/official_motor_claims_v2_bge.json")
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--candidate-k", type=_csv_ints, default=[10, 20, 30, 50, 100])
     parser.add_argument("--strategies", type=_csv_strings, default=["bm25", "vector", "rrf"])

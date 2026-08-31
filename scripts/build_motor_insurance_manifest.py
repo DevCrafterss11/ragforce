@@ -46,7 +46,7 @@ LEGAL_SOURCES = [
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="data/official_sources.json")
+    parser.add_argument("--input", default="data/official_sources_expanded.json")
     parser.add_argument("--output", default="data/motor_insurance/manifest.json")
     args = parser.parse_args()
     source = json.loads(Path(args.input).read_text(encoding="utf-8"))

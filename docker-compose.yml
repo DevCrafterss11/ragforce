@@ -4,7 +4,7 @@ services:
     env_file:
       - .env
     environment:
-      RAGFORGE_DB: /app/data/ragforge_official_500.db
+      RAGFORGE_DB: /app/data/ragforge.db
       RAGFORGE_UPLOAD_DIR: /app/data/uploads
       RAGFORGE_MODEL_CACHE: /app/data/models
       RAGFORGE_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000

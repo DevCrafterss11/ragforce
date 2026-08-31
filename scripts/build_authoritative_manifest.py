@@ -382,9 +382,9 @@ def main() -> None:
         "--verified-baseline",
         help="已下载并校验过的来源清单；用于目录暂不可用时增量扩展，仍会应用排除台账。",
     )
-    parser.add_argument("--output", default="data/official_sources.json")
+    parser.add_argument("--output", default="data/official_sources_expanded.json")
     parser.add_argument("--report", default="data/processed/official_zh_manifest_build_report.json")
-    parser.add_argument("--target", type=int, default=500)
+    parser.add_argument("--target", type=int, default=600)
     parser.add_argument("--nfra-target", type=int, default=350)
     parser.add_argument("--nfra-pages", type=int, default=30)
     parser.add_argument(

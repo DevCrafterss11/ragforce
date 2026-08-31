@@ -6,7 +6,7 @@ RAGForge 是一个面向企业知识场景的 Evidence Retrieval & Indexing Infr
 
 ## 目录
 
-- [当前真实状态](#当前真实状态2026-08-01)
+- [当前真实状态](#当前真实状态2026-08-27)
 - [系统架构与处理链路](#系统架构与处理链路)
 - [已实现的能力](#已实现的能力)
 - [快速启动](#快速启动)
@@ -17,13 +17,13 @@ RAGForge 是一个面向企业知识场景的 Evidence Retrieval & Indexing Infr
 - [中文权威语料、评测与延迟](#中文权威金融保险语料采集与入库)
 - [已确认的未实现边界](#已确认的未实现边界)
 
-## 当前真实状态（2026-08-04）
+## 当前真实状态（2026-08-27）
 
 RAGForge 的正式定位是“企业知识检索与证据索引基础设施”，保险是首个中文落地评测域。正式语料只接受国家金融监督管理总局、中国保险行业协会、中国人民银行、公开示范条款和保险公司正式产品条款等发布方原始材料；每份材料必须保存来源 URL、官方落地页、发布日期、下载时间、SHA-256 和发布机构。模型生成内容、二次转载和缺少溯源字段的文件会被采集器拒绝。
 
-受版本控制的权威来源清单现有 500 份：国家金融监督管理总局 70 份、中国保险行业协会 30 份、中国人民银行 100 份、中国证券监督管理委员会 300 份。前两类组成保险首个场景的规则与示范条款基础；人民银行与证监会资料覆盖货币、支付、征信、反洗钱、金融稳定和资本市场监管等可验证知识。2026-08-04 的本地完整同步结果为 500 个文档、4,866 个有效分块和 500 条下载证明记录。清单规模不等于问答准确率，也不等于全金融行业完成评测；运行后的实际数值仍应以 `/stats`、SQLite 和下载报告为准。
+受版本控制的泛金融权威来源清单现有 600 条：国家金融监督管理总局 204 条、中国保险行业协会 193 条、中国证券监督管理委员会 197 条、中国政府网 5 条、全国人民代表大会 1 条。清单及生成报告分别为 [`official_sources_expanded.json`](data/official_sources_expanded.json) 和 [`official_sources_expanded_report.json`](data/official_sources_expanded_report.json)。这 600 条是待下载、校验和入库的来源目录，不代表 600 份文档已成功入库，也不能推导问答准确率。
 
-仓库保留一个历史性能压力库：3 份中文 PDF 加 497 份英文 NAIC 公共网页，共 5,574 个 active chunks。它用于验证批量采集、断点恢复和多语言干扰下的性能，不作为中文保险问答质量结论。对应的旧摘要见 [`real_corpus_summary.json`](data/processed/real_corpus_summary.json)。原始第三方材料、SQLite 数据库和模型权重不会提交到 Git。
+当前可复核的中国车险语料 manifest 包含 160 个源文件，其中 146 个成功解析并形成 6,048 个 active chunks，14 个失败项及原因保存在 [`ingest_report.json`](data/motor_insurance/cn_motor_insurance/ingest_report.json)。原始材料的索引信息见 [`manifest.json`](data/motor_insurance/cn_motor_insurance/manifest.json)。SQLite 数据库、模型权重和构建缓存是本地运行产物，不提交到 Git。
 
 ## 系统架构与处理链路
 
@@ -149,7 +149,7 @@ docker compose up --build
 | `frontend/` | Next.js/vinext 操作台 |
 | `scripts/` | 真实语料构建、人机协同 benchmark、官方评测、HTTP 压测和端到端冒烟 |
 | `data/benchmarks/` | 可提交的人工标注小测试集 |
-| `data/processed/*.json` | 真实运行产生的聚合报告 |
+| `data/motor_insurance/cn_motor_insurance/*.json` | 车险语料 manifest、下载与入库报告 |
 | `tests/` | 格式解析、引用安全、任务恢复、API 与真实模型测试 |
 
 ## 前端运行界面
@@ -158,7 +158,7 @@ docker compose up --build
 
 ## 前端截图与快速操作
 
-截图使用的是历史性能压力库快照，不能代表当前中文车险语料规模。当前正式车险库位于 `data/motor_insurance/cn_motor_insurance`，包含 160 个源文件，其中 146 个文档成功解析、6048 个 active chunks 已使用真实 BGE 向量入库。画面中的计数、模型状态、检索结果和评测指标均由运行中的 API 返回，不是静态演示数据。
+截图是操作界面示意，其中的计数不作为当前语料规模证据。当前车险语料位于 `data/motor_insurance/cn_motor_insurance`：manifest 记录 160 个源文件，入库报告记录 146 个成功文档和 6,048 个 active chunks。界面运行时的文档数、模型状态、检索结果和评测指标均由当前 API 返回。
 
 ### 首页与连接状态
 
@@ -213,8 +213,8 @@ docker compose up --build
 
 | 模式 | 处理方式 | 适合场景 | 当前实测特点 |
 |---|---|---|---|
-| 快速模式 | BM25 + BGE + RRF，不运行 Cross-Encoder | 日常查条款、快速演示 | HTTP 检索 P95 约 397.5 ms |
-| 精确模式 | 混合召回后对候选集运行 Cross-Encoder | 长问题、同义表达、需要更好排序时 | 当前 CPU 实测 P95 约 4.737 s |
+| 快速模式 | BM25 + BGE + RRF，不运行 Cross-Encoder | 日常查条款、快速演示 | 少一次重排模型推理，延迟通常较低 |
+| 精确模式 | 混合召回后对候选集运行 Cross-Encoder | 长问题、同义表达、需要更好排序时 | 排序更精细，CPU 环境下延迟更高 |
 
 每条证据可展开查看：
 
@@ -298,7 +298,7 @@ docker compose up --build
 
 每个 HTTP 响应都带服务端生成的 `X-Request-ID`，请求日志使用 JSON 输出方法、路由模板、状态码和墙钟耗时，不记录请求体或密钥。`/search` 额外返回 corpus、BM25、query embedding、向量计分、融合、重排和结果构建耗时；`/ask` 返回检索、生成和引用修复耗时。`/metrics` 仅用于本地单进程诊断，服务重启后清零，不冒充多实例监控系统。
 
-上传→后台入库→真实 LLM 引用问答→原件下载→重新解析→删除的 HTTP 冒烟报告见 [`e2e_smoke.json`](data/processed/e2e_smoke.json)；报告由脚本运行时直接写入，不是手工填造。
+上传→后台入库→LLM 引用问答→原件下载→重新解析→删除由 HTTP 冒烟测试覆盖；运行产生的报告保留在本地，不作为受版本控制的基准数据。
 
 ## 可用的演示问题
 
@@ -326,25 +326,28 @@ docker compose up --build
 
 ## 中文权威金融保险语料：采集与入库
 
-[`data/official_sources.json`](data/official_sources.json) 是受版本控制的 500 份来源清单，而不是模型生成的语料。每条必须是发布方原始文件，并包含 `url`、`landing_page`、`published_at`、`publisher`、`source_class`、`language`、`jurisdiction` 和 `content_origin`。构建器只从官方目录读取 URL、标题和发布日期；下载阶段再记录最终 URL、下载时间、Content-Type 和 SHA-256。任何访问受限、空解析或不满足字段约束的资料都不会进入 SQLite，必要时须记录到排除台账后由后续来源替换。
+[`data/official_sources_expanded.json`](data/official_sources_expanded.json) 是受版本控制的 600 条权威来源清单，而不是模型生成的语料。每条必须指向发布方原始内容，并包含 `url`、`landing_page`、`published_at`、`publisher`、`source_class`、`language`、`jurisdiction` 和 `content_origin`。构建器只从官方目录读取 URL、标题和发布日期；下载阶段再记录最终 URL、下载时间、Content-Type 和 SHA-256。任何访问受限、空解析或不满足字段约束的资料都不会进入 SQLite。
 
 | 发布方 | 份数 | 主要内容 |
 | --- | ---: | --- |
-| 国家金融监督管理总局 | 70 | 银行保险监管规则、公告与统计 |
-| 中国保险行业协会 | 30 | 示范条款、行业自律与服务规范 |
-| 中国人民银行 | 100 | 货币、支付、征信、反洗钱与金融稳定 |
-| 中国证券监督管理委员会 | 300 | 资本市场规则、监管措施与投资者保护 |
+| 国家金融监督管理总局 | 204 | 银行保险监管规则、公告与统计 |
+| 中国保险行业协会 | 193 | 示范条款、行业自律与服务规范 |
+| 中国证券监督管理委员会 | 197 | 资本市场规则、监管措施与投资者保护 |
+| 中国政府网 | 5 | 国务院及部门公开文件 |
+| 全国人民代表大会 | 1 | 国家法律原文 |
 
 ```bash
 # 一次性同步全部来源；报告不会将第三方原文提交到 Git。
 .venv/bin/python scripts/build_real_corpus.py \
+  --manifest data/official_sources_expanded.json \
   --database data/ragforge_financial_insurance_zh.db \
-  --enforce-source-target --minimum-source-count 500
+  --enforce-source-target --minimum-source-count 600
 
 # 也可按 100 份一批断点续跑；已入库的稳定 document id 会自动跳过。
 .venv/bin/python scripts/build_real_corpus.py \
+  --manifest data/official_sources_expanded.json \
   --database data/ragforge_financial_insurance_zh.db \
-  --enforce-source-target --minimum-source-count 500 \
+  --enforce-source-target --minimum-source-count 600 \
   --batch-start 0 --batch-size 100
 ```
 
@@ -375,26 +378,9 @@ PYTHONPATH=src TRANSFORMERS_OFFLINE=1 HF_HUB_OFFLINE=1 \
   --output data/benchmarks/official_motor_claims_v2_bge_top5_experiments.json
 ```
 
-## 历史评测：兼容结果
+## 历史评测集兼容
 
-[`official_motor_claims.json`](data/benchmarks/official_motor_claims.json) 是依据中保协公开条款人工核对的 8 条检索锚点。下表是在历史 500 文档混合语言压力库上运行的检索策略 × 重排消融，完整机器环境、run id 和精确小数位保存在 [`official_evaluation_summary.json`](data/processed/official_evaluation_summary.json)。它不能替代中文核心语料的正式质量报告。
-
-| 召回策略 | Cross-Encoder | Recall@3 | MRR | nDCG@3 | 平均延迟 | 延迟计数 |
-|---|---:|---:|---:|---:|---:|---:|
-| BM25 | 关 | 0.4583 | 0.2500 | 0.2615 | 90.889 ms | 8 |
-| BM25 | 开 | 0.5833 | 0.4583 | 0.4245 | 2544.351 ms | 8 |
-| BGE 向量 | 关 | 0.0417 | 0.1250 | 0.0587 | 79.521 ms | 8 |
-| BGE 向量 | 开 | 0.5833 | 0.4583 | 0.4245 | 2635.764 ms | 8 |
-| BM25 + BGE RRF | 关 | 0.2917 | 0.2292 | 0.2000 | 84.933 ms | 8 |
-| BM25 + BGE RRF | 开 | 0.5833 | 0.4583 | 0.4245 | 2646.124 ms | 8 |
-
-复现命令：
-
-```bash
-.venv/bin/python scripts/run_official_evaluation.py \
-  --database data/ragforge_official_500.db \
-  --top-k 3 --candidate-k 100
-```
+[`official_motor_claims.json`](data/benchmarks/official_motor_claims.json) 保留 8 条旧版检索锚点，用于验证旧 benchmark schema 仍可被读取。当前质量结论只使用上节 55 条 v2 评测集及其受版本控制的结果 JSON；旧压力库和旧聚合报告已不在当前仓库中，因此不再在 README 展示其指标。
 
 ### 人机协同 benchmark 工作流
 
@@ -421,7 +407,7 @@ LLM 只生成候选初稿，不能直接写入正式 benchmark。候选文件保
 # BGE query/passages instruction 消融；query_only 是生产默认值
 .venv/bin/python scripts/retrieval_experiments.py \
   --database data/motor_insurance/ragforge_motor_insurance_main.db \
-  --benchmark data/motor_insurance/benchmark_v1.json \
+  --benchmark data/benchmarks/official_motor_claims_v2_bge.json \
   --bge-instruction-modes query_only,both,none \
   --candidate-k 10,20,30,50,100 \
   --output data/processed/bge_instruction_ablation.json
@@ -436,30 +422,24 @@ v2 样本保留 `reference_answer`、`key_facts`、`category`、稳定原文锚�
 
 这些数字反映一个重要事实：真实重排提高了该小基准的排序指标，但本机 CPU 延迟超过 2 秒；向量单路在加入大量英文干扰文档后也表现很差。8 条查询只够做可复现的 smoke benchmark，不能外推为“94%答案准确率”。
 
-## HTTP 延迟压测与“钳表式”样例
+## HTTP 延迟压测
 
-压测脚本请求真实 FastAPI `/search`，以客户端 `perf_counter_ns` 记录逐请求墙钟时间，不读取服务端自报值。2026-08-01 当前修订的实测均使用 Top3、候选 100：无重排组计量 20 次/并发 4/预热 2，重排组计量 10 次/并发 2/预热 1；共 30/30 成功、0 错误。
-
-| 配置 | P50 | P95 | P99 | 吞吐 |
-|---|---:|---:|---:|---:|
-| 混合 RRF，无重排 | 299.328 ms | 397.547 ms | 404.033 ms | 13.136 req/s |
-| 混合 RRF，BGE Cross-Encoder 重排 | 4719.660 ms | 4737.202 ms | 4737.832 ms | 0.424 req/s |
+压测脚本请求真实 FastAPI `/search`，以客户端 `perf_counter_ns` 记录逐请求墙钟时间，不读取服务端自报值。当前仓库没有受版本控制的 HTTP 延迟报告；实测结果受 CPU、模型缓存、数据库和并发配置影响，应在目标环境重新运行。
 
 ```bash
-RAGFORGE_DB=data/ragforge_official_500.db .venv/bin/uvicorn ragforge.api:app --port 8090
+RAGFORGE_DB=data/motor_insurance/ragforge_motor_insurance_main.db \
+.venv/bin/uvicorn ragforge.api:app --port 8090
 .venv/bin/python scripts/benchmark_latency.py --url http://127.0.0.1:8090 \
   --requests 10 --concurrency 2 --warmup 1 --strategy rrf --rerank
 ```
-
-[`latency_benchmark.json`](data/processed/latency_benchmark.json) 和 [`latency_benchmark_no_rerank.json`](data/processed/latency_benchmark_no_rerank.json) 保留 P50/P95/P99、成功/错误计数以及首 5 条和最慢 5 条“钳表式原始读数”样例。例如重排组首条实测为 4737.989 ms、HTTP 200；这不是推算或模拟数据。
 
 ## 已确认的未实现边界
 
 - 当前本机已切换至智谱 Anthropic Messages 接口；密钥只存在于被忽略且权限受限的本地 `.env`，不进入前端、README 或评测报告。2026-08-01 已用 `glm-5-turbo` 完成真实短请求验收，成功返回回答并保留 evidence ID。完整知识库问答延迟仍需通过 HTTP 压测持续记录。
 - 没有 200 名真实员工的访问日志，也没有完成 200 用户生产验收；未实现。
-- 没有达到或验证 300 QPS。当前最佳实测只是无重排并发 4 时 13.136 req/s；带重排为 0.424 req/s。
-- 带 Cross-Encoder 的实测 P95 为 4.737 秒，因此 `<2s` SLA 未实现；无重排虽低于 2 秒，也不能替代完整问答链路 SLA。
+- 没有达到或验证 300 QPS，当前仓库也没有可复核的当前版 HTTP 吞吐报告。
+- 未验证完整问答链路的 `<2s` SLA；Cross-Encoder 在 CPU 环境会增加明显延迟，需在目标部署环境重新压测。
 - DeepDoc 适配代码存在，但当前环境未安装 DeepDoc，因而没有真实的 73%→91.2% 解析准确率或 8→2.8 秒/页数据；这些指标未实现。
-- 没有 5,000+ 内部文件、94% 答案准确率或真实业务日均查询日志。500 份权威金融保险来源清单不等于中文保险准确率；仍需在人工审核的中文保险 benchmark 上报告检索、引用与拒答指标。
+- 没有 5,000+ 内部文件、94% 答案准确率或真实业务日均查询日志。600 条权威金融保险来源清单不等于中文保险准确率；仍需在人工审核的中文保险 benchmark 上报告检索、引用与拒答指标。
 
 设计细节见 [DESIGN.md](DESIGN.md)。
